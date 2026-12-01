@@ -1,4 +1,4 @@
-// Appli DCRF — serveur (Cloudflare Pages, mode avancé).
+// Appli Groupe Elevance (ex-DCRF) — serveur (Cloudflare Pages, mode avancé).
 // Sert les fichiers de l'appli et l'API /api/* avec la base D1 (liaison « DB »).
 // Réglage obligatoire dans Cloudflare : variable secrète TEAM_PASSWORD = mot de passe de l'équipe.
 
@@ -21,6 +21,14 @@ const TYPES = {
 };
 const VISIBLES_POSE = ["vente", "annulation", "financement_ok", "pose_planifiee", "pose_terminee", "sav", "info", "classement"];
 const VISIBLES_TOUS = ["info", "classement"];
+// Vendeurs et apporteurs voient aussi les ventes de toute l'équipe (émulation, classement)
+const VISIBLES_EQUIPE = [...VISIBLES_TOUS, "vente"];
+// Icônes Elevance (PNG) servies par le serveur : /elevance-180.png, /elevance-192.png, /elevance-512.png
+const ICONES = {
+  "/elevance-180.png": "iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAAAYFBMVEX///////7+//7+/v37/fr7+PT769v53ML30a/1y6T1yaH1yaDy9/Dp9OPf6t/H5K7G1tCh0XyMxGJ9wkKqwbipwLiowLemvrWOraFvlodPf206cFsyalUqZE4hXkcfXEUs2IR4AAADbklEQVR42u2c27aaMBRFUa5KuMlpBVH4/7+s1YNmGxDsIWSnY81H+zIJKys71nEcBwAAAAAAAAAAAAAAAAAAAAAAwP+G8KxT/mq6tk6tUvbq7i+XL4uc01N3p61cW5zzS/egFlYou1XbSTQ2BFucOooFwU6bTqFmXn7HSzfASfBvOpUm5990t7arGxuCnZ+ppajZB5s23a3o6EenhF/T0WUV6jHTnXPOTScd3jTmFa+ZbnRFffoGfD5NV5FSfjm3j+2bfzRGcnrfEqRVmAT7tekmnorDtOoe2+mRzuMV7OGmG5hJWj7Tajr7xdMQ5UyuKFNbTPAItld9VGa0GA1dw+gVZc7uIkeQkWDn5OA+fn7YG5hWaR3k//J22mrdaZVOFB/cpl6mVcGy6aaCnZtpuo+jaSTYbvXDsc3ANezzppt67GTtK8oSAdMe7KW2Ed3KR2e1L2N+9F7FWtNquuTMs1KwxcJdtco1rF563CFv7qJngGoWHyzJNFBrkT5r2O3S3NVolV40fs9g65X+redbk0qr9C8t5d8Im6Svx+ypvdSailqbtE4gDWlIQxrSkDYrvc2yLLFMWhTllcwq6eRQ3ig8e6SzsucgLJHePp2v1qkV0n5REjILpPs4PzEa7FnSaalSCN7SWTnEIWEs7RXyDsw4BHtSWsjOgi57tuUpLW/B++ZTP+EmPbSuZO0TdtLucIJpyplJ+6NLang7vpEm4RXjzb1+sMeliZf7yROZkx5KgB/uotCdyo456WxgrwW7+ErkD8x9CQdpv1Sm500Y39kF6oMVHKRTZZt5vXMc7wMl2AcO0okS5yiW6IP9OGdYrLTzvYY0zk/6YPfnTMZC+vbmH60Q7ON42Poe7GLLo/K8LEu/4+yGscpjO4r1vwuZcQmQ4xxJMQk3fC8Bvuzpyk8QelylpTjfqk6qvmeweUlvQiXFAx/xkh5e1tfF5yU9FmAac17SwWhVkELxOUlLKVCy6xrdjqPSU1rvHsmU9HQA5PAEPKSj6a0mP1fA4hIwp9SkQgxZSe/e7bLnORNxkPb285qhDzaLlXbCmSfH/ZzZ+SykN9c1jOZsLz/cr97Ubw6XuefzxsV/M/+v0v1vTW36ox39r3pbYZN0ctb480pH3y/V2645uo5liMQBAAAAAAAAAAAAAAAAAAAACn8Agp7veXhr5GwAAAAASUVORK5CYII=",
+  "/elevance-192.png": "iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAMAAABlApw1AAAAYFBMVEX///////7+//7+/v37/fr6+vf89/H87uH538f307L1zKT1yaH1yaDw9+zp8ejm7evj6+jV6cfO3NS41qqZz2uOxWd9wkKUsaZvlodciHhZhnVYhnROfmw2bFgkX0kfXEWoQl+sAAADpElEQVR42u2cXXuqMBCE7Un4UrBgELBV+P//srYqJjEinhrYfTrvXa0XO8nOZEO1iwUAAAAAAAAAAAAAAAAAAAAAAAAAAAAngk0uOJfftF132LCtP993P9RMN2Fz6M7sMobli7q7wrCNsl2n0yq27XOhkZzqV213w+eaUXp2LtgY4X3fuWFiBLP9W25GELVR8j63fn7n1f7fK27uCHEjWO1z6vns03ixZpOe/WLL2tyWgGj5Vp36AKQsY3BIT3MEZWCEByWas1FLbsK+Sc/h6ZScEez0dFa3oWuEfD8qKK23Kerp+XCjiBjBSs/BqVncT9r5rl4fT62qFVbzG8E5PDzhl7mNUD+fLJSMMCo9H50ZM141R6bn06c2keFh/Nw0jxFE/ZtnDo6Lz7wPrp6vYGYjPJ2exIxgDQ/5Cy4QU141rQb+74FANvNM2HZ6ilft5EQT9kt7d3ojWOn560UzZ0H/Rgh2r87vaZ+5ZD5O0CmN0Hjp2OnuCLL1c50yj/XG47MrX092jGho5QQCXh54uhEy/wI89On1eDwI/wI+fCZ0veAp4HLV3EmuAo552uwa5fOS71uAdyAAAiAAAiAAAv6YAJEFrAUU26oq12wFSFX9UDAVkJXVGcVSwHpb9ZSSn4Ci0ikzZgKEqiwKVgKCsqooKhgrQG//K0pyEVBUbsqAhwCj/Qv9p+2agQCprPApCBlhhIBMt+8p/g1HqH+0BRSuYh2iqAq40y43bUVUgLhvWEXDCMMCjNPLjkxjbxRJAaZXxfCvJT0B7vYPo0g6NyijJsDZ/jJJ03QZOS2S0RJQuFY3/K7/SCwc79pKUgJKR39Hy/RMEjiMUJASsL1NmHiV9iTh7UGtaO7AZV1FnOr0RrieaQVFD/T2DZLUIn4z7U7MA6ey+tPr2v6aAqHPS/NM1kPnwFqpvimiVeqgN0JQqEISvtAY7b9cOYxA+0Ym9fZPpN5Nq5iBgDCxnGu+IKgL0Bf83DJSb6kkoC1AP72WYf9q6nqVoABxb60d+0JRwEC33ziDooDBvLGyiaKAaDjxzfYKyQl4e1xfNP+Zdl+AMHpcPo7YVURLQDzKo7qVl7Sm0WRcc+hGiGgKeGTPmKiAePSk0BshJCUgXI6e1c5GiInFaJSMzsbgODCt5hlLBw+yMBw9IchQ4tMqf1NA1n93gKkAcfD/+Wy/nL+n0OZcBZy+e8fuX5YZfwZrdnW+AAAAAAAAAAAAAAAAAAAAAACAP8sXA7wacUpo5aMAAAAASUVORK5CYII=",
+  "/elevance-512.png": "iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAMAAADDpiTIAAAAYFBMVEX///////7+//7+/v37/fr7+PT77N353sT30rH1zKT1yaH1yaDx9+7q8evf7NzP57vL29C/0Mq+0Mm72au6zMW5zMWs1Y6UzWSNxWV9wkKatqx/opVciXg4blokYEkfXEU+qS3xAAAKbElEQVR42u3dbVPiyhYG0DgQUEFQOcIgb///X557psY7owJJGkjS3Wt9nhqryGN69+7dWBQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABArwxeNtvdfrfdPPsscnz8b7vDh60IZGe6PfxtM/SRZOV5d/hs++RDycjb/vDVzjKQjeHmcMT+3SeTh6ft4bht6cPJcfn/axmY+XiS3/297w+n7V58Qlnt/o4UAgMfUsJmu0OV7dTHlNPuTyGQ++7vyDLw5rPKavf33UYhkNXuTyGQ++5PIZC6cntoSCGQ2e7vSCHghDgV/+wPIZwQ57X7Ozghzn3354Q4992fQiA57/vDZRQCUe/+NoeLKQQy2/0pBJLxuj9cx8aoWIQG9V7/e4VAkeXoz8cvd71dolGxNHd//zX8670pjIoV6Y3+fBz51fvHZsaL1Jq//3+k9XYLToiLpJq/f+/u6hUMTojj8LJr3t8ZvBsVS2b0J6zDW69pYFQsld3fMLBtqBAoEmj+Hl/MS4VAXru/0MFRhUDsu7/phe0jjeG4d3+Di/8PJ8RFtM3fqqZ+vbeIQiDWix813t41CwGjYkWEFz9qPTaFQLK7v/drFhMKgVR2f8GFgFGxVHZ/oZEyKhbRxY+G7RuFQF67P4VAkfTFj93TrVYWhUAUu7/yhrWlQiCV3V/o/79TCBR9vvZ/yTI9NTNeJDf6c4MfYmY8md1f6GvGqFh/L360U2gYFevl7m/W3lbDCXHRu+bvtTZoZsajv/hRtHLRXCFQ9Oja/3WbtAqBvHZ/CoEivYsf7dSdRsWK3l78aGfn6YS4iGj0xwlx9qM/TojzuvihECiM/igE8r74oRAoMr/4oRCw+2tjL2JULJXdX3A5ohBIZPcXXAgYFUtl9xf4RcRGxZLZ/YUuS75etJ3OSxf7bifE0V/8KNo4mNz/4zH29uKHUbEi84sfhVGxIva/+NHtp6sQiP7ih1Gx3C9+tHNKpRDo78UPJ8RF5hc/nBDb/bVyQqwQ6O/FD6NiuV/8UAgUuV/8UAjY/RkVK4z+GBWL5+89Rvr+Ugj05tq/QiDC0Z/nBF5iCoEeX/xQCNj9FW2cECsE+nvxo5UwmxlPZvfn60XTu/hR+HrRzC9+GBXL/uJHYVTM7s/MeEbX/gsz4x0s/7uk35MKgdw/IIXA+Y9nl/wr0sz4ObW2/7F3S17qpTzHYcGnfRb90nptjo0XQLKjE2WtN12GdcAumzPTOoXALrtF4CmjqYk63c7sZkSec5qbqlEIbHMLwEtWk5PVJ5773NaA18x2xpWFwEwA0v5ipapC4FkAEu+OVxQCApD8xOz5QsASkMHM/JnhR0VgFvvh0weg2W0DX/PsiZ6cGX8TgDw+iBNff5hfK/g129+Eo4VAftdE8g3AsUIgw+PgjAPwvRDIcSQo5wB8GRXL85LYa97V8GzzEYH9Js+Lwq+5b4emb5vtdrt5y/VewKv9cN4EQAAEQAAEQAAEQAAEQAAEQAAEQAAEQAAEQAAQAAQAAUAAEAAEAAFAABAABAABQAAQAAQAAUAAEAAEAAFoajhfLlfLxczfcM0yAMPF+refcxHILwCzn+s/Vv6Mb24BmK8/82d8swrAYLH+auGZ5BOAcrn+bjn0VDIJwNNqfYxCIJMAzNcn/FQI5BCAxfq0uQeTegCGy/U5ix8eTdIBmK7W5y1LzybhAHzq/hy3evJwkg3AfF2HUjDRAAwW63r0hJIMQLla16UnlGAAZvWfv55QggGYrxvRE0orAD8W66b0hBIKQEX350QhYEoklQBMV+sQekKJBKBG90dPKOEAzNfhFALRB2CwXF9CTyjyAAQu/3pCiQSgevlf6QklHIDq5X9e3SHQE4o1ADWf7VwpmGYAqrs/v9/uTys9oQQDUOOxDmufE670hGILQHX5t2gyKaAnFFkA5g3nfhQCSQWg9vLf6I1hYDiWAFR3f46c80xXekKJBCDwlzngtUEfAxC+nM8NDMcfgIs6ezOlYOwBKC97jz8pBOIOwMUPsFQIxByAK7zCq5eQlUKgrwG4ThGnJxRpAK62jdMTijIAV2zkBDWS6DYAV/211ROKLgDXXrj1hKIKwA2OcxsdJ9NtAGps3sv2Wwq0FYAbjXQpBCIJwAXLfzkaj0ej4S2OFWgpABc8pdH95JfHcaknFGsAwt/T5e/H/8t4oCcUZQCGwZXap+c/mdyXwT0hCeguAD+WoXu10cPks4dR6CvGdrC7AMxDuzXjyTePo2v/EG4dgDKw+zM88vzPFQJVP8bT7CgA87Duz5fl//JCwCugowCEffH3t+W/OgFVXzHucXYTgJ8hO/TR4+S0U6Xg+W7D0uPsJAA/Aro/g/HkvPFd8+VGEdC7ANTq/kyalYIrAYhmCTjZ/XmYVGteCgpARwFYNV3+6zz/04XAyS8cUwN0FIBFo13Z3XhSU9OekG1gRwGYNur+3E/qa3Q4tHIa0FUreFF/Xrds8vybFQKOhDsLwPfDwIDuz4lCoHZPSAXQ4XHw11/IoO7PZT2hlcnALgdCPiVgFdr9adYTmpkM7dNI2PwjAj8Xw6ss/38lYFg1heyiaA+GQn/MFsvlcjE79atYPkxCnSoFi3L+62f67rgI/l5AwPJfXQgQSwDuxpOLPEpA1AGo7v48hPaEiCAA1eXfeDgOLgToewAquz+/lvjKIuFBAuIMQN0nWy8nRBaAQf13e42V4s4TiywANR7qoEGtONbwiysAld2fz/u7O6VgWgGoXv5HQQUjUQQg6Pe54TuD/gYgcEVvVDXQ3wAE1/QDhUAKAbhkMdcTij8Alz1DpWDkAbj4La4nFHUArlDH1Tgc0hPqawBG19jJ6QlFG4Dm3R+FQEIBuOImrsZK4gH2LQDDa7Zx9ISiC8CVq3c9ocgCcP1l+1oFBW0E4Ba/ryOHQ7EE4EZznQqBSAJwswdlYDiKANzyVS0B/Q/AbYs1PaGeB+Dmfdvqm6US0GUAxjev06orDAnoLgCjFnZqlT0hQyKdBeDuvpUFuqrMcDDQVQBGLZXoVaWgV0BHARi3NbhRUQioAjoKwH1ro1vne0LWgI4C8Nji/vxcIXDvcXYSgLtWK/Nzf2jE4+zmDfDQaof2dCEgAD2rAW50Sndy6EgN0KtdwO3O6U/1hOwCuvq7gY9tH88cLQUfjAV01Qoet35Ae6wU9ALo7uviH1r/KpfvpeC9F0B3p4FfT2tbuLj3tRAwE9LpQMinBLQ0nfGpEPD8O54IGo4/IvA4butZ/FkGHkbe/90PhY7G9/f341Gbv4rlfz/yfz/T4+//18UjAAgAAoAAIAAIAAJA515OBODVR5OH5xMBePbR5KHcHw/A1EeTie3R57/zweTi/WgA3n0wuZgeWwP2VoC8XwFeABkZfK8Cts7Xs9oIfE3A1gKQWQI2n57/xnhddl53fzaA//g4cvS82e72u+3m2fIPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABcx7+virQHDR5qLQAAAABJRU5ErkJggg==",
+};
 const EMOJIS = ["👍", "🔥", "😂", "💪", "🏆"];
 const COACH = ["t.hoarau.dcrf@gmail.com"]; // seules ces personnes voient l'espace Coach
 const RESA_JOURS = 7; // durée de réservation d'un client sur la carte
@@ -340,7 +348,7 @@ const routes = {
     return json({ ok: true });
   },
   "POST /api/test-notif": async ({ env, me }) => {
-    const n = await notify(env, [me.email], { title: "Test DCRF", body: "Les notifications fonctionnent sur cet appareil.", tag: "test", url: "/#reglages" });
+    const n = await notify(env, [me.email], { title: "Test Elevance", body: "Les notifications fonctionnent sur cet appareil.", tag: "test", url: "/#reglages" });
     if (!n) return err("Aucun appareil abonné pour ton compte.");
     return json({ ok: true });
   },
@@ -348,15 +356,16 @@ const routes = {
   /* ---------- Fil ---------- */
   "GET /api/evenements": async ({ url, env, me }) => {
     const avant = parseInt(url.searchParams.get("avant")) || 0;
+    const n = Math.min(200, Math.max(1, parseInt(url.searchParams.get("n")) || 40));
     const where = [], args = [];
     if (me.role === "pose") { where.push(`(type IN (${VISIBLES_POSE.map(() => "?").join(",")}) OR auteur_email = ?)`); args.push(...VISIBLES_POSE, me.email); }
     else if (me.role !== "admin") {
-      where.push(`(vendeur_email = ? OR auteur_email = ? OR type IN (${VISIBLES_TOUS.map(() => "?").join(",")}) OR instr(',' || COALESCE(vendeurs, '') || ',', ',' || ? || ',') > 0)`);
-      args.push(me.email, me.email, ...VISIBLES_TOUS, me.email);
+      where.push(`(vendeur_email = ? OR auteur_email = ? OR type IN (${VISIBLES_EQUIPE.map(() => "?").join(",")}) OR instr(',' || COALESCE(vendeurs, '') || ',', ',' || ? || ',') > 0)`);
+      args.push(me.email, me.email, ...VISIBLES_EQUIPE, me.email);
     }
     if (avant) { where.push("id < ?"); args.push(avant); }
-    const { results } = await env.DB.prepare(`SELECT * FROM events ${where.length ? "WHERE " + where.join(" AND ") : ""} ORDER BY id DESC LIMIT 41`).bind(...args).all();
-    return json({ evenements: results.slice(0, 40), suite: results.length > 40 });
+    const { results } = await env.DB.prepare(`SELECT * FROM events ${where.length ? "WHERE " + where.join(" AND ") : ""} ORDER BY id DESC LIMIT ${n + 1}`).bind(...args).all();
+    return json({ evenements: results.slice(0, n), suite: results.length > n });
   },
 
   "POST /api/evenements": async ({ req, env, me, ctx }) => {
@@ -442,7 +451,7 @@ const routes = {
         type: x.type, client, ville: clean(x.ville, 80), montant, organisme: clean(x.organisme, 40),
         date_evt: /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/.test(x.date_evt || "") ? x.date_evt : null,
         commentaire: clean(x.commentaire, 2000), vendeur_email: emails[0] || null, vendeur_nom: noms.join(" + ") || null,
-        auteur_email: null, auteur_nom: "Tableur DCRF", cree_le: nowSQL(), source: "tableur", vendeurs: emails.join(",") || null,
+        auteur_email: null, auteur_nom: "Tableur Elevance", cree_le: nowSQL(), source: "tableur", vendeurs: emails.join(",") || null,
       };
       const r = await env.DB.prepare(`INSERT INTO events (type, client, ville, montant, organisme, date_evt, commentaire, vendeur_email, vendeur_nom, auteur_email, auteur_nom, cree_le, source, vendeurs)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(e.type, e.client, e.ville, e.montant, e.organisme, e.date_evt, e.commentaire, e.vendeur_email, e.vendeur_nom, e.auteur_email, e.auteur_nom, e.cree_le, e.source, e.vendeurs).run();
@@ -458,6 +467,12 @@ const routes = {
   },
 
   /* ---------- Coach (réservé à Tristan) ---------- */
+  "GET /api/stats": async ({ env, me }) => {
+    if (me.role === "pose") return json({ stats: null });
+    const r = await env.DB.prepare("SELECT valeur FROM config WHERE cle = 'stats'").first();
+    return json({ stats: r ? JSON.parse(r.valeur) : null });
+  },
+
   "GET /api/coach": async ({ env, me }) => {
     if (!COACH.includes(me.email)) return err("Réservé à Tristan.", 403);
     const r = await env.DB.prepare("SELECT valeur FROM config WHERE cle = 'stats'").first();
@@ -499,7 +514,7 @@ const routes = {
         await env.DB.prepare("UPDATE users SET role = ? WHERE email = ?").bind(b.role, s.email).run();
       }
       await env.DB.prepare("UPDATE sessions SET statut = 'ok' WHERE email = ? AND statut = 'attente'").bind(s.email).run();
-      await notify(env, [s.email], { title: "Accès validé", body: "Bienvenue dans l'appli DCRF.", tag: "acces-ok", url: "/" });
+      await notify(env, [s.email], { title: "Accès validé", body: "Bienvenue dans l'appli Groupe Elevance.", tag: "acces-ok", url: "/" });
     } else if (b.action === "refuser" || b.action === "deconnecter") {
       if (s.email === me.email && b.action === "deconnecter" && cookieOf(req, COOKIE) && s.token === (await sha256hex(cookieOf(req, COOKIE)))) return err("C'est l'appareil que tu utilises : passe par « Se déconnecter ».");
       await env.DB.prepare("DELETE FROM sessions WHERE id = ?").bind(id).run();
@@ -575,7 +590,7 @@ const routes = {
     const texte = clean(b.texte, 2000);
     if (!texte) return err("Message vide.");
     const r = await env.DB.prepare("INSERT INTO chat (email, nom, type, texte, cree_le) VALUES (?, ?, 'msg', ?, ?)").bind(me.email, me.nom, texte, nowSQL()).run();
-    await notify(env, await others(), { title: me.nom || "Chat DCRF", body: texte.slice(0, 200), tag: "chat", url: "/#chat" });
+    await notify(env, await others(), { title: me.nom || "Chat Elevance", body: texte.slice(0, 200), tag: "chat", url: "/#chat" });
     return json({ ok: true, id: r.meta.last_row_id });
   },
 };
@@ -605,6 +620,7 @@ async function pvgis(url) {
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
+    if (ICONES[url.pathname]) return new Response(Uint8Array.from(atob(ICONES[url.pathname]), (c) => c.charCodeAt(0)), { headers: { "Content-Type": "image/png", "Cache-Control": "public, max-age=86400" } });
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(req);
     try {
       if (url.pathname === "/api/pvgis") return await pvgis(url);

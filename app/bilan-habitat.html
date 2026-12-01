@@ -1,12 +1,13 @@
-<!doctype html><html><head><meta charset="utf-8"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#ffffff"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><a href="/" class="dcrf-back" style="display:flex;align-items:center;gap:6px;padding:10px 16px;font:600 15px system-ui,-apple-system,sans-serif;color:#3c8219;background:#ffffff;border-bottom:1px solid #e2e9e4;text-decoration:none;margin:0 calc(-1 * max(16px, env(safe-area-inset-left,0px)))">&#8249;&nbsp;Appli DCRF</a>
-<title>Bilan habitat DCRF</title>
+<!doctype html><html><head><meta charset="utf-8"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/elevance-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#ffffff"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><a href="/" class="dcrf-back" style="display:flex;align-items:center;gap:6px;padding:10px 16px;font:600 15px system-ui,-apple-system,sans-serif;color:#1F5C45;background:#ffffff;border-bottom:1px solid #e2e9e4;text-decoration:none;margin:0 calc(-1 * max(16px, env(safe-area-inset-left,0px)))">&#8249;&nbsp;Appli Elevance</a>
+<style>@media print{.dcrf-back{display:none!important}}</style>
+<title>Bilan habitat · Groupe Elevance</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
 /* Layout: one A4-proportioned sheet, navy section bands, 6-column field grid that collapses on phone */
 :root{
   --bg:#eceeec; --sheet:#ffffff; --ink:#1c2024; --muted:#5f666d; --line:#bcc3bd;
-  --navy:#3a3f45; --navy-ink:#ffffff; --accent:#4f9e3c; --field:#f5f7f4; --green:#62b14c; --logo-ink:#4a4d52;
+  --navy:#1F5C45; --navy-ink:#ffffff; --accent:#4E8A1F; --field:#f5f7f4; --green:#7DC242; --logo-ink:#3D4147;
   --display:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;
   --body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
 }
@@ -32,7 +33,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 /* header */
 header{display:grid;grid-template-columns:1fr auto;gap:12px 24px;align-items:end;border-bottom:3px solid var(--green);padding-bottom:14px}
 .brand{display:flex;align-items:center;gap:14px}
-.logo{width:190px;height:auto;flex:none;display:block}
+.logo{width:200px;height:auto;flex:none;display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo .elg{fill:#8FD15A}:root:not([data-theme="light"]) .logo .elg-s{stroke:#8FD15A}}
+:root[data-theme="dark"] .logo .elg{fill:#8FD15A}:root[data-theme="dark"] .logo .elg-s{stroke:#8FD15A}
+@media print{.logo .elg{fill:#1F5C45!important}.logo .elg-s{stroke:#1F5C45!important}}
+#actions .pdf{background:#1F5C45;border-color:#1F5C45;color:#fff}
 .logo text,.logo path,.logo rect{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .brand small{display:block;font:500 13px/1.3 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .ref{display:grid;gap:6px;min-width:200px}
@@ -104,7 +109,7 @@ footer{margin-top:22px;padding-top:8px;border-top:1px solid var(--line);display:
 
 @page{size:A4;margin:11mm 12mm}
 @media print{
-  :root{--bg:#fff;--sheet:#fff;--ink:#111;--muted:#555;--line:#888;--navy:#3a3f45;--accent:#4f9e3c;--field:transparent;--green:#62b14c;--logo-ink:#4a4d52;color-scheme:light}
+  :root{--bg:#fff;--sheet:#fff;--ink:#111;--muted:#555;--line:#888;--navy:#1F5C45;--accent:#4E8A1F;--field:transparent;--green:#7DC242;--logo-ink:#3D4147;color-scheme:light}
   body{padding:0;font-size:11.5px;background:#fff}
   .bar{display:none}
   .sheet{box-shadow:none;padding:0;max-width:none}
@@ -126,6 +131,7 @@ footer{margin-top:22px;padding-top:8px;border-top:1px solid var(--line);display:
 <div class="bar">
   <div class="status" id="status">Les saisies restent sur cet appareil.</div>
   <div class="actions" id="actions">
+    <button type="button" class="pdf" id="pdfBtn">PDF / Imprimer</button>
     <button type="button" id="resetBtn">Nouveau bilan</button>
   </div>
 </div>
@@ -133,14 +139,8 @@ footer{margin-top:22px;padding-top:8px;border-top:1px solid var(--line);display:
 <form class="sheet" id="form" autocomplete="off">
   <header>
     <div class="brand">
-      <svg class="logo" viewBox="0 0 250 112" role="img" aria-label="DCRF Rénovation d'habitat">
-        <path d="M14 98 V46 L66 10 L116 38" fill="none" stroke="var(--green)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M14 98 H34" fill="none" stroke="var(--green)" stroke-width="9" stroke-linecap="round"/>
-        <text x="34" y="84" font-family="'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif" font-weight="700" font-size="62" textLength="160" lengthAdjust="spacingAndGlyphs" fill="var(--logo-ink)">DCRF</text>
-        <rect x="184" y="46" width="8" height="11" fill="#1f4fa3"/><rect x="192" y="46" width="8" height="11" fill="#ffffff" stroke="var(--line)" stroke-width=".5"/><rect x="200" y="46" width="8" height="11" fill="#d7262f"/>
-        <text x="40" y="104" font-family="'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif" font-weight="600" font-size="15.5" textLength="168" lengthAdjust="spacingAndGlyphs" fill="var(--logo-ink)">RÉNOVATION D'HABITAT</text>
-      </svg>
-      <small>DH Concept &amp;<br>Rénovation Française</small>
+      <svg class="logo" viewBox="0 0 580 262" role="img" aria-label="Groupe Elevance · Habitat, énergie, confort"><path class="elg-s" d="M20 244V102L125 20l106 84" fill="none" stroke="#1F5C45" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 188l49-40 49 40" fill="none" stroke="#7DC242" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 228l49-40 49 40" fill="none" stroke="#F5C9A0" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><text x="278" y="112" font-family="Inter,'Barlow','Helvetica Neue',Arial,sans-serif" font-weight="600" font-size="34" letter-spacing="15" fill="var(--logo-ink)">GROUPE</text><text class="elg" x="275" y="166" font-family="Inter,'Barlow','Helvetica Neue',Arial,sans-serif" font-weight="700" font-size="54.5" fill="#1F5C45">ELEVANCE</text><text x="278" y="198" font-family="Inter,'Barlow','Helvetica Neue',Arial,sans-serif" font-weight="600" font-size="15" letter-spacing="2.2" fill="var(--logo-ink)">HABITAT • ÉNERGIE • CONFORT</text></svg>
+      <small>Rénover aujourd’hui,<br>valoriser demain</small>
     </div>
     <div class="ref">
       <div class="f"><label for="ref_date">Date</label><div class="in"><input type="text" id="ref_date" inputmode="numeric"></div></div>
@@ -196,7 +196,7 @@ footer{margin-top:22px;padding-top:8px;border-top:1px solid var(--line);display:
     </div>
   </section>
 
-  <footer><span>DCRF · DH Concept &amp; Rénovation Française</span><span>Bilan de conformité et sécurité</span></footer>
+  <footer><span>Groupe Elevance · Habitat, énergie, confort</span><span>Bilan de conformité et sécurité</span></footer>
 </form>
 
 <script>
@@ -273,11 +273,22 @@ showDpe();
 
 // reset with inline confirmation
 const acts=document.getElementById("actions");
-function bar(){acts.innerHTML='<button type="button" id="resetBtn">Nouveau bilan</button>';document.getElementById("resetBtn").onclick=ask}
+function bar(){acts.innerHTML='<button type="button" class="pdf" id="pdfBtn">PDF / Imprimer</button><button type="button" id="resetBtn">Nouveau bilan</button>';document.getElementById("resetBtn").onclick=ask;document.getElementById("pdfBtn").onclick=()=>window.print()}
 function ask(){acts.innerHTML='<span class="status">Effacer toutes les saisies ?</span><button type="button" id="no">Annuler</button><button type="button" class="danger" id="yes">Effacer</button>';
   document.getElementById("no").onclick=bar;
   document.getElementById("yes").onclick=()=>{form.reset();dpeClass="";showDpe();try{localStorage.removeItem(KEY)}catch(e){}st.textContent="Nouveau bilan vierge.";bar()}}
 bar();
 </script>
 
+<script>
+// Bouton PDF au chargement + pré-remplissage depuis l'appli Elevance (?client=&adresse=&cp=&ville=&tel=)
+(function(){
+  var pb=document.getElementById("pdfBtn"); if(pb) pb.onclick=function(){window.print()};
+  try{
+    var p=new URLSearchParams(location.search), map={client:"visite_du_technicien_0_nom",adresse:"visite_du_technicien_4_adresse",ville:"visite_du_technicien_5_ville",cp:"visite_du_technicien_6_code_postal",tel:"visite_du_technicien_7_telephone"}, ch=false;
+    Object.keys(map).forEach(function(k){var v=p.get(k),el=document.getElementById(map[k]);if(v&&el&&!el.value){el.value=v;ch=true}});
+    if(ch) document.getElementById("form").dispatchEvent(new Event("input",{bubbles:true}));
+  }catch(e){}
+})();
+</script>
 </body></html>

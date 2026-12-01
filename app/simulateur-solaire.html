@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Étude Solaire & PAC – DCRF</title>
+<title>Étude Solaire & PAC · Groupe Elevance</title>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -12,13 +12,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
-/* ===== Couleurs DCRF (logo) : gris anthracite + vert + touche tricolore ===== */
+/* ===== Couleurs Groupe Elevance : vert foncé, vert clair, pêche, gris ===== */
 :root{
-  --dcrf:#4f5257;        /* gris du logo, assombri pour la lisibilité */
+  --dcrf:#3D4147;        /* gris du logo, assombri pour la lisibilité */
   --dcrf-sun:#7dc242;    /* vert du logo */
-  --dcrf-green-dk:#5f9f32; --fr-blue:#1f4fa0; --fr-red:#d6303b;
+  --dcrf-green-dk:#1F5C45; --fr-blue:#1f4fa0; --fr-red:#d6303b;
   --bg:#f3f5f8; --surface:#fff; --sunk:#e9edf2; --ink:#14212e; --muted:#5a6878; --line:#d8dfe8;
-  --on-dcrf:#fff; --sun-ink:#3f7a1d; --sun-soft:#eef7e6;
+  --on-dcrf:#fff; --sun-ink:#1F5C45; --sun-soft:#E6F0EB;
   --good:#1f7a4d; --good-soft:#e2f3ea; --bad:#b4442c; --bad-soft:#f9e6e1;
   --display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
   --body:"Figtree","Segoe UI",system-ui,-apple-system,sans-serif;
@@ -34,7 +34,7 @@ h2{font-size:1.2rem}h3{font-size:1rem}
 .num{font-variant-numeric:tabular-nums}
 header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:calc(14px + env(safe-area-inset-top,0px)) 0 10px}
 .brand{display:flex;align-items:center;gap:10px}
-.logo{display:block;width:112px;height:auto;flex:none}
+.logo{display:block;width:150px;height:auto;flex:none}
 .brand{gap:14px}.brand .t{border-left:1px solid var(--line);padding-left:14px}
 .brand h1{font-size:1.3rem}.brand .sub{color:var(--muted);font-size:.82rem}
 .seg{display:inline-flex;background:var(--sunk);border-radius:999px;padding:3px;gap:2px}
@@ -161,12 +161,12 @@ body.client .v{display:none!important}
 <div class="wrap">
   <header class="top">
     <div class="brand">
-      <svg class="logo" viewBox="0 0 172 72" role="img" aria-label="DCRF Rénovation d'habitat"><path d="M9 60V27L38 5L64 24" fill="none" stroke="#7dc242" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><text x="24" y="51" style="font:700 35px 'Figtree','Avenir Next','Segoe UI',sans-serif;letter-spacing:1px" fill="#585858">DCRF</text><rect x="140" y="27" width="5" height="4.5" fill="#1f4fa0"/><rect x="145" y="27" width="5" height="4.5" fill="#ffffff" stroke="#e3e3e3" stroke-width=".5"/><rect x="150" y="27" width="5" height="4.5" fill="#d6303b"/><text x="25" y="66" style="font:700 8.6px 'Figtree','Segoe UI',sans-serif;letter-spacing:.55px" fill="#585858">RÉNOVATION D'HABITAT</text></svg>
+      <svg class="logo" viewBox="0 0 580 262" role="img" aria-label="Groupe Elevance · Habitat, énergie, confort"><path d="M20 244V102L125 20l106 84" fill="none" stroke="#1F5C45" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 188l49-40 49 40" fill="none" stroke="#7DC242" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 228l49-40 49 40" fill="none" stroke="#F5C9A0" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><text x="278" y="112" font-family="Inter,'Figtree','Helvetica Neue',Arial,sans-serif" font-weight="600" font-size="34" letter-spacing="15" fill="#3D4147">GROUPE</text><text x="275" y="166" font-family="Inter,'Figtree','Helvetica Neue',Arial,sans-serif" font-weight="700" font-size="54.5" fill="#1F5C45">ELEVANCE</text><text x="278" y="198" font-family="Inter,'Figtree','Helvetica Neue',Arial,sans-serif" font-weight="600" font-size="15" letter-spacing="2.2" fill="#3D4147">HABITAT • ÉNERGIE • CONFORT</text></svg>
       <div class="t"><h1>Étude Solaire &amp; PAC</h1><div class="sub">Dimensionnement, visuel et financement</div></div>
     </div>
     <div class="row">
       <div class="seg" role="group" aria-label="Mode d'affichage"><button id="mV" aria-pressed="true">Vendeur</button><button id="mC" aria-pressed="false">Client</button></div>
-      <a class="btn ghost" href="/" style="text-decoration:none;display:inline-flex;align-items:center">‹ Appli DCRF</a>
+      <a class="btn ghost" href="/" style="text-decoration:none;display:inline-flex;align-items:center">‹ Appli Elevance</a>
       <button class="btn ghost" id="reset">Nouvelle étude</button>
     </div>
   </header>
@@ -230,7 +230,7 @@ body.client .v{display:none!important}
     <div class="fields">
       <label class="f">Nom du client<input id="client" type="text" placeholder="M. et Mme …"></label>
       <label class="f">Téléphone<input id="tel" type="text" inputmode="tel"></label>
-      <label class="f v">Conseiller DCRF<input id="vendeur" type="text" placeholder="Prénom Nom"></label>
+      <label class="f v">Conseiller Groupe Elevance<input id="vendeur" type="text" placeholder="Prénom Nom"></label>
     </div>
   </div>
   <div class="card">
@@ -343,7 +343,7 @@ body.client .v{display:none!important}
       <label class="f">Batterie 20 kWh (€ TTC)<input id="pb20" type="number" step="100" value="13900"></label>
       <label class="f">Plug and play 1 600 W (€ TTC)<input id="pz1600" type="number" step="50" value="1500"></label>
     </div>
-    <p class="note">Prix : kit 3 kWc et ballons thermodynamiques repris de la bibliothèque OBAT DCRF (novembre 2026). Autres kits et PAC : catalogue tarifs 2024-2025 (HT + TVA 2026) et packs PV + PAC en TTC catalogue. Batteries et plug and play absents du catalogue : prix marché 2026, à remplacer par vos tarifs. TVA 2026 : 5,5 % seulement si les modules respectent le bilan carbone et qu'un système pilote au moins deux usages ; une batterie sur le même devis fait passer l'ensemble à 20 %. Rachat EDF OA 1,1 c€/kWh HT depuis le 5 juin 2026, prime à l'autoconsommation supprimée. MaPrimeRénov' PAC air-eau 5 000 / 4 000 / 3 000 € ; ballon thermodynamique hors MaPrimeRénov' depuis le 1er septembre 2026 (CEE ×7 ou ×4). Projet de loi de finances 2027 : forfait PAC menacé.</p>
+    <p class="note">Prix : kit 3 kWc et ballons thermodynamiques repris de la bibliothèque OBAT (novembre 2026). Autres kits et PAC : catalogue tarifs 2024-2025 (HT + TVA 2026) et packs PV + PAC en TTC catalogue. Batteries et plug and play absents du catalogue : prix marché 2026, à remplacer par vos tarifs. TVA 2026 : 5,5 % seulement si les modules respectent le bilan carbone et qu'un système pilote au moins deux usages ; une batterie sur le même devis fait passer l'ensemble à 20 %. Rachat EDF OA 1,1 c€/kWh HT depuis le 5 juin 2026, prime à l'autoconsommation supprimée. MaPrimeRénov' PAC air-eau 5 000 / 4 000 / 3 000 € ; ballon thermodynamique hors MaPrimeRénov' depuis le 1er septembre 2026 (CEE ×7 ou ×4). Projet de loi de finances 2027 : forfait PAC menacé.</p>
   </div>
 </section>
 
@@ -441,7 +441,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 /* ================= CATALOGUE ================= */
 const CAT={
   pv:{
-    3:{kwc:3,n:6,ht:10590.00,w:1.134,h:2.094,name:"Kit 3 kWc",ref:"6 × DMEGC 500 Wc Full Black bifacial (bibliothèque OBAT DCRF, 11/2026)"},
+    3:{kwc:3,n:6,ht:10590.00,w:1.134,h:2.094,name:"Kit 3 kWc",ref:"6 × DMEGC 500 Wc Full Black bifacial (bibliothèque OBAT, 11/2026)"},
     6:{kwc:6,n:12,ht:16241.67,w:1.134,h:2.094,name:"Kit 6 kWc",ref:"OSILY Série 5 Full Black 500 Wc · micro-onduleurs APsystems DS3"},
     9:{kwc:9,n:18,ht:24575.00,w:1.134,h:2.094,name:"Kit 9 kWc",ref:"OSILY Série 5 Full Black 500 Wc · micro-onduleurs APsystems DS3"},
     12:{kwc:12,n:24,ht:32525.00,w:1.134,h:2.094,name:"Kit 12 kWc",ref:"OSILY Série 5 Full Black 500 Wc · micro-onduleurs APsystems DS3 · prix extrapolé",big:true},
@@ -459,7 +459,7 @@ const CAT={
     C32:{kw:32,ph:"tri",ht:30000,scop:3.80,etas:117,p7:30.34,duoL:190,ref:"2 × Atlantic Alfea Excellia DUO A.I TRI 16 en cascade (montage à valider avec le fournisseur)",ext:true},
     C36:{kw:36,ph:"tri",ht:32000,scop:4.51,etas:140,p7:36,duoL:180,ref:"2 × Daikin Altherma 3 H HT 18 kW en cascade (montage à valider avec le fournisseur)",ext:true}
   },
-  bal:{150:{ht:6320,cop:2.94,ref:"ALTHEC Concerto 150 L (bibliothèque OBAT DCRF)"},200:{ht:5900,cop:3.11,ref:"ALTHEC Concerto 200 L (bibliothèque OBAT DCRF)"},250:{ht:6320,cop:3.13,ref:"ALTHEC Concerto 250 L (bibliothèque OBAT DCRF)"}},
+  bal:{150:{ht:6320,cop:2.94,ref:"ALTHEC Concerto 150 L (bibliothèque OBAT)"},200:{ht:5900,cop:3.11,ref:"ALTHEC Concerto 200 L (bibliothèque OBAT)"},250:{ht:6320,cop:3.13,ref:"ALTHEC Concerto 250 L (bibliothèque OBAT)"}},
   packs:{"3-11":31400,"3-14":33400,"3-16":36400,"6-11":38400,"6-14":41400,"6-16":43800}
 };
 const MARKET={
@@ -1060,7 +1060,7 @@ async function buildReport(){
     <div class="kp"><div><small>Rentabilisé en</small><b>${R.payback!==null?fx(R.payback,1)+' ans':'> 25 ans'}</b></div><div><small>Gain net 10 ans</small><b>${eur(R.years[9].cum)}</b></div><div><small>Gain net 20 ans</small><b>${eur(R.years[19].cum)}</b></div><div><small>Gain net 25 ans</small><b>${eur(R.years[24].cum)}</b></div></div>
     <h2>Aides</h2>
     <p style="font-size:9.5pt;margin:0">${R.on.pac?`MaPrimeRénov' ${eur(R.mpr)} et prime CEE ${eur(R.cee)} pour la pompe à chaleur (revenus « ${esc(R.rev)} »). `:''}${R.on.bal?`Prime CEE ${eur(R.ceeBal)} pour le ballon thermodynamique. `:''}${R.on.pv?`Solaire : TVA ${R.tvaPV===0.055?'5,5':'20'} %, rachat du surplus ${R.vb?'via batterie virtuelle':'1,1 c€/kWh (EDF OA, 20 ans)'}.`:''}</p>
-    <div class="sig"><div>Le client (« lu et approuvé »)</div><div>Le conseiller DCRF</div></div>
+    <div class="sig"><div>Le client (« lu et approuvé »)</div><div>Le conseiller Groupe Elevance</div></div>
     <p class="foot">Estimation non contractuelle établie à partir des informations déclarées et de données publiques (IGN, BDNB, PVGIS de la Commission européenne). Hypothèses : prix de l'électricité ${fx(R.pe,4)} €/kWh, hausse de l'énergie ${fx(v('infl'),1)} %/an, perte des panneaux 0,5 %/an. Les aides dépendent de l'éligibilité du foyer et du matériel au jour de la demande et peuvent évoluer (loi de finances 2027). Un crédit vous engage et doit être remboursé ; vérifiez vos capacités de remboursement avant de vous engager. Une visite technique confirme le dimensionnement avant travaux.</p>
   </div>`;
 }
@@ -1077,7 +1077,7 @@ $('phM').addEventListener('click',()=>{S.sel.ph='mono';S.sel.pac=S.sel.pac==='0'
 $('phT').addEventListener('click',()=>{S.sel.ph='tri';S.sel.pac=S.sel.pac==='0'?'0':'auto';update();});
 $('reset').addEventListener('click',()=>{location.reload();});
 let tt;function toast(m){let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t);}t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600);}
-$('copy').addEventListener('click',()=>{const L=[`Étude énergie DCRF – ${$('client').value||''} ${S.addr?.label||''}`.trim()];
+$('copy').addEventListener('click',()=>{const L=[`Étude énergie Groupe Elevance – ${$('client').value||''} ${S.addr?.label||''}`.trim()];
   equipRows(R).forEach(x=>L.push(`• ${x.name} : ${eur(x.price)} TTC`));
   L.push(`Reste à charge : ${eur(R.rac)} après ${eur(R.aides)} d'aides`);
   if(R.credit)L.push(`Mensualité : ${eur(R.mens)} sur ${R.N/12} ans`);

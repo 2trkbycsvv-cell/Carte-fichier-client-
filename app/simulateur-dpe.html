@@ -1,5 +1,6 @@
-<!doctype html><html><head><meta charset="utf-8"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#ffffff"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><a href="/" class="dcrf-back" style="display:flex;align-items:center;gap:6px;padding:10px 16px;font:600 15px system-ui,-apple-system,sans-serif;color:#3c8219;background:#ffffff;border-bottom:1px solid #e2e9e4;text-decoration:none;margin:0 calc(-1 * max(16px, env(safe-area-inset-left,0px)))">&#8249;&nbsp;Appli DCRF</a>
-<title>Simulateur DPE terrain</title>
+<!doctype html><html><head><meta charset="utf-8"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#ffffff"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><a href="/" class="dcrf-back" style="display:flex;align-items:center;gap:6px;padding:10px 16px;font:600 15px system-ui,-apple-system,sans-serif;color:#1F5C45;background:#ffffff;border-bottom:1px solid #e2e9e4;text-decoration:none;margin:0 calc(-1 * max(16px, env(safe-area-inset-left,0px)))">&#8249;&nbsp;Appli Elevance</a>
+<style>@media print{.dcrf-back{display:none!important}}</style>
+<title>Simulateur DPE · Groupe Elevance</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
@@ -7,7 +8,7 @@
 /* Layout : en-tête collant (progression + étiquette en direct), une question par écran avec tuiles, puis rapport client en sections */
 :root{
   --bg:#f3f6f5; --surface:#ffffff; --ink:#0f201b; --muted:#5a6a64; --line:#dbe3e0;
-  --accent:#0e6a5a; --accent-2:#e3f1ed; --accent-ink:#ffffff; --shadow:0 1px 2px rgba(15,32,27,.06),0 6px 20px rgba(15,32,27,.06);
+  --accent:#1F5C45; --accent-2:#E6F0EB; --accent-ink:#ffffff; --shadow:0 1px 2px rgba(15,32,27,.06),0 6px 20px rgba(15,32,27,.06);
   --good:#1e8a4c; --warn:#b26a00; --bad:#c3392b;
   --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
   --f-body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -15,11 +16,11 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0c1311; --surface:#141e1b; --ink:#e3ebe8; --muted:#97aaa3; --line:#25332f;
-  --accent:#48c2a3; --accent-2:#173029; --accent-ink:#04110d; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+  --accent:#7DC242; --accent-2:#1d3322; --accent-ink:#04110d; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
   --good:#4cc37a; --warn:#e3a33b; --bad:#ef6b5c; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0c1311; --surface:#141e1b; --ink:#e3ebe8; --muted:#97aaa3; --line:#25332f;
-  --accent:#48c2a3; --accent-2:#173029; --accent-ink:#04110d; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+  --accent:#7DC242; --accent-2:#1d3322; --accent-ink:#04110d; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
   --good:#4cc37a; --warn:#e3a33b; --bad:#ef6b5c; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--f-body);-webkit-font-smoothing:antialiased;

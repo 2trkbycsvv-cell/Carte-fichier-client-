@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Appli DCRF</title>
+<title>Appli Groupe Elevance</title>
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" type="image/png" href="/icon-192.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/elevance-192.png">
+<link rel="apple-touch-icon" href="/elevance-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="DCRF">
+<meta name="apple-mobile-web-app-title" content="Elevance">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#ffffff">
 </head>
@@ -18,14 +18,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
 <style>
-/* Appli DCRF — version claire : fond blanc lumineux, vert DCRF, bleu de la marque pour la direction.
+/* Appli Groupe Elevance (ex-DCRF) — version claire : fond blanc lumineux, vert, bleu de la marque pour la direction.
    Thème volontairement clair uniquement (appli de terrain, lisible en plein jour). */
 :root{
-  --bg:#f4f7f5; --panel:#ffffff; --panel2:#f1f5f2; --line:#e2e9e4; --fg:#13241b; --muted:#5d6e66;
-  --accent:#4a9a22; --accent-strong:#3c8219; --accent-ink:#ffffff; --accent-soft:#ebf6e3;
-  --brand-blue:#1f4fa3; --blue-soft:#e8eff9;
+  --bg:#f4f7f5; --panel:#ffffff; --panel2:#f1f5f2; --line:#e2e9e4; --fg:#1E2A25; --muted:#5d6e66;
+  --accent:#1F5C45; --accent-strong:#174A37; --accent-ink:#ffffff; --accent-soft:#E6F0EB;
+  --brand-blue:#4E8A1F; --blue-soft:#EEF6E4;
   --ok:#1e8a55; --ok-soft:#e1f4e9; --warn:#a06400; --warn-soft:#fdf3df; --bad:#c23b2a; --bad-soft:#fbe7e3; --info:#2563b8; --info-soft:#e6eefa;
-  --top:#ffffff; --top-ink:#13241b;
+  --top:#ffffff; --top-ink:#1E2A25;
   --shadow:0 1px 2px rgba(19,36,27,.04),0 6px 18px rgba(19,36,27,.06);
   --shadow-lg:0 2px 4px rgba(19,36,27,.04),0 14px 34px rgba(19,36,27,.08);
   --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
@@ -58,7 +58,7 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:700;letter-spacing:.01em;margin:0
 .nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--muted);font-size:12px;font-weight:600;padding:4px 0;border-radius:10px;min-width:0}
 .nav a svg{width:24px;height:24px}
 .nav a[aria-current="page"]{color:var(--accent)}
-.nav a.plus span.ic{width:46px;height:46px;border-radius:14px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;margin-top:-14px;box-shadow:0 4px 14px rgba(79,138,31,.35)}
+.nav a.plus span.ic{width:46px;height:46px;border-radius:14px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;margin-top:-14px;box-shadow:0 4px 14px rgba(31,92,69,.35)}
 .nav a.plus span.ic svg{width:26px;height:26px}
 .nav .dot{position:absolute;margin-left:18px;margin-top:-2px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--bad);color:#fff;font-size:10.5px;font-weight:700;display:grid;place-items:center}
 .nav a{position:relative}
@@ -199,12 +199,12 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:700;letter-spacing:.01em;margin:0
   .nav a.plus{background:var(--accent);color:#fff}
 }
 .hero{position:relative;overflow:hidden;border-radius:20px;padding:20px;display:grid;gap:16px;
-  background:linear-gradient(140deg,#e4f3d8 0%,#f3faee 45%,#ffffff 100%);border:1px solid #d7ebc8;box-shadow:var(--shadow)}
+  background:linear-gradient(140deg,#E3EFE8 0%,#F7F3EC 45%,#ffffff 100%);border:1px solid #D3E4DA;box-shadow:var(--shadow)}
 .hero::after{content:"";position:absolute;right:-30px;top:-34px;width:150px;height:150px;opacity:.18;pointer-events:none;
-  background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M4 20L20 6l16 14' fill='none' stroke='%234a9a22' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='10' y='22' width='20' height='13' rx='2' fill='none' stroke='%234a9a22' stroke-width='3.5'/%3E%3C/svg%3E")}
+  background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M4 20L20 6l16 14' fill='none' stroke='%231F5C45' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='10' y='22' width='20' height='13' rx='2' fill='none' stroke='%231F5C45' stroke-width='3.5'/%3E%3C/svg%3E")}
 .hero .hello h2{font-size:32px;color:var(--fg)}
 .hero .hello p{color:var(--muted);font-weight:500}
-.hero .stats .stat{border:1px solid rgba(74,154,34,.18);box-shadow:none;background:rgba(255,255,255,.85)}
+.hero .stats .stat{border:1px solid rgba(31,92,69,.18);box-shadow:none;background:rgba(255,255,255,.85)}
 .stat b{color:var(--fg)}
 .stat:nth-child(2) b{color:var(--accent-strong)}
 .card{border-radius:16px}
@@ -218,7 +218,7 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:700;letter-spacing:.01em;margin:0
 .tool.dir:hover{border-color:var(--brand-blue)}
 .tag{background:var(--blue-soft);color:var(--brand-blue)}
 .evt{border-radius:14px;box-shadow:var(--shadow);border-color:var(--line)}
-.btn.primary{box-shadow:0 4px 14px rgba(74,154,34,.28)}
+.btn.primary{box-shadow:0 4px 14px rgba(31,92,69,.28)}
 .btn.primary:hover{background:var(--accent-strong)}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .f input,.f select,.f textarea{background:#fbfcfb}
@@ -236,10 +236,10 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:700;letter-spacing:.01em;margin:0
 .login .hello h2{font-size:30px}
 .login > .small{text-align:center}
 .login-brand{width:76px;height:76px;border-radius:22px;margin:0 auto;display:grid;place-items:center;color:var(--accent);
-  background:linear-gradient(140deg,#e4f3d8,#ffffff);border:1px solid #d7ebc8;box-shadow:var(--shadow)}
+  background:linear-gradient(140deg,#E3EFE8,#ffffff);border:1px solid #D3E4DA;box-shadow:var(--shadow)}
 .login-brand svg{width:42px;height:42px}
 .login-brand.pulse{animation:pulse 1.8s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(74,154,34,.10),var(--shadow)}}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(31,92,69,.10),var(--shadow)}}
 .req{display:grid;gap:10px}
 .req-h{display:flex;gap:12px;align-items:center}
 .req-h .av{width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--accent-strong);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
@@ -309,11 +309,100 @@ dialog::backdrop{background:rgba(19,36,27,.35)}
 .top{top:env(safe-area-inset-top,0px);padding-top:8px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--top)}
 
+.brand{align-items:center;gap:8px;text-decoration:none}
+.brand svg{height:32px}
+.brand-txt{display:grid;line-height:.95;font-family:var(--f-disp);color:#2F3337}
+.brand-txt small{font-size:11px;font-weight:600;letter-spacing:.18em}
+.brand-txt b{font-size:19px;font-weight:700;color:#1F5C45;letter-spacing:.02em}
+
+/* ================= v2 · ergonomie commerciale ================= */
+.hero{gap:12px;padding:16px}
+.hero .hello h2{font-size:27px}
+.hero .hello p{font-size:14.5px}
+.seg{display:inline-flex;justify-self:start;background:rgba(255,255,255,.75);border:1px solid rgba(31,92,69,.18);border-radius:11px;padding:3px;gap:2px}
+.seg button{border:0;background:none;border-radius:8px;padding:6px 14px;font-weight:700;font-size:14px;color:var(--muted);cursor:pointer;min-height:32px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.hero .stat span{font-size:12.5px}
+.ref{margin:0;color:var(--fg);font-size:15px}
+.ref.small{color:var(--muted);font-size:13.5px}
+.cta{display:flex;gap:8px;align-items:stretch}
+.cta .btn.primary{flex:1;min-height:54px;font-size:17px;border-radius:14px;white-space:nowrap}
+.cta .btn:not(.primary){min-height:54px;border-radius:14px;background:rgba(255,255,255,.85)}
+.coach{display:grid;gap:8px;border-left:4px solid var(--accent)}
+.coach h3{display:flex;gap:8px;align-items:center;font-size:19px}
+.coach h3 svg{width:20px;height:20px;color:var(--accent)}
+.coach ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.coach li{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.4}
+.coach li::before{content:"";width:7px;height:7px;border-radius:50%;background:#7DC242;margin-top:8px;flex:none}
+.todo{display:grid;gap:8px}
+.todo a{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;text-decoration:none;color:var(--fg);box-shadow:var(--shadow);min-height:58px}
+.todo a:active{transform:scale(.99)}
+.todo .n{font-family:var(--f-disp);font-size:26px;font-weight:700;min-width:30px;text-align:center;line-height:1}
+.todo .n.warn{color:var(--warn)}.todo .n.bad{color:var(--bad)}.todo .n.info{color:var(--info)}.todo .n.ok{color:var(--ok)}
+.todo .l{flex:1;min-width:0;font-weight:700;line-height:1.25}
+.todo .l small{display:block;color:var(--muted);font-weight:500;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.todo svg{width:18px;height:18px;color:var(--muted);flex:none}
+.rank{display:grid;gap:6px}
+.rk{display:grid;grid-template-columns:26px 34px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.rk.rk-me{border-color:var(--accent);background:var(--accent-soft)}
+.rk .pos{font-family:var(--f-disp);font-weight:700;font-size:18px;text-align:center;color:var(--muted)}
+.rk .av{width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent-strong);display:grid;place-items:center;font-weight:700;font-size:13px}
+.rk.rk-me .av{background:#fff}
+.rk b{display:block;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk .bar{height:6px;border-radius:3px;background:var(--panel2);overflow:hidden;margin-top:5px}
+.rk .bar i{display:block;height:100%;background:linear-gradient(90deg,#1F5C45,#7DC242);border-radius:3px}
+.rk .v{text-align:right;font-weight:700;white-space:nowrap;font-size:15px}
+.rk .v small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
+.rdv{display:grid;grid-template-columns:74px minmax(0,1fr);gap:2px 12px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--info);border-radius:14px;padding:12px;box-shadow:var(--shadow)}
+.rdv .h{font-family:var(--f-disp);font-size:22px;white-space:nowrap;font-weight:700;color:var(--info);grid-row:span 2;line-height:1.05}
+.rdv .h small{display:block;font-family:var(--f-body);font-size:12px;color:var(--muted);font-weight:600;text-transform:capitalize}
+.rdv b{font-size:16.5px}
+.rdv .m{color:var(--muted);font-size:14px;line-height:1.35}
+.rdv .row{grid-column:1/-1;margin-top:8px}
+.rdv .row .btn{flex:1}
+.dossier{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.dossier b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dossier small{grid-column:1/-1;color:var(--muted);font-size:13px}
+.st{font-size:12.5px;font-weight:700;border-radius:99px;padding:4px 9px;white-space:nowrap;flex:none}
+.st.ok{background:var(--ok-soft);color:var(--ok)}.st.warn{background:var(--warn-soft);color:var(--warn)}.st.bad{background:var(--bad-soft);color:var(--bad)}.st.info{background:var(--info-soft);color:var(--info)}
+.step-h{display:flex;gap:12px;align-items:center;margin-top:10px}
+.step-n{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--f-disp);font-weight:700;font-size:18px;display:grid;place-items:center;flex:none}
+.step-n.dir{background:var(--brand-blue)}
+.step-n svg{width:18px;height:18px}
+.step-h h2{font-size:20px}
+.step-h p{margin:0;color:var(--muted);font-size:13.5px}
+.client-card{border-left:4px solid #7DC242}
+.cli-on{display:flex;gap:12px;align-items:center}
+.cli-on .av{width:44px;height:44px;border-radius:50%;background:var(--accent-soft);color:var(--accent-strong);display:grid;place-items:center;font-weight:700;flex:none}
+.cli-on .info{flex:1;min-width:0;display:grid}
+.cli-on b{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cli-on small{color:var(--muted);font-size:13px}
+.tag.pre{background:var(--accent-soft);color:var(--accent-strong)}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill-opt{border:1.5px solid var(--line);background:var(--panel);border-radius:99px;padding:8px 14px;font-weight:600;font-size:15px;cursor:pointer;min-height:42px}
+.pill-opt[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.f > label:not([for]){font-weight:700;font-size:14.5px}
+.tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.tags span{font-size:12px;font-weight:700;background:var(--panel2);border-radius:6px;padding:2px 7px;color:#3c4c44}
+.success{justify-items:stretch;text-align:center}
+.success .big{font-size:60px;line-height:1;margin-top:12px}
+.next-card{display:grid;gap:8px;text-align:left}
+.next{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--fg);font-weight:700;background:var(--panel)}
+.next > span:nth-child(2){flex:1}
+.next small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.next .k{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.next svg{width:18px;height:18px;color:var(--muted)}
+.me{position:relative}
+.medot{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;border-radius:9px;background:var(--bad);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px;border:2px solid #fff}
+.foot-note{font-size:12.5px;color:var(--muted);margin:0}
+.btn.sm svg{width:17px;height:17px}
+@media (max-width:370px){.nav a span:not(.ic):not(.dot){font-size:11px}.hero .stat b{font-size:21px}}
+.ref .maj{display:block;font-size:12px;color:var(--muted);margin-top:2px}
 </style>
 <div class="app" id="app">
   <header class="top">
-    <a class="brand" href="#accueil" aria-label="Accueil DCRF">
-      <svg viewBox="0 0 130 40" aria-hidden="true"><path d="M5 22L20 9l15 13" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="11" y="24" width="18" height="10" rx="1.5" fill="none" stroke="var(--accent)" stroke-width="4"/><text x="42" y="31" font-family="'Barlow Condensed','Arial Narrow',sans-serif" font-weight="700" font-size="28" fill="currentColor">DCRF</text><rect x="111" y="11" width="5" height="6" fill="#1f4fa3"/><rect x="116" y="11" width="5" height="6" fill="#fff"/><rect x="121" y="11" width="5" height="6" fill="#d7262f"/></svg>
+    <a class="brand" href="#accueil" aria-label="Accueil Groupe Elevance">
+      <svg viewBox="0 0 250 262" aria-hidden="true"><path d="M20 244V102L125 20l106 84" fill="none" stroke="#1F5C45" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 188l49-40 49 40" fill="none" stroke="#7DC242" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 228l49-40 49 40" fill="none" stroke="#F5C9A0" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-txt"><small>GROUPE</small><b>ELEVANCE</b></span>
     </a>
     <h1 class="title" id="title">Accueil</h1>
     <button class="me" id="meBtn" type="button" aria-label="Mon compte"><span id="meInit">··</span></button>
@@ -328,7 +417,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script type="module">
-// Types d'événements DCRF : qui peut les déclarer, qui est prévenu.
+// Types d'événements Groupe Elevance : qui peut les déclarer, qui est prévenu.
 // Fichier partagé entre l'appli (navigateur) et le serveur (Pages Functions).
 
 const ROLES = {
@@ -452,34 +541,43 @@ function notifText(evt) {
   return { title, body: bits.filter(Boolean).join(" · ").slice(0, 240) };
 }
 
-// Appli DCRF — accueil, outils, fil des événements, déclaration, équipe, notifications
+// Appli Groupe Elevance — accueil, outils, fil des événements, déclaration, équipe, notifications
 
 /* ================= Outils regroupés ================= */
 const T = ["admin", "vendeur", "apporteur"];
-const TOOLS = [
-  { nom: "Carte clients", desc: "Tes fichiers clients sur la carte", url: "carte.html", roles: T, sec: "terrain", ic: "map" },
-  { nom: "Ciblage DPE", desc: "Repérer les passoires pour le porte-à-porte", url: "ciblage-dpe.html", roles: T, sec: "terrain", ic: "target" },
-  { nom: "Étude Solaire & PAC", desc: "Panneaux, PAC, batterie : visuel, synthèse et transfert de charge", url: "simulateur-solaire.html", roles: T, sec: "terrain", ic: "sun" },
-  { nom: "Simulateur DPE", desc: "Étiquette, travaux et aides chez le client", url: "simulateur-dpe.html", roles: T, sec: "terrain", ic: "gauge" },
-  { nom: "Bilan habitat", desc: "Bilan de conformité à remplir sur place", url: "bilan-habitat.html", roles: T, sec: "terrain", ic: "clip" },
-  { nom: "Fiches chantier", desc: "18 fiches techniques en PDF, photos comprises", url: "fiches-chantier.html", roles: [...T, "pose"], sec: "terrain", ic: "file" },
-  { nom: "Formation vendeur", desc: "Le guide du vendeur conseil", url: "https://claude.ai/code/artifact/9307fe44-9b3b-4421-8191-73aacd7e8caa", claude: true, roles: T, sec: "terrain", ic: "book" },
-  { nom: "Pilotage DCRF", desc: "Ventes, poses, encaissements, alertes", url: "https://claude.ai/code/artifact/a9d5b27c-6d8f-413c-9b20-52a4b6e93283", claude: true, roles: ["admin"], sec: "direction", ic: "chart" },
-  { nom: "Tableur de reporting", desc: "Le Google Sheets de l'équipe", url: "https://docs.google.com/spreadsheets/d/1uWoYph7SJgwmlbhUv66NutISEa5FonhZoHqLxH1nhm0/edit", ext: true, roles: ["admin"], sec: "direction", ic: "table" },
-  { nom: "RDV leads Palorys", desc: "Qualifiés, non qualifiés, à réclamer", url: "https://claude.ai/code/artifact/241992c2-69aa-4e6f-ba27-635eb94ab2d5", claude: true, roles: ["admin"], sec: "direction", ic: "phone" },
-  { nom: "Facturation Palorys", desc: "Contrôle de la facture du prestataire", url: "https://claude.ai/code/artifact/27aedc4d-1ef5-4073-98ab-d6f2cbd1feaf", claude: true, roles: ["admin"], sec: "direction", ic: "euro" },
-  { nom: "Brief commercial", desc: "Préparer le briefing du lundi", url: "https://claude.ai/code/artifact/65680097-c154-4d1d-a7e8-a3e511de52d2", claude: true, roles: ["admin"], sec: "direction", ic: "mega" },
-  { nom: "Contrôle dossier", desc: "Scanner un dossier papier avant de le donner à Florence", url: "https://claude.ai/artifact/SvRADxJdyTSyELY5oJRyoE", claude: true, roles: ["admin"], sec: "direction", ic: "clip" },
-  { nom: "Écosystème DCRF", desc: "La vue d'ensemble des outils", url: "https://claude.ai/code/artifact/3fa1be67-9c60-4c83-9fe0-d74e4e9f290c", claude: true, roles: ["admin"], sec: "direction", ic: "grid" },
-];
-const SECTIONS = { terrain: "Outils terrain", direction: "Direction" };
-
-const QUICK = {
-  admin: ["vente", "annulation", "financement_ok", "info"],
-  vendeur: ["vente", "annulation"],
-  apporteur: ["vente", "annulation"],
-  pose: ["pose_planifiee", "pose_terminee", "sav"],
+// Les outils suivent le parcours de vente : prospecter → découvrir → chiffrer → sécuriser → progresser
+const ETAPES = {
+  prospecter: { n: 1, titre: "Prospecter", sous: "Trouver le bon client" },
+  decouvrir: { n: 2, titre: "Découvrir chez le client", sous: "Comprendre la maison et le besoin" },
+  chiffrer: { n: 3, titre: "Chiffrer et convaincre", sous: "Montrer le projet et la mensualité" },
+  securiser: { n: 4, titre: "Sécuriser la vente", sous: "Dossier complet, chantier bien préparé" },
+  progresser: { n: 5, titre: "Progresser", sous: "Se former" },
+  direction: { n: 0, titre: "Direction", sous: "Pilotage et suivi" },
 };
+// client: true = l'outil s'ouvre déjà rempli avec le « client en cours »
+const TOOLS = [
+  { id: "carte", nom: "Carte clients", desc: "Tes fichiers clients sur la carte", url: "carte.html", roles: T, etape: "prospecter", ic: "map" },
+  { id: "ciblage", nom: "Ciblage DPE", desc: "Repérer les passoires pour le porte-à-porte", url: "ciblage-dpe.html", roles: T, etape: "prospecter", ic: "target" },
+  { id: "bilan", nom: "Bilan habitat", desc: "Le bilan à remplir avec le client, en PDF", url: "bilan-habitat.html", roles: T, etape: "decouvrir", ic: "clip", client: true },
+  { id: "dpe", nom: "Simulateur DPE", desc: "Étiquette, travaux et aides en 2 minutes", url: "simulateur-dpe.html", roles: T, etape: "decouvrir", ic: "gauge" },
+  { id: "solaire", nom: "Étude Solaire & PAC", desc: "Visuel sur la toiture, 3 formules, mensualité", url: "simulateur-solaire.html", roles: T, etape: "chiffrer", ic: "sun", client: true },
+  { id: "controle", nom: "Contrôle dossier", desc: "Scanner le dossier papier avant de le donner à Florence", url: "https://claude.ai/artifact/SvRADxJdyTSyELY5oJRyoE", claude: true, roles: T, etape: "securiser", ic: "check" },
+  { id: "fiches", nom: "Fiches chantier", desc: "Fiche technique + croquis + photos en PDF", url: "fiches-chantier.html", roles: [...T, "pose"], etape: "securiser", ic: "file", client: true },
+  { id: "formation", nom: "Formation vendeur", desc: "Le guide du vendeur conseil", url: "https://claude.ai/artifact/KA3vjE99hVgTPRs3mQA75K", claude: true, roles: T, etape: "progresser", ic: "book" },
+  { id: "pilotage", nom: "Pilotage Elevance", desc: "Ventes, poses, encaissements, alertes", url: "https://claude.ai/artifact/DgwewbVsaFbcwSshSNsy1p", claude: true, roles: ["admin"], etape: "direction", ic: "chart" },
+  { id: "tableur", nom: "Tableur de reporting", desc: "Le Google Sheets de l'équipe", url: "https://docs.google.com/spreadsheets/d/1uWoYph7SJgwmlbhUv66NutISEa5FonhZoHqLxH1nhm0/edit", ext: true, roles: ["admin"], etape: "direction", ic: "table" },
+  { id: "palorys", nom: "RDV leads Palorys", desc: "Qualifiés, non qualifiés, à réclamer", url: "https://claude.ai/artifact/5TYwED8hCd5KwdPaeyrq7r", claude: true, roles: ["admin"], etape: "direction", ic: "phone" },
+  { id: "facturation", nom: "Facturation Palorys", desc: "Contrôle de la facture du prestataire", url: "https://claude.ai/artifact/5uDP5eMNcunPSWMRQSZphL", claude: true, roles: ["admin"], etape: "direction", ic: "euro" },
+  { id: "brief", nom: "Brief du lundi", desc: "Le dernier brief commercial", url: "https://claude.ai/artifact/JBDGRxTqjNN6GCgdwQgEf8", claude: true, roles: ["admin"], etape: "direction", ic: "mega" },
+  { id: "ao", nom: "Veille AO", desc: "Appels d'offres ouverts", url: "https://claude.ai/artifact/LBVQmWbR5STcraSdQ9F78r", claude: true, roles: ["admin"], etape: "direction", ic: "search" },
+  { id: "ecosysteme", nom: "Écosystème Elevance", desc: "La vue d'ensemble des outils", url: "https://claude.ai/artifact/8rjit5tCkio28vsQhaU4Gs", claude: true, roles: ["admin"], etape: "direction", ic: "grid" },
+];
+// Raccourcis de l'accueil, par rôle (les 4 outils les plus utilisés)
+const FAVORIS = { vendeur: ["carte", "bilan", "solaire", "controle"], apporteur: ["carte", "bilan", "solaire", "controle"], admin: ["pilotage", "tableur", "palorys", "brief"], pose: ["fiches"] };
+
+const PRODUITS = ["PAC", "Solaire", "Isolation", "Toiture", "Façade", "Menuiseries", "Ballon thermo", "Autre"];
+const FINANCEMENTS = ["Comptant", "Sofinco", "Cetelem", "Franfinance", "Domofinance"];
+const MOTIFS = ["Rétractation", "Financement refusé", "Conjoint ou famille", "Prix", "Concurrence", "Technique", "Autre"];
 
 /* ================= Icônes ================= */
 const P = {
@@ -506,6 +604,13 @@ const P = {
   chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
   trophy: '<path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M8 20h8M10 17h4"/>',
   send: '<path d="M4 12l16-8-6 16-2-6z"/><path d="M12 14l8-10"/>',
+  tools: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M3 13h18M11 12v2h2v-2"/>',
+  check: '<path d="M9 4h6v3H9z"/><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 14l2 2 4-4"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/>',
+  pin: '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
 };
 const ico = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k] || ""}</svg>`;
 
@@ -525,6 +630,7 @@ function dayLabel(d) {
   const diff = Math.round((t - x) / 864e5);
   if (diff === 0) return "Aujourd'hui";
   if (diff === 1) return "Hier";
+  if (diff === -1) return "Demain";
   return d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
 }
 const hhmm = (d) => d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
@@ -561,56 +667,122 @@ async function api(path, opts = {}) {
 /* ---------- Démo (aperçu sans serveur) ---------- */
 const DEMO_TEAM = [
   { email: "t.hoarau.dcrf@gmail.com", nom: "Tristan", role: "admin" },
-  { email: "elias@dcrf.fr", nom: "Elias", role: "admin" },
-  { email: "florence@dcrf.fr", nom: "Florence", role: "admin" },
-  { email: "nourdine@dcrf.fr", nom: "Nourdine", role: "vendeur" },
-  { email: "yassine@dcrf.fr", nom: "Yassine", role: "vendeur" },
-  { email: "nora@dcrf.fr", nom: "Nora", role: "apporteur" },
-  { email: "baptiste@dcrf.fr", nom: "Baptiste", role: "apporteur" },
-  { email: "kamel@dcrf.fr", nom: "Kamel", role: "apporteur" },
-  { email: "steven@dcrf.fr", nom: "Steven", role: "pose" },
+  { email: "elias@exemple.fr", nom: "Elias", role: "admin" },
+  { email: "florence@exemple.fr", nom: "Florence", role: "admin" },
+  { email: "nourdine@exemple.fr", nom: "Nourdine", role: "vendeur" },
+  { email: "yassine@exemple.fr", nom: "Yassine", role: "vendeur" },
+  { email: "romain@exemple.fr", nom: "Romain", role: "vendeur" },
+  { email: "nora@exemple.fr", nom: "Nora", role: "apporteur" },
+  { email: "baptiste@exemple.fr", nom: "Baptiste", role: "apporteur" },
+  { email: "kamel@exemple.fr", nom: "Kamel", role: "apporteur" },
+  { email: "steven@exemple.fr", nom: "Steven", role: "pose" },
 ];
 const ago = (min) => new Date(Date.now() - min * 60e3).toISOString().replace("T", " ").slice(0, 19);
+// Date locale "AAAA-MM-JJTHH:MM" décalée de n jours, à l'heure h:m
+function localISO(nJours, h, m = 0) {
+  const d = new Date(); d.setDate(d.getDate() + nJours); d.setHours(h, m, 0, 0);
+  const p = (x) => String(x).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(h)}:${p(m)}`;
+}
+// Heures écoulées, bornées au mois en cours pour que l'aperçu ait toujours un mois rempli
+function hAgo(h) {
+  const debutMois = new Date(); debutMois.setDate(1); debutMois.setHours(0, 30, 0, 0);
+  const maxH = (Date.now() - debutMois) / 36e5;
+  const hh = maxH >= 450 ? h : Math.max(0.2, (h * maxH) / 450);
+  return ago(Math.round(hh * 60));
+}
+const V = (nom) => DEMO_TEAM.find((u) => u.nom === nom);
+// Ventes du mois dernier (non bornées) pour la comparaison
+function moisDernier(jour, h) { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - 1); d.setDate(jour); d.setHours(h, 0, 0, 0); return d.toISOString().replace("T", " ").slice(0, 19); }
+function demoEvt(type, h, o) {
+  const v = o.vendeur ? V(o.vendeur) : null, b = o.binome ? V(o.binome) : null, a = V(o.auteur || "Florence");
+  const e = { type, ...o, vendeur_email: v && v.email, vendeur_nom: v && v.nom, binome_email: b && b.email, binome_nom: b && b.nom, auteur_email: a.email, auteur_nom: a.nom, cree_le: hAgo(h) };
+  delete e.vendeur; delete e.binome; delete e.auteur;
+  return e;
+}
 let DEMO_FEED = [
-  { id: 7, type: "financement_ok", client: "M. Lafaye", vendeur_email: "t.hoarau.dcrf@gmail.com", vendeur_nom: "Tristan", organisme: "Sofinco", montant: 13298, auteur_email: "florence@dcrf.fr", auteur_nom: "Florence", cree_le: ago(18) },
-  { id: 6, type: "vente", client: "Mme Bernard", ville: "Saumur", vendeur_email: "nourdine@dcrf.fr", vendeur_nom: "Nourdine", montant: 9850, commentaire: "Hydrofuge + gouttières, financement Sofinco en cours", auteur_email: "florence@dcrf.fr", auteur_nom: "Florence", cree_le: ago(95) },
-  { id: 5, type: "pose_planifiee", client: "M. et Mme Roy", ville: "Chinon", vendeur_email: "yassine@dcrf.fr", vendeur_nom: "Yassine", date_evt: "2026-10-27T08:00", auteur_email: "steven@dcrf.fr", auteur_nom: "Steven", cree_le: ago(180) },
-  { id: 4, type: "annulation", client: "M. Petit", ville: "Angers", vendeur_email: "yassine@dcrf.fr", vendeur_nom: "Yassine", montant: 7400, commentaire: "Délai de rétractation, conjoint opposé", auteur_email: "florence@dcrf.fr", auteur_nom: "Florence", cree_le: ago(60 * 26) },
-  { id: 3, type: "info", commentaire: "Briefing lundi 8h30 au bureau. Ramenez vos fiches de la semaine.", auteur_email: "t.hoarau.dcrf@gmail.com", auteur_nom: "Tristan", cree_le: ago(60 * 27) },
-  { id: 2, type: "vente", client: "Mme Garnier", ville: "Loudun", vendeur_email: "nora@dcrf.fr", vendeur_nom: "Nora", montant: 15600, auteur_email: "florence@dcrf.fr", auteur_nom: "Florence", cree_le: ago(60 * 50) },
-  { id: 1, type: "pose_terminee", client: "M. Lemoine", ville: "Bourgueil", vendeur_email: "nourdine@dcrf.fr", vendeur_nom: "Nourdine", commentaire: "Photos envoyées", auteur_email: "steven@dcrf.fr", auteur_nom: "Steven", cree_le: ago(60 * 52) },
-];
+  demoEvt("rdv", 2, { client: "Mme Rousseau", ville: "Cinais", vendeur: "Nourdine", date_evt: localISO(0, 9, 30), note: "Lead Palorys · combles + PAC", auteur: "Tristan" }),
+  demoEvt("rdv", 2, { client: "M. Blanc", ville: "Seuilly", vendeur: "Nourdine", date_evt: localISO(0, 14, 30), note: "Lead Palorys · facture fioul 2 400 €/an", auteur: "Tristan" }),
+  demoEvt("rdv", 2, { client: "M. Dubois", ville: "Chinon", vendeur: "Yassine", date_evt: localISO(0, 10, 0), note: "Call center · toiture", auteur: "Tristan" }),
+  demoEvt("rdv", 2, { client: "Mme Lenoir", ville: "Bourgueil", vendeur: "Tristan", date_evt: localISO(0, 17, 0), note: "Recommandation de Mme Chevalier", auteur: "Tristan" }),
+  demoEvt("rdv", 2, { client: "M. Girard", ville: "Saumur", vendeur: "Romain", date_evt: localISO(1, 11, 0), note: "Lead Palorys", auteur: "Tristan" }),
+  demoEvt("sav", 26, { client: "M. Lemoine", ville: "Bourgueil", vendeur: "Nourdine", note: "Une tuile à reprendre côté nord", auteur: "Steven" }),
+  demoEvt("info", 27, { commentaire: "Briefing lundi 8h30 au bureau. Ramenez vos dossiers de la semaine.", auteur: "Tristan" }),
+  demoEvt("vente", 30, { client: "Mme Bernard", ville: "Saumur", vendeur: "Nourdine", montant: 9850, produits: ["Toiture"], financement: "Sofinco", devis: "D202600631" }),
+  demoEvt("financement_ok", 40, { client: "M. Lafaye", vendeur: "Tristan", organisme: "Sofinco", montant: 13298 }),
+  demoEvt("pose_planifiee", 20, { client: "M. et Mme Roy", ville: "Chinon", vendeur: "Yassine", binome: "Romain", date_evt: localISO(2, 8, 0), auteur: "Steven" }),
+  demoEvt("annulation", 50, { client: "M. Petit", ville: "Angers", vendeur: "Yassine", montant: 7400, motif: "Rétractation", note: "Conjoint opposé" }),
+  demoEvt("vente", 60, { client: "M. Lafaye", ville: "Chinon", vendeur: "Tristan", montant: 13298, produits: ["Toiture"], financement: "Sofinco", devis: "D202600524" }),
+  demoEvt("financement_ok", 80, { client: "M. et Mme Roy", vendeur: "Yassine", organisme: "Cetelem", montant: 18400 }),
+  demoEvt("encaissement", 90, { client: "Mme Garnier", vendeur: "Nora", montant: 15600 }),
+  demoEvt("vente", 100, { client: "M. et Mme Roy", ville: "Chinon", vendeur: "Yassine", binome: "Romain", montant: 18400, produits: ["PAC"], financement: "Cetelem", devis: "D202600588" }),
+  demoEvt("vente", 150, { client: "M. Petit", ville: "Angers", vendeur: "Yassine", montant: 7400, produits: ["Isolation"], financement: "Comptant" }),
+  demoEvt("pose_terminee", 160, { client: "Mme Garnier", ville: "Loudun", vendeur: "Nora", note: "Photos envoyées", auteur: "Steven" }),
+  demoEvt("vente", 170, { client: "Mme Garnier", ville: "Loudun", vendeur: "Nora", montant: 15600, produits: ["Isolation", "Façade"], financement: "Comptant" }),
+  demoEvt("pose_terminee", 175, { client: "M. Lemoine", ville: "Bourgueil", vendeur: "Nourdine", auteur: "Steven" }),
+  demoEvt("financement_refus", 200, { client: "M. Faure", vendeur: "Kamel", organisme: "Domofinance", montant: 11200 }),
+  demoEvt("vente", 220, { client: "M. Faure", ville: "Richelieu", vendeur: "Kamel", montant: 11200, produits: ["PAC", "Ballon thermo"], financement: "Domofinance" }),
+  demoEvt("vente", 250, { client: "Mme Chevalier", ville: "Bourgueil", vendeur: "Baptiste", binome: "Nourdine", montant: 22900, produits: ["Solaire"], financement: "Sofinco" }),
+  demoEvt("vente", 300, { client: "M. Moreau", ville: "Azay-le-Rideau", vendeur: "Romain", montant: 8700, produits: ["Menuiseries"], financement: "Comptant" }),
+  demoEvt("financement_ok", 310, { client: "Mme Perrin", vendeur: "Nourdine", organisme: "Franfinance", montant: 16450 }),
+  demoEvt("vente", 330, { client: "Mme Perrin", ville: "L'Île-Bouchard", vendeur: "Nourdine", montant: 16450, produits: ["PAC"], financement: "Franfinance" }),
+  demoEvt("vente", 420, { client: "M. Lemoine", ville: "Bourgueil", vendeur: "Nourdine", montant: 12100, produits: ["Toiture"], financement: "Comptant" }),
+  demoEvt("pose_planifiee", 380, { client: "Mme Perrin", ville: "L'Île-Bouchard", vendeur: "Nourdine", date_evt: localISO(5, 8, 0), auteur: "Steven" }),
+  { ...demoEvt("vente", 0, { client: "M. Leroy", ville: "Chinon", vendeur: "Yassine", montant: 14200, produits: ["PAC"], financement: "Sofinco" }), cree_le: moisDernier(6, 15) },
+  { ...demoEvt("vente", 0, { client: "Mme Fontaine", ville: "Loudun", vendeur: "Nourdine", montant: 9600, produits: ["Toiture"], financement: "Comptant" }), cree_le: moisDernier(12, 11) },
+  { ...demoEvt("vente", 0, { client: "M. Mercier", ville: "Saumur", vendeur: "Romain", montant: 21300, produits: ["Solaire"], financement: "Cetelem" }), cree_le: moisDernier(19, 17) },
+  { ...demoEvt("annulation", 0, { client: "M. Mercier", ville: "Saumur", vendeur: "Romain", montant: 21300, motif: "Financement refusé" }), cree_le: moisDernier(24, 10) },
+  { ...demoEvt("vente", 0, { client: "Mme Lambert", ville: "Bourgueil", vendeur: "Kamel", montant: 11900, produits: ["Isolation"], financement: "Comptant" }), cree_le: moisDernier(26, 16) },
+  { ...demoEvt("financement_ok", 0, { client: "M. Leroy", vendeur: "Yassine", organisme: "Sofinco", montant: 14200 }), cree_le: moisDernier(9, 10) },
+  { ...demoEvt("pose_terminee", 0, { client: "M. Leroy", ville: "Chinon", vendeur: "Yassine", auteur: "Steven" }), cree_le: moisDernier(20, 17) },
+  { ...demoEvt("encaissement", 0, { client: "M. Leroy", vendeur: "Yassine", montant: 14200 }), cree_le: moisDernier(27, 9) },
+  { ...demoEvt("pose_terminee", 0, { client: "Mme Fontaine", ville: "Loudun", vendeur: "Nourdine", auteur: "Steven" }), cree_le: moisDernier(22, 17) },
+  { ...demoEvt("encaissement", 0, { client: "Mme Fontaine", vendeur: "Nourdine", montant: 9600 }), cree_le: moisDernier(28, 9) },
+  demoEvt("pose_planifiee", 300, { client: "Mme Lambert", ville: "Bourgueil", vendeur: "Kamel", date_evt: localISO(3, 8, 0), auteur: "Steven" }),
+].sort((a, b) => (a.cree_le < b.cree_le ? 1 : -1)).map((e, i, arr) => ({ ...e, id: arr.length - i }));
 let DEMO_CHAT = [
-  { id: 1, email: "elias@dcrf.fr", nom: "Elias", type: "msg", texte: "Bravo à tous pour la semaine, on lâche rien 💪", cree_le: ago(60 * 26), reactions: [{ email: "nourdine@dcrf.fr", emoji: "🔥" }, { email: "yassine@dcrf.fr", emoji: "💪" }], participants: [] },
-  { id: 2, email: "t.hoarau.dcrf@gmail.com", nom: "Tristan", type: "defi", defi_titre: "Le premier à 3 ventes cette semaine", texte: "Le gagnant choisit le resto vendredi midi. Ventes signées et non annulées.", defi_fin: "2026-10-30", cree_le: ago(60 * 25), reactions: [{ email: "elias@dcrf.fr", emoji: "🏆" }], participants: [{ email: "nourdine@dcrf.fr", nom: "Nourdine" }, { email: "yassine@dcrf.fr", nom: "Yassine" }, { email: "nora@dcrf.fr", nom: "Nora" }] },
-  { id: 3, email: "nourdine@dcrf.fr", nom: "Nourdine", type: "msg", texte: "Yassine prépare ta carte bleue pour le resto 😂", cree_le: ago(60 * 24), reactions: [{ email: "t.hoarau.dcrf@gmail.com", emoji: "😂" }, { email: "nora@dcrf.fr", emoji: "😂" }], participants: [] },
-  { id: 4, email: "yassine@dcrf.fr", nom: "Yassine", type: "msg", texte: "On en reparle vendredi 😏 Je viens de signer Mme Bernard", cree_le: ago(90), reactions: [{ email: "elias@dcrf.fr", emoji: "👍" }], participants: [] },
-  { id: 5, email: "steven@dcrf.fr", nom: "Steven", type: "msg", texte: "Pose Roy mardi 8h, je prends l'échafaudage ce soir", cree_le: ago(40), reactions: [], participants: [] },
+  { id: 1, email: "elias@exemple.fr", nom: "Elias", type: "msg", texte: "Bravo à tous pour la semaine, on lâche rien 💪", cree_le: ago(60 * 26), reactions: [{ email: "nourdine@exemple.fr", emoji: "🔥" }, { email: "yassine@exemple.fr", emoji: "💪" }], participants: [] },
+  { id: 2, email: "t.hoarau.dcrf@gmail.com", nom: "Tristan", type: "defi", defi_titre: "Le premier à 3 ventes cette semaine", texte: "Le gagnant choisit le resto vendredi midi. Ventes signées et non annulées.", defi_fin: localISO(4, 0).slice(0, 10), cree_le: ago(60 * 25), reactions: [{ email: "elias@exemple.fr", emoji: "🏆" }], participants: [{ email: "nourdine@exemple.fr", nom: "Nourdine" }, { email: "yassine@exemple.fr", nom: "Yassine" }, { email: "nora@exemple.fr", nom: "Nora" }] },
+  { id: 3, email: "nourdine@exemple.fr", nom: "Nourdine", type: "msg", texte: "Yassine prépare ta carte bleue pour le resto 😂", cree_le: ago(60 * 24), reactions: [{ email: "t.hoarau.dcrf@gmail.com", emoji: "😂" }, { email: "nora@exemple.fr", emoji: "😂" }], participants: [] },
+  { id: 4, email: "yassine@exemple.fr", nom: "Yassine", type: "msg", texte: "On en reparle vendredi 😏", cree_le: ago(90), reactions: [{ email: "elias@exemple.fr", emoji: "👍" }], participants: [] },
+  { id: 5, email: "steven@exemple.fr", nom: "Steven", type: "msg", texte: "Pose Roy dans 2 jours 8h, je prends l'échafaudage la veille", cree_le: ago(40), reactions: [], participants: [] },
 ];
 let demoRole = "admin";
 function demoMe() {
-  const m = { admin: DEMO_TEAM[0], vendeur: DEMO_TEAM[3], apporteur: DEMO_TEAM[5], pose: DEMO_TEAM[8] }[demoRole];
-  return { ...m, vapidPublicKey: null, equipe: DEMO_TEAM, appareils: 0, coach: demoRole === "admin" };
+  const m = { admin: DEMO_TEAM[0], vendeur: DEMO_TEAM[3], apporteur: DEMO_TEAM[6], pose: DEMO_TEAM[9] }[demoRole];
+  return { ...m, vapidPublicKey: null, equipe: DEMO_TEAM, appareils: 0, chatDernier: 5, coach: demoRole === "admin" };
 }
+// Chiffres du tableur (envoyés par le script Google toutes les 5 minutes) : CA HT, objectifs
 const DEMO_STATS = {
-  maj: "31/10/2026 13:30", joursRestants: 0,
+  maj: "01/12/2026 18:30", joursRestants: 20,
   jour: { ca: 0, ventes: 0, annulations: 0, caAnnule: 0, obj: 10846, pct: 0, panier: 0, top: null, vendeurs: [] },
-  semaine: { ca: 57515, ventes: 5, annulations: 1, caAnnule: 4900, obj: 54231, pct: 106, panier: 11503, top: { nom: "Yassine", ca: 23399 }, vendeurs: [] },
-  mois: { ca: 176687, ventes: 18, annulations: 13, caAnnule: 109654, obj: 235000, pct: 75, panier: 9816, reste: 58313, parJour: 0, top: { nom: "Tristan", ca: 45552 },
-    vendeurs: [{ nom: "Tristan", ca: 45552, obj: 50000, pct: 91 }, { nom: "Nora", ca: 44124, obj: 40000, pct: 110 }, { nom: "Yassine", ca: 41112, obj: 25000, pct: 164 }, { nom: "Nourdine", ca: 35175, obj: 50000, pct: 70 }, { nom: "Baptiste", ca: 10725, obj: 40000, pct: 27 }, { nom: "Kamel", ca: 0, obj: 30000, pct: 0 }] },
+  semaine: { ca: 12450, ventes: 1, annulations: 0, caAnnule: 0, obj: 54231, pct: 23, panier: 12450, top: { nom: "Nourdine", ca: 12450 }, vendeurs: [] },
+  mois: { ca: 112620, ventes: 10, annulations: 1, caAnnule: 6730, obj: 235000, pct: 48, panier: 11262, reste: 122380, parJour: 6119, top: { nom: "Nourdine", ca: 41520 },
+    vendeurs: [{ nom: "Nourdine", ca: 41520, obj: 50000, pct: 83 }, { nom: "Romain", ca: 15980, obj: 25000, pct: 64 }, { nom: "Nora", ca: 14180, obj: 40000, pct: 35 }, { nom: "Yassine", ca: 13950, obj: 25000, pct: 56 }, { nom: "Tristan", ca: 12090, obj: 50000, pct: 24 }, { nom: "Baptiste", ca: 10400, obj: 40000, pct: 26 }, { nom: "Kamel", ca: 4500, obj: 30000, pct: 15 }] },
 };
+// Ce que chaque rôle voit dans le fil.
+// Vendeurs et apporteurs voient aussi les VENTES de l'équipe (émulation, classement) — à faire côté serveur.
+function demoVisible(e, me) {
+  if (me.role === "admin") return true;
+  if (me.role === "pose") return VISIBLES_POSE.includes(e.type);
+  const mien = e.vendeur_email === me.email || e.binome_email === me.email;
+  return mien || e.type === "info" || e.type === "vente";
+}
 async function demoApi(path, opts) {
-  await new Promise((r) => setTimeout(r, 150));
+  await new Promise((r) => setTimeout(r, 120));
   const me = demoMe();
   if (path === "/api/moi") return me;
   if (path === "/api/coach") return { stats: DEMO_STATS };
+  if (path === "/api/stats") return { stats: me.role === "pose" ? null : DEMO_STATS };
   if (path.startsWith("/api/evenements") && (opts.method || "GET") === "GET") {
-    const vis = DEMO_FEED.filter((e) => me.role === "admin" || (me.role === "pose" ? ["vente", "annulation", "financement_ok", "pose_planifiee", "pose_terminee", "sav", "info"].includes(e.type) : e.vendeur_email === me.email || e.type === "info"));
-    return { evenements: vis, suite: false };
+    return { evenements: DEMO_FEED.filter((e) => demoVisible(e, me)), suite: false };
   }
   if (path === "/api/evenements" && opts.method === "POST") {
-    const b = opts.body, v = DEMO_TEAM.find((x) => x.email === (me.role === "admin" || me.role === "pose" ? b.vendeur_email : me.email));
-    const e = { ...b, id: Date.now(), vendeur_nom: v ? v.nom : null, vendeur_email: v ? v.email : null, auteur_email: me.email, auteur_nom: me.nom, cree_le: ago(0) };
+    const b = opts.body;
+    const v = DEMO_TEAM.find((x) => x.email === (me.role === "admin" || me.role === "pose" ? b.vendeur_email : me.email));
+    const bi = DEMO_TEAM.find((x) => x.email === b.binome_email);
+    const e = { ...b, id: Date.now(), vendeur_nom: v ? v.nom : null, vendeur_email: v ? v.email : null, binome_nom: bi ? bi.nom : null, binome_email: bi ? bi.email : null, auteur_email: me.email, auteur_nom: me.nom, cree_le: ago(0) };
+    if (e.montant) e.montant = +e.montant;
     DEMO_FEED.unshift(e);
     return { ok: true, evenement: e, prevenus: 3 };
   }
@@ -619,7 +791,6 @@ async function demoApi(path, opts) {
   if (path === "/api/utilisateurs") return { ok: true };
   if (path === "/api/sessions" && (opts.method || "GET") === "GET") return { sessions: [
     { id: 91, email: "lucas.martin@gmail.com", nom: "Lucas Martin", role: "attente", statut: "attente", appareil: "iPhone", cree_le: ago(3) },
-    { id: 90, email: "yassine@dcrf.fr", nom: "Yassine", role: "vendeur", statut: "attente", appareil: "PC Windows", cree_le: ago(12) },
     ...DEMO_TEAM.slice(0, 6).map((u, i) => ({ id: 80 - i, email: u.email, nom: u.nom, role: u.role, statut: "ok", appareil: i % 2 ? "PC Windows" : "iPhone", cree_le: ago(60 * 24 * (i + 1)), vu_le: ago(i * 70) })) ] };
   if (path === "/api/sessions") return { ok: true };
   if (path.startsWith("/api/chat") && (opts.method || "GET") === "GET") {
@@ -647,15 +818,16 @@ async function demoApi(path, opts) {
 /* ================= Navigation ================= */
 const can = (type) => ME && TYPES[type].peut.includes(ME.role);
 const canPost = () => ME && Object.keys(TYPES).some(can);
+const myTools = () => (ME ? TOOLS.filter((t) => t.roles.includes(ME.role)) : []);
 
+// Barre du bas (iPhone) : 5 entrées maximum. Équipe et Réglages passent dans la barre latérale (PC) et l'avatar.
 function buildNav() {
-  const items = [
-    ["accueil", "Accueil", "home"],
-    ["fil", "Fil", "feed"],
-  ];
+  const items = [["accueil", "Accueil", "home"]];
+  if (myTools().length) items.push(["outils", "Outils", "tools"]);
   if (canPost()) items.push(["nouveau", "Déclarer", "plus", "plus"]);
+  items.push(["fil", "Fil", "feed"]);
   items.push(["chat", "Chat", "chat"]);
-  if (ME.role === "admin") items.push(["equipe", "Équipe", "team"]);
+  if (ME.role === "admin") items.push(["equipe", "Équipe", "team", "desk"]);
   if (ME.coach) items.push(["coach", "Coach", "trophy", "desk"]);
   items.push(["reglages", "Réglages", "gear", "desk"]);
   const dots = { equipe: "pendingDot", chat: "chatDot" };
@@ -665,14 +837,14 @@ function buildNav() {
   updateChatDot();
 }
 
-const ROUTES = { accueil: viewHome, fil: viewFeed, nouveau: viewNew, chat: viewChat, equipe: viewTeam, reglages: viewSettings, coach: viewCoach };
-const TITLES = { accueil: "Accueil", fil: "Fil DCRF", nouveau: "Déclarer", chat: "Chat de l'équipe", equipe: "Équipe", reglages: "Réglages", coach: "Coach" };
+const ROUTES = { accueil: viewHome, outils: viewTools, fil: viewFeed, nouveau: viewNew, chat: viewChat, equipe: viewTeam, reglages: viewSettings, coach: viewCoach };
+const TITLES = { accueil: "Accueil", outils: "Outils", fil: "Fil Elevance", nouveau: "Déclarer", chat: "Chat de l'équipe", equipe: "Équipe", reglages: "Réglages", coach: "Coach" };
 
 function route() {
   if (!ME) return;
   if (["attente", "bloque"].includes(ME.role)) return viewWaiting();
   let [r, arg] = location.hash.replace(/^#/, "").split("/");
-  if (!ROUTES[r] || (r === "equipe" && ME.role !== "admin") || (r === "nouveau" && !canPost())) r = "accueil";
+  if (!ROUTES[r] || (r === "equipe" && ME.role !== "admin") || (r === "nouveau" && !canPost()) || (r === "outils" && !myTools().length)) r = "accueil";
   $("#title").textContent = TITLES[r];
   document.querySelectorAll("#nav a").forEach((a) => a.setAttribute("aria-current", a.dataset.r === r ? "page" : "false"));
   updateChatDot();
@@ -680,7 +852,7 @@ function route() {
   main.innerHTML = "";
   main.className = "main fade" + (r === "chat" ? " is-chat" : "");
   void main.offsetWidth;
-  ROUTES[r](main, arg);
+  ROUTES[r](main, arg ? decodeURIComponent(arg) : arg);
   if (r !== "chat") scrollTo(0, 0);
 }
 addEventListener("hashchange", route);
@@ -706,50 +878,377 @@ function setupCard() {
   return "";
 }
 
-async function viewHome(main) {
-  const first = (ME.nom || "").split(" ")[0];
+/* ================= Calculs commerciaux (à partir du fil) ================= */
+const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const evtDate = (e) => parseUTC(e.cree_le);
+const asList = (x) => (Array.isArray(x) ? x : String(x || "").split(/\s*[,+]\s*/)).filter(Boolean);
+const toNum = (s) => { const n = parseFloat(String(s ?? "").replace(/[\s €]/g, "").replace(",", ".")); return isNaN(n) ? null : n; };
+const plural = (n, s, p) => `${n} ${n > 1 || n < -1 ? p || s + "s" : s}`;
+// Vendeurs d'un événement : binôme déclaré dans l'appli, ou liste « vendeurs » envoyée par le tableur
+function vendeursOf(e) {
+  const emails = e.vendeurs ? String(e.vendeurs).split(",").filter(Boolean) : [e.vendeur_email, e.binome_email].filter(Boolean);
+  const noms = e.vendeurs ? String(e.vendeur_nom || "").split(" + ") : [e.vendeur_nom, e.binome_nom];
+  return emails.map((em, i) => [em, noms[i] || null]);
+}
+const isMine = (e) => ME && vendeursOf(e).some(([em]) => em === ME.email);
+const firstName = (n) => String(n || "").split(" ")[0];
+
+let PERIODE = "mois";
+function periode(p) {
+  const deb = new Date(); deb.setHours(0, 0, 0, 0);
+  if (p === "semaine") deb.setDate(deb.getDate() - ((deb.getDay() + 6) % 7)); else deb.setDate(1);
+  const prev = new Date(deb);
+  if (p === "semaine") prev.setDate(prev.getDate() - 7); else prev.setMonth(prev.getMonth() - 1);
+  return { deb, prev };
+}
+function chiffres(list, from, to) {
+  const inP = list.filter((e) => { const d = evtDate(e); return d >= from && (!to || d < to); });
+  const v = inP.filter((e) => e.type === "vente"), a = inP.filter((e) => e.type === "annulation");
+  const ca = v.reduce((s, e) => s + (+e.montant || 0), 0) - a.reduce((s, e) => s + (+e.montant || 0), 0);
+  return { ventes: v.length, annul: a.length, net: v.length - a.length, ca, taux: v.length ? Math.round((a.length / v.length) * 100) : 0 };
+}
+// Classement : vente signée = +1, annulation = -1. En binôme, la vente compte pour les deux et le CA est partagé.
+function classement(list, from) {
+  const map = new Map();
+  (ME.equipe || []).filter((u) => ["vendeur", "apporteur"].includes(u.role)).forEach((u) => map.set(u.email, { email: u.email, nom: u.nom || u.email, ventes: 0, ca: 0 }));
+  list.filter((e) => evtDate(e) >= from && (e.type === "vente" || e.type === "annulation")).forEach((e) => {
+    const sgn = e.type === "vente" ? 1 : -1, m = +e.montant || 0;
+    const parts = vendeursOf(e);
+    parts.forEach(([em, nm]) => {
+      if (!em) return;
+      const r = map.get(em) || { email: em, nom: nm || em, ventes: 0, ca: 0 };
+      r.ventes += sgn; r.ca += (sgn * m) / parts.length; if (nm) r.nom = nm;
+      map.set(em, r);
+    });
+  });
+  return [...map.values()].sort((a, b) => b.ventes - a.ventes || b.ca - a.ca);
+}
+// Suivi des dossiers vendus : financement → pose → encaissement
+function dossiers(list) {
+  const by = new Map();
+  [...list].sort((a, b) => evtDate(a) - evtDate(b)).forEach((e) => {
+    if (!e.client) return;
+    const k = norm(e.client);
+    if (e.type === "vente") { by.set(k, { vente: e, fin: null, pose: null, annule: false, encaisse: false }); return; }
+    const d = by.get(k); if (!d) return;
+    if (e.type === "annulation") d.annule = true;
+    if (e.type === "financement_ok") d.fin = "ok";
+    if (e.type === "financement_refus") d.fin = "refus";
+    if (e.type === "pose_planifiee") d.pose = { etat: "planifiee", date: e.date_evt };
+    if (e.type === "pose_terminee") d.pose = { etat: "terminee" };
+    if (e.type === "encaissement") d.encaisse = true;
+  });
+  return [...by.values()].filter((d) => !d.annule);
+}
+function etat(d) {
+  const v = d.vente;
+  const credit = v.financement ? v.financement !== "Comptant" : /sofinco|cetelem|franfinance|domofinance/i.test(v.commentaire || "");
+  const jours = Math.floor((Date.now() - evtDate(v)) / 864e5);
+  if (credit && d.fin === "refus") return { cle: "refus", ton: "bad", txt: "Financement refusé", jours };
+  if (credit && !d.fin) return { cle: "fin", ton: "warn", txt: "Financement en attente", jours };
+  if (!d.pose) return { cle: "pose", ton: "info", txt: "Pose à planifier", jours };
+  if (d.pose.etat === "planifiee") return { cle: "planifiee", ton: "info", txt: "Pose " + fmtDateEvt(d.pose.date), jours };
+  if (!d.encaisse) return { cle: "encaisser", ton: "warn", txt: "Posé · à encaisser", jours };
+  return { cle: "fini", ton: "ok", txt: "Terminé", jours };
+}
+const todayISO = () => localISO(0, 0).slice(0, 10);
+function rdvDuJour(list, email, nJours = 0) {
+  const jour = localISO(nJours, 0).slice(0, 10);
+  return list.filter((e) => e.type === "rdv" && (!email || e.vendeur_email === email) && String(e.date_evt || "").slice(0, 10) === jour)
+    .sort((a, b) => String(a.date_evt).localeCompare(String(b.date_evt)));
+}
+
+/* ================= Chiffres du tableur (juge de paix : OBAT → tableur → appli) ================= */
+let STATS = null;
+async function loadStats() {
+  if (!ME || ME.role === "pose") { STATS = null; return; }
+  try { STATS = (await api("/api/stats")).stats || null; } catch { STATS = null; }
+}
+// Classement du mois d'après le tableur : CA HT et objectif de chaque vendeur
+function rowsTableur() {
+  const v = STATS && STATS.mois && Array.isArray(STATS.mois.vendeurs) ? STATS.mois.vendeurs : [];
+  if (!v.length) return null;
+  const eq = ME.equipe || [];
+  const prenom = (x) => norm(x).split(" ")[0];
+  return v.map((x) => {
+    const u = eq.find((m) => norm(m.nom) === norm(x.nom) || prenom(m.nom) === prenom(x.nom));
+    return { email: u ? u.email : "nom:" + norm(x.nom), nom: x.nom, ca: +x.ca || 0, obj: +x.obj || 0, pct: Math.round(+x.pct || 0) };
+  }).sort((a, b) => b.ca - a.ca);
+}
+async function loadHomeFeed() {
+  try { const d = await api("/api/evenements?n=200"); FEED = d.evenements; FEED_MORE = d.suite; }
+  catch (e) { if (!FEED.length) toast(e.message); }
+}
+
+/* ================= Client en cours (partagé entre les outils) ================= */
+const CLI_KEY = "elevance.client";
+let CLI_MEM = null;
+function getClient() { try { const s = localStorage.getItem(CLI_KEY); if (s) return JSON.parse(s); } catch {} return CLI_MEM; }
+function setClient(c) { CLI_MEM = c; try { c ? localStorage.setItem(CLI_KEY, JSON.stringify(c)) : localStorage.removeItem(CLI_KEY); } catch {} }
+function toolUrl(t) {
+  const c = getClient();
+  if (!t.client || !c || !c.nom) return t.url;
+  const p = new URLSearchParams({ client: c.nom });
+  ["adresse", "cp", "ville", "tel"].forEach((k) => c[k] && p.set(k, c[k]));
+  if (ME && ME.nom) p.set("vendeur", ME.nom);
+  return t.url + (t.url.includes("?") ? "&" : "?") + p.toString();
+}
+const mapsUrl = (e) => "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent([e.adresse, e.ville].filter(Boolean).join(", "));
+
+/* ================= Morceaux d'interface ================= */
+function toolHTML(t) {
+  const target = t.ext || t.claude || DEMO ? ' target="_blank" rel="noopener"' : "";
+  const c = getClient();
+  const pre = t.client && c && c.nom ? '<span class="tag pre">Pré-rempli</span>' : "";
+  return `<a class="tool${t.etape === "direction" ? " dir" : ""}" href="${esc(toolUrl(t))}"${target}><span class="ic">${ico(t.ic)}</span><b>${esc(t.nom)}${pre}${t.claude && ME.role === "admin" ? '<span class="tag">Claude</span>' : ""}</b><small>${esc(t.desc)}</small></a>`;
+}
+function statTiles(c, rang) {
+  return `<div class="stat"><b>${c.net}</b><span>${c.net > 1 ? "ventes nettes" : "vente nette"}</span></div>
+    <div class="stat"><b>${eur(c.ca) || "0 €"}</b><span>CA net signé</span></div>
+    ${rang ? `<div class="stat"><b>${rang.pos ? "#" + rang.pos : "–"}</b><span>au classement${rang.total ? " sur " + rang.total : ""}</span></div>`
+      : `<div class="stat"><b>${c.annul}</b><span>annulation${c.annul > 1 ? "s" : ""}${c.ventes ? ` · ${c.taux} %` : ""}</span></div>`}`;
+}
+function segHTML() {
+  return `<div class="seg" role="group" aria-label="Période">${[["semaine", "Semaine"], ["mois", "Mois"]].map(([k, l]) => `<button type="button" data-p="${k}" aria-pressed="${PERIODE === k}">${l}</button>`).join("")}</div>`;
+}
+function rankHTML(rows, max = 5) {
+  if (!rows || !rows.length) return '<div class="empty">Pas encore de vente sur la période.</div>';
+  const tab = "obj" in rows[0];
+  const val = (r) => (tab ? r.ca : r.ventes);
+  const top = Math.max(1, ...rows.map(val));
+  let list = rows.slice(0, max);
+  const meIdx = rows.findIndex((r) => r.email === ME.email);
+  if (meIdx >= max) list = list.concat([rows[meIdx]]);
+  return `<div class="rank">${list.map((r) => {
+    const pos = rows.indexOf(r) + 1;
+    const w = tab && r.obj ? Math.min(100, r.pct) : (Math.max(0, val(r)) / top) * 100;
+    return `<div class="rk ${r.email === ME.email ? "rk-me" : ""}"><span class="pos p${pos}">${pos <= 3 && val(r) > 0 ? ["🥇", "🥈", "🥉"][pos - 1] : pos}</span><span class="av">${initials(r.nom, r.email)}</span>
+      <div><b>${esc(r.nom)}${r.email === ME.email ? " (toi)" : ""}</b><div class="bar"><i style="width:${w}%"></i></div></div>
+      <span class="v">${tab ? `${eur(r.ca) || "0 €"}<small>${r.obj ? `${r.pct} % de l'objectif` : "HT"}</small>` : `${plural(r.ventes, "vente")}<small>${eur(r.ca) || "0 €"}</small>`}</span></div>`;
+  }).join("")}</div>`;
+}
+function rdvHTML(e) {
+  const h = (String(e.date_evt).match(/T(\d{2}):(\d{2})/) || []);
+  const com = e.note !== undefined ? e.note : e.commentaire;
+  return `<div class="rdv"><span class="h">${h[1] ? `${+h[1]}h${h[2]}` : "–"}<small>${esc(fmtDateEvt(e.date_evt).split(" ")[0])}</small></span>
+    <div><b>${esc(e.client || "Client")}</b></div><div class="m">${esc([e.ville, com].filter(Boolean).join(" · "))}</div>
+    <div class="row"><a class="btn sm" href="${esc(mapsUrl(e))}" target="_blank" rel="noopener">${ico("pin")}Itinéraire</a>
+    <button class="btn sm primary" type="button" data-prep="${e.id}">${ico("arrow")}Préparer le RDV</button></div></div>`;
+}
+function dossierHTML(d, showSeller) {
+  const s = etat(d), v = d.vente;
+  const who = showSeller ? [v.vendeur_nom, v.binome_nom].filter(Boolean).join(" + ") : "";
+  const quand = s.jours === 0 ? "vendu aujourd'hui" : s.jours === 1 ? "vendu hier" : `vendu il y a ${s.jours} j`;
+  return `<div class="dossier"><b>${esc(v.client)}</b><span class="st ${s.ton}">${esc(s.txt)}</span><small>${esc([who, v.ville, eur(v.montant), quand].filter(Boolean).join(" · "))}</small></div>`;
+}
+function bindPrep(root) {
+  root.querySelectorAll("[data-prep]").forEach((b) => (b.onclick = () => {
+    const e = FEED.find((x) => String(x.id) === b.dataset.prep);
+    if (e) { setClient({ nom: e.client, ville: e.ville || "", adresse: e.adresse || "", cp: e.cp || "", tel: e.tel || "" }); toast("Client en cours : " + e.client); }
+    location.hash = "outils";
+  }));
+}
+function bindSeg(root) {
+  root.querySelectorAll("[data-p]").forEach((b) => (b.onclick = () => { PERIODE = b.dataset.p; route(); }));
+}
+
+/* ================= Accueil ================= */
+function helloHTML() {
   const h = new Date().getHours();
-  const hello = h < 5 || h >= 18 ? "Bonsoir" : "Bonjour";
-  const tools = TOOLS.filter((t) => t.roles.includes(ME.role));
-  const secs = Object.keys(SECTIONS).filter((s) => tools.some((t) => t.sec === s));
-  const quick = (QUICK[ME.role] || []).filter(can);
-  main.innerHTML = `<div class="stack">
-    ${demoBanner()}
-    <section class="hero"><div class="hello"><h2>${hello}${first ? " " + esc(first) : ""}</h2><p>${esc(ROLES[ME.role])} · ${new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}</p></div>
-    ${ME.role === "admin" ? '<div class="stats" id="stats"></div>' : ""}</section>
-    ${setupCard()}
-    ${ME.coach ? `<a class="card callout" href="#coach" style="text-decoration:none;color:inherit;display:block"><h3>🏆 Coach</h3><p class="muted small">Messages de motivation, clôtures et challenges proposés d'après les chiffres du tableur. Visible uniquement par toi.</p></a>` : ""}
-    ${quick.length ? `<div class="sec"><h2>Déclarer</h2></div><div class="quick">${quick.map((k) => `<button type="button" class="qa ${TYPES[k].ton}" data-new="${k}"><i></i>${esc(TYPES[k].label)}</button>`).join("")}</div>` : ""}
-    <div class="sec"><h2>Dernières nouvelles</h2><a href="#fil">Tout le fil</a></div>
-    <div class="feed" id="lastFeed"><div class="empty">Chargement…</div></div>
-    ${secs.map((s) => `<div class="sec"><h2>${SECTIONS[s]}</h2></div><div class="tools">${tools.filter((t) => t.sec === s).map(toolHTML).join("")}</div>`).join("")}
-    ${tools.some((t) => t.claude) ? '<p class="small muted">Les outils marqués « Claude » s\'ouvrent dans Claude : ils doivent être partagés depuis Claude pour être visibles par les autres.</p>' : ""}
-  </div>`;
+  const first = firstName(ME.nom);
+  return `<div class="hello"><h2>${h < 5 || h >= 18 ? "Bonsoir" : "Bonjour"}${first ? " " + esc(first) : ""}</h2><p>${esc(ROLES[ME.role])} · ${new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}</p></div>`;
+}
+
+async function viewHome(main) {
+  main.innerHTML = `<div class="stack">${demoBanner()}<section class="hero">${helloHTML()}</section><div class="empty">Chargement…</div></div>`;
   bindDemo(main);
+  await Promise.all([loadHomeFeed(), loadStats(), ME.role === "admin" ? refreshPending() : null]);
+  const v = ME.role === "admin" ? homeAdmin() : ME.role === "pose" ? homePose() : homeVendeur();
+  main.innerHTML = `<div class="stack">${demoBanner()}${v}</div>`;
+  bindDemo(main);
+  bindSeg(main);
+  bindPrep(main);
+  bindFeed(main);
   main.querySelectorAll("[data-new]").forEach((b) => (b.onclick = () => (location.hash = "nouveau/" + b.dataset.new)));
   const en = $("#enableHere", main);
   if (en) en.onclick = async () => { if (await enablePush()) route(); };
-  await loadFeed(true);
-  const last = $("#lastFeed", main);
-  if (last) { last.innerHTML = FEED.length ? FEED.slice(0, 4).map(evtHTML).join("") : '<div class="empty">Rien pour l\'instant.</div>'; bindFeed(last); }
-  const st = $("#stats", main);
-  if (st) st.innerHTML = weekStats();
-  if (ME.role === "admin") refreshPending();
 }
 
-function toolHTML(t) {
-  const target = t.ext || t.claude || DEMO ? ' target="_blank" rel="noopener"' : "";
-  return `<a class="tool${t.sec === "direction" ? " dir" : ""}" href="${esc(t.url)}"${target}><span class="ic">${ico(t.ic)}</span><b>${esc(t.nom)}${t.claude ? '<span class="tag">Claude</span>' : ""}</b><small>${esc(t.desc)}</small></a>`;
+function lastNews(n) {
+  return `<div class="sec"><h2>Dernières nouvelles</h2><a href="#fil">Tout le fil</a></div>
+    <div class="feed">${FEED.filter((e) => e.type !== "rdv").slice(0, n).map(evtHTML).join("") || '<div class="empty">Rien pour l\'instant.</div>'}</div>`;
+}
+function favorisHTML() {
+  const ids = FAVORIS[ME.role] || [];
+  const tools = ids.map((id) => TOOLS.find((t) => t.id === id)).filter((t) => t && t.roles.includes(ME.role));
+  if (!tools.length) return "";
+  return `<div class="sec"><h2>Mes outils</h2><a href="#outils">Tous les outils</a></div><div class="tools">${tools.map(toolHTML).join("")}</div>`;
 }
 
-function weekStats() {
-  const now = new Date(); const mon = new Date(now); mon.setHours(0, 0, 0, 0); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7));
-  const wk = FEED.filter((e) => parseUTC(e.cree_le) >= mon);
-  const v = wk.filter((e) => e.type === "vente"), a = wk.filter((e) => e.type === "annulation");
-  const ca = v.reduce((s, e) => s + (+e.montant || 0), 0) - a.reduce((s, e) => s + (+e.montant || 0), 0);
-  return `<div class="stat"><b>${v.length}</b><span>vente${v.length > 1 ? "s" : ""} cette sem.</span></div>
-    <div class="stat"><b>${eur(ca) || "0 €"}</b><span>CA net de la semaine</span></div>
-    <div class="stat"><b>${a.length}</b><span>annulation${a.length > 1 ? "s" : ""}</span></div>`;
+function homeAdmin() {
+  const ds = dossiers(FEED).map((d) => ({ d, s: etat(d) }));
+  const finAtt = ds.filter((x) => x.s.cle === "fin"), refus = ds.filter((x) => x.s.cle === "refus");
+  const aPlan = ds.filter((x) => x.s.cle === "pose"), aEnc = ds.filter((x) => x.s.cle === "encaisser");
+  const pend = (SESSIONS || []).filter((x) => x.statut === "attente").length;
+  const rdvJ = rdvDuJour(FEED).length;
+  const tab = rowsTableur();
+  const rows = tab || classement(FEED, periode("mois").deb);
+  const S = STATS && STATS[PERIODE];
+  let tiles, ref;
+  if (S) {
+    // Chiffres du tableur : CA HT, objectif
+    tiles = `<div class="stat"><b>${S.ventes || 0}</b><span>vente${S.ventes > 1 ? "s" : ""} · ${S.annulations || 0} annul.</span></div>
+      <div class="stat"><b>${eur(S.ca) || "0 €"}</b><span>CA HT signé</span></div>
+      <div class="stat"><b>${Math.round(S.pct || 0)} %</b><span>${S.obj ? "obj. " + eur(S.obj) : "de l'objectif"}</span></div>`;
+    ref = PERIODE === "mois" && S.reste > 0 && STATS.joursRestants
+      ? `Reste <b>${eur(S.reste)}</b> en ${plural(STATS.joursRestants, "jour ouvré", "jours ouvrés")}, soit ${eur(S.parJour)} par jour.`
+      : PERIODE === "mois" && S.reste <= 0 ? "Objectif du mois atteint 🔥" : "";
+    ref += `<span class="maj">Tableur mis à jour le ${esc(STATS.maj || "")}</span>`;
+  } else {
+    const { deb, prev } = periode(PERIODE);
+    const c = chiffres(FEED, deb), cp = chiffres(FEED, prev, deb);
+    tiles = statTiles(c);
+    ref = `${PERIODE === "semaine" ? "Semaine dernière" : "Mois dernier"} : ${plural(cp.net, "vente nette", "ventes nettes")} · ${eur(cp.ca) || "0 €"}`;
+  }
+  // Le point du jour : 3 constats maximum, tirés des chiffres
+  const pts = [];
+  const lead = rows[0], second = rows[1];
+  if (lead && (tab ? lead.ca > 0 : lead.ventes > 0)) {
+    pts.push(tab
+      ? `<b>${esc(lead.nom)}</b> mène le mois avec ${eur(lead.ca)} HT${second && second.ca > 0 ? `, devant ${esc(second.nom)} (${eur(second.ca)})` : ""}.`
+      : `<b>${esc(lead.nom)}</b> mène le mois avec ${plural(lead.ventes, "vente")}${second && second.ventes > 0 ? `, devant ${esc(second.nom)} (${second.ventes})` : ""}.`);
+  }
+  const M = STATS && STATS.mois;
+  if (M && M.annulations) pts.push(`${plural(M.annulations, "annulation")} ce mois-ci : <b>${eur(M.caAnnule)}</b> perdus.`);
+  else { const cm = chiffres(FEED, periode("mois").deb); if (cm.ventes) pts.push(`Taux d'annulation du mois : <b>${cm.taux} %</b> (${cm.annul} sur ${cm.ventes}).`); }
+  const vieux = finAtt.filter((x) => x.s.jours >= 3);
+  if (vieux.length) pts.push(`<b>${plural(vieux.length, "financement")}</b> en attente depuis plus de 3 jours : à relancer.`);
+  const bas = tab ? tab.filter((r) => r.obj && r.pct < 50).map((r) => r.nom) : rows.filter((r) => r.ventes <= 0).map((r) => r.nom);
+  if (bas.length && bas.length < rows.length) pts.push(`${tab ? "Sous 50 % de l'objectif" : "Pas encore de vente ce mois-ci"} : ${esc(bas.slice(0, 4).join(", "))}. Un point individuel ?`);
+  const todo = [
+    pend && { n: pend, ton: "bad", l: "Connexion à valider", s: "Quelqu'un attend son accès", h: "#equipe" },
+    finAtt.length && { n: finAtt.length, ton: "warn", l: "Financements en attente", s: finAtt.slice(0, 3).map((x) => x.d.vente.client).join(", "), h: "#fil/financements" },
+    refus.length && { n: refus.length, ton: "bad", l: "Financements refusés", s: "Trouver une autre solution avec le client", h: "#fil/financements" },
+    aPlan.length && { n: aPlan.length, ton: "info", l: "Poses à planifier", s: aPlan.slice(0, 3).map((x) => x.d.vente.client).join(", "), h: "#fil/poses" },
+    aEnc.length && { n: aEnc.length, ton: "warn", l: "Chantiers posés à encaisser", s: aEnc.slice(0, 3).map((x) => x.d.vente.client).join(", "), h: "#fil/financements" },
+    rdvJ && { n: rdvJ, ton: "info", l: "RDV de l'équipe aujourd'hui", s: "Leads et call center", h: "#fil/ventes" },
+  ].filter(Boolean);
+  return `<section class="hero">${helloHTML()}
+      ${segHTML()}
+      <div class="stats">${tiles}</div>
+      ${ref ? `<p class="ref small">${ref}</p>` : ""}</section>
+    ${setupCard()}
+    ${pts.length ? `<div class="card coach"><h3>${ico("spark")}Le point du jour</h3><ul>${pts.slice(0, 3).map((p) => `<li><span>${p}</span></li>`).join("")}</ul></div>` : ""}
+    ${ME.coach ? `<a class="tool" href="#coach"><span class="ic">${ico("trophy")}</span><b>Coach</b><small>Messages, clôtures et challenges prêts à publier, d'après le tableur</small></a>` : ""}
+    ${todo.length ? `<div class="sec"><h2>À traiter</h2></div><div class="todo">${todo.map((t) => `<a href="${t.h}"><span class="n ${t.ton}">${t.n}</span><span class="l">${esc(t.l)}<small>${esc(t.s)}</small></span>${ico("arrow")}</a>`).join("")}</div>` : ""}
+    <div class="sec"><h2>Classement du mois</h2><span class="small muted">${tab ? "CA HT · tableur" : "ventes nettes"}</span></div>
+    ${rankHTML(rows)}
+    ${lastNews(4)}
+    ${favorisHTML()}`;
+}
+
+function homeVendeur() {
+  const tab = rowsTableur();
+  const mien = FEED.filter(isMine);
+  const rdv = rdvDuJour(FEED, ME.email), rdvDem = rdvDuJour(FEED, ME.email, 1);
+  const suivis = dossiers(FEED).filter((d) => isMine(d.vente)).map((d) => ({ d, s: etat(d) })).filter((x) => x.s.cle !== "fini");
+  const moi = tab ? tab.find((r) => r.email === ME.email) : null;
+  let hero, rows, motiv = "";
+  if (moi) {
+    // Chiffres du tableur : mon CA HT, mon objectif, mon rang
+    rows = tab;
+    const pos = tab.indexOf(moi);
+    hero = `<div class="stats"><div class="stat"><b>${eur(moi.ca) || "0 €"}</b><span>CA HT du mois</span></div>
+      <div class="stat"><b>${moi.obj ? moi.pct + " %" : "–"}</b><span>${moi.obj ? "obj. " + eur(moi.obj) : "pas d'objectif"}</span></div>
+      <div class="stat"><b>#${pos + 1}</b><span>sur ${tab.length}</span></div></div>`;
+    if (pos > 0) motiv = `Encore <b>${eur(tab[pos - 1].ca - moi.ca + 1)} HT</b> pour passer devant ${esc(tab[pos - 1].nom)}.`;
+    else if (moi.ca > 0) motiv = "Tu es <b>1er du mois</b>. Garde le rythme !";
+    else motiv = "Ta première vente du mois t'attend. Les RDV leads d'abord : ils sont payés.";
+  } else {
+    const { deb, prev } = periode(PERIODE);
+    const c = chiffres(mien, deb), cp = chiffres(mien, prev, deb);
+    rows = classement(FEED, periode("mois").deb);
+    const equipeVisible = FEED.some((e) => e.type === "vente" && !isMine(e));
+    const pos = rows.findIndex((r) => r.email === ME.email);
+    const rang = equipeVisible && pos >= 0 ? { pos: pos + 1, total: rows.length } : null;
+    if (!equipeVisible) rows = null;
+    hero = `${segHTML()}<div class="stats">${statTiles(c, PERIODE === "mois" ? rang : null)}</div>`;
+    if (rang && pos > 0) motiv = `Encore <b>${plural(rows[pos - 1].ventes - rows[pos].ventes + 1, "vente")}</b> pour passer devant ${esc(rows[pos - 1].nom)}.`;
+    else if (rang && pos === 0 && rows[0].ventes > 0) motiv = "Tu es <b>1er du mois</b>. Garde le rythme !";
+    else if (!c.net) motiv = "Ta première vente du mois t'attend. Les RDV leads d'abord : ils sont payés.";
+    else motiv = `<span class="small muted">${PERIODE === "semaine" ? "Semaine dernière" : "Mois dernier"} : ${plural(cp.net, "vente nette", "ventes nettes")} · ${eur(cp.ca) || "0 €"}</span>`;
+  }
+  return `<section class="hero">${helloHTML()}
+      ${can("vente") ? `<div class="cta"><button type="button" class="btn primary" data-new="vente">${ico("trophy")}J'ai signé !</button><button type="button" class="btn" data-new="annulation" aria-label="Déclarer une annulation">Annulation</button></div>` : ""}
+      ${hero}
+      ${motiv ? `<p class="ref">${motiv}</p>` : ""}</section>
+    ${setupCard()}
+    <div class="sec"><h2>Mes RDV aujourd'hui</h2>${rdv.length ? `<span class="small muted">${rdv.length}</span>` : ""}</div>
+    ${rdv.length ? `<div class="feed">${rdv.map(rdvHTML).join("")}</div>` : `<div class="card soft"><p class="muted">Pas de RDV prévu aujourd'hui.${rdvDem.length ? ` Demain : ${plural(rdvDem.length, "RDV")}, le premier à ${esc(fmtDateEvt(rdvDem[0].date_evt).split(" à ")[1] || "")} (${esc(rdvDem[0].client)}).` : ""}</p></div>`}
+    ${suivis.length ? `<div class="sec"><h2>Mes dossiers à suivre</h2></div><div class="feed">${suivis.slice(0, 5).map((x) => dossierHTML(x.d)).join("")}</div>` : ""}
+    ${favorisHTML()}
+    ${rows ? `<div class="sec"><h2>Classement du mois</h2><span class="small muted">${tab ? "CA HT · tableur" : "ventes nettes"}</span></div>${rankHTML(rows)}` : ""}
+    ${lastNews(3)}`;
+}
+
+function homePose() {
+  const ds = dossiers(FEED).map((d) => ({ d, s: etat(d) }));
+  const poses = FEED.filter((e) => e.type === "pose_planifiee" && String(e.date_evt || "") >= todayISO()).sort((a, b) => String(a.date_evt).localeCompare(String(b.date_evt)));
+  const aPlan = ds.filter((x) => x.s.cle === "pose");
+  const sav = FEED.filter((e) => e.type === "sav" && Date.now() - evtDate(e) < 30 * 864e5);
+  return `<section class="hero">${helloHTML()}
+      <div class="stats"><div class="stat"><b>${poses.length}</b><span>pose${poses.length > 1 ? "s" : ""} à venir</span></div><div class="stat"><b>${aPlan.length}</b><span>à planifier</span></div><div class="stat"><b>${sav.length}</b><span>SAV (30 j)</span></div></div>
+      <div class="cta"><button type="button" class="btn primary" data-new="pose_planifiee">${ico("clock")}Planifier une pose</button><button type="button" class="btn" data-new="sav">SAV</button></div></section>
+    ${setupCard()}
+    <div class="sec"><h2>Poses à venir</h2></div>
+    <div class="feed">${poses.map(evtHTML).join("") || '<div class="empty">Aucune pose planifiée.</div>'}</div>
+    ${aPlan.length ? `<div class="sec"><h2>Ventes à planifier</h2></div><div class="feed">${aPlan.map((x) => dossierHTML(x.d, true)).join("")}</div>` : ""}
+    ${sav.length ? `<div class="sec"><h2>SAV récents</h2></div><div class="feed">${sav.map(evtHTML).join("")}</div>` : ""}
+    ${favorisHTML()}
+    ${lastNews(3)}`;
+}
+
+/* ================= Outils (par étape de la vente) ================= */
+async function viewTools(main) {
+  const tools = myTools();
+  const c = getClient();
+  if (!FEED.length) await loadFeed(true);
+  const noms = [...new Set(FEED.filter((e) => e.client && (e.type === "rdv" || e.type === "vente") && (ME.role === "admin" || isMine(e))).map((e) => e.client))].slice(0, 30);
+  const hasClientTools = tools.some((t) => t.client);
+  const etapes = Object.keys(ETAPES).filter((k) => tools.some((t) => t.etape === k));
+  main.innerHTML = `<div class="stack">${demoBanner()}
+    ${hasClientTools ? `<section class="card client-card">
+      ${c && c.nom ? `<div class="cli-on"><span class="av">${initials(c.nom)}</span><div class="info"><span class="small muted">Client en cours</span><b>${esc(c.nom)}</b><small>${esc([c.adresse, c.cp, c.ville].filter(Boolean).join(" ") || "Adresse non renseignée")}</small></div><button type="button" class="btn sm" id="cliClear">Changer</button></div>
+        <p class="small muted" style="margin-top:8px">Bilan habitat, Étude Solaire & PAC et Fiches chantier s'ouvrent déjà remplis avec ce client.</p>`
+      : `<h3>Client en cours</h3><p class="small muted">Saisis le client une seule fois : les outils s'ouvriront déjà remplis.</p>
+        <form class="form" id="cliForm" novalidate style="margin-top:10px">
+          <div class="f"><label for="cl_nom">Nom du client</label><input id="cl_nom" list="cl_list" autocomplete="off" placeholder="M. ou Mme …"><datalist id="cl_list">${noms.map((n) => `<option value="${esc(n)}">`).join("")}</datalist></div>
+          <div class="grid2"><div class="f"><label for="cl_cp">Code postal</label><input id="cl_cp" inputmode="numeric" autocomplete="off"></div><div class="f"><label for="cl_ville">Ville</label><input id="cl_ville" autocomplete="off"></div></div>
+          <div class="f"><label for="cl_adr">Adresse <span class="muted small">(facultatif)</span></label><input id="cl_adr" autocomplete="off"></div>
+          <div class="f"><label for="cl_tel">Téléphone <span class="muted small">(facultatif)</span></label><input id="cl_tel" type="tel" inputmode="tel" autocomplete="off"></div>
+          <p class="err" id="clErr" hidden></p>
+          <button class="btn primary" type="submit">Utiliser ce client</button></form>`}
+    </section>` : ""}
+    ${etapes.map((k) => { const E = ETAPES[k]; return `<div class="step-h">${E.n ? `<span class="step-n">${E.n}</span>` : `<span class="step-n dir">${ico("chart")}</span>`}<div><h2>${esc(E.titre)}</h2><p>${esc(E.sous)}</p></div></div>
+      <div class="tools">${tools.filter((t) => t.etape === k).map(toolHTML).join("")}</div>`; }).join("")}
+    ${ME.role === "admin" && tools.some((t) => t.claude) ? '<p class="foot-note">Les outils marqués « Claude » s\'ouvrent dans Claude : ils doivent être partagés à l\'équipe depuis Claude pour être visibles par tous.</p>' : ""}
+  </div>`;
+  bindDemo(main);
+  const clr = $("#cliClear", main);
+  if (clr) clr.onclick = () => { setClient(null); route(); };
+  const f = $("#cliForm", main);
+  if (f) {
+    const nom = $("#cl_nom", main);
+    nom.onchange = () => { const e = FEED.find((x) => norm(x.client) === norm(nom.value)); if (e && e.ville && !$("#cl_ville", main).value) $("#cl_ville", main).value = e.ville; };
+    f.onsubmit = (ev) => {
+      ev.preventDefault();
+      const n = nom.value.trim();
+      if (!n) { const er = $("#clErr", main); er.textContent = "Indique au moins le nom du client."; er.hidden = false; nom.focus(); return; }
+      setClient({ nom: n, cp: $("#cl_cp", main).value.trim(), ville: $("#cl_ville", main).value.trim(), adresse: $("#cl_adr", main).value.trim(), tel: $("#cl_tel", main).value.trim() });
+      toast("Client en cours : " + n);
+      route();
+    };
+  }
 }
 
 /* ---------- Fil ---------- */
@@ -766,15 +1265,30 @@ function evtHTML(e) {
   const t = TYPES[e.type] || { label: e.type, ton: "neutral" };
   const d = parseUTC(e.cree_le);
   const mine = ME.role === "admin" || e.auteur_email === ME.email;
-  const meta = [e.vendeur_nom, e.ville, e.organisme, e.date_evt ? fmtDateEvt(e.date_evt) : ""].filter(Boolean).join(" · ");
+  const who = [e.vendeur_nom, e.binome_nom].filter(Boolean).join(" + ");
+  const meta = [who, e.ville, e.organisme, e.date_evt ? fmtDateEvt(e.date_evt) : ""].filter(Boolean).join(" · ");
   const amt = e.montant ? eur(e.montant) : "";
+  // Champs structurés (nouvelle version) ; sinon on affiche le commentaire tel quel (anciens événements)
+  const tags = [...asList(e.produits), e.type === "vente" && e.financement ? e.financement : "", e.motif ? "Motif : " + e.motif : "", e.devis ? "Devis " + e.devis : ""].filter(Boolean);
+  const com = e.note !== undefined ? e.note : e.commentaire;
+  const label = e.type === "vente" ? "🎉 " + t.label : t.label;
+  const isMsg = e.type === "info" || e.type === "classement";
   return `<div class="evt ${t.ton}" data-id="${e.id}" role="button" tabindex="0" aria-expanded="false">
-    <span class="k">${esc(t.label)}</span><span class="t">${hhmm(d)}</span>
-    ${e.type === "info" ? `<span class="msg">${esc(e.commentaire)}</span>` : `<span class="c">${esc(e.client || "")}</span><span class="amt">${amt}</span>`}
+    <span class="k">${esc(label)}</span><span class="t">${dayShort(d)}${hhmm(d)}</span>
+    ${isMsg ? `<span class="msg">${esc(e.commentaire)}</span>` : `<span class="c">${esc(e.client || "")}</span><span class="amt">${amt}</span>`}
     ${meta ? `<span class="m">${esc(meta)}</span>` : ""}
-    ${e.type !== "info" && e.commentaire ? `<span class="m">${esc(e.commentaire)}</span>` : ""}
-    <div class="more" hidden><span class="small muted">${e.source === "tableur" ? "Ajouté automatiquement depuis le tableur" : "Déclaré par " + esc(e.auteur_nom || e.auteur_email)} ·${dayLabel(d).toLowerCase()} à ${hhmm(d)}</span>${mine ? `<button type="button" class="btn sm danger" data-del="${e.id}">Supprimer</button>` : ""}</div>
+    ${tags.length ? `<span class="tags">${tags.map((x) => `<span>${esc(x)}</span>`).join("")}</span>` : ""}
+    ${!isMsg && com ? `<span class="m">${esc(com)}</span>` : ""}
+    <div class="more" hidden><span class="small muted">${e.source === "tableur" ? "Ajouté automatiquement depuis le tableur" : "Déclaré par " + esc(e.auteur_nom || e.auteur_email)} · ${dayLabel(d).toLowerCase()} à ${hhmm(d)}</span>${mine ? `<button type="button" class="btn sm danger" data-del="${e.id}">Supprimer</button>` : ""}</div>
   </div>`;
+}
+// Sur l'accueil, on précise le jour quand ce n'est pas aujourd'hui (le fil, lui, est groupé par jour)
+function dayShort(d) {
+  if (location.hash.startsWith("#fil")) return "";
+  const l = dayLabel(d);
+  if (l === "Aujourd'hui") return "";
+  if (l === "Hier") return "hier ";
+  return d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) + " · ";
 }
 
 function bindFeed(root) {
@@ -794,7 +1308,8 @@ function bindFeed(root) {
   }));
 }
 
-async function viewFeed(main) {
+async function viewFeed(main, arg) {
+  if (arg && GROUPS[arg]) feedFilter = arg;
   main.innerHTML = `<div class="stack">${demoBanner()}
     <div class="chips" role="group" aria-label="Filtrer le fil">${Object.entries(GROUPS).map(([k, l]) => `<button type="button" class="chip" data-g="${k}" aria-pressed="${k === feedFilter}">${l}</button>`).join("")}</div>
     <div id="feed"><div class="empty">Chargement…</div></div></div>`;
@@ -937,6 +1452,20 @@ async function viewCoach(main) {
 }
 
 /* ---------- Déclarer ---------- */
+function pillsHTML(name, opts, multi, sel = []) {
+  return `<div class="pills" role="group" data-pills="${name}" data-multi="${multi ? 1 : 0}">${opts.map((o) => `<button type="button" class="pill-opt" data-v="${esc(o)}" aria-pressed="${sel.includes(o)}">${esc(o)}</button>`).join("")}</div>`;
+}
+function readPills(root, name) {
+  return [...root.querySelectorAll(`[data-pills="${name}"] [aria-pressed="true"]`)].map((b) => b.dataset.v);
+}
+function bindPills(root) {
+  root.querySelectorAll("[data-pills]").forEach((g) => g.addEventListener("click", (ev) => {
+    const b = ev.target.closest(".pill-opt"); if (!b) return;
+    if (g.dataset.multi !== "1") g.querySelectorAll(".pill-opt").forEach((x) => x !== b && x.setAttribute("aria-pressed", "false"));
+    b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
+  }));
+}
+
 function viewNew(main, type) {
   const allowed = Object.keys(TYPES).filter(can);
   if (!type || !can(type)) {
@@ -948,42 +1477,93 @@ function viewNew(main, type) {
   }
   const t = TYPES[type];
   const f = (k) => t.champs.includes(k);
+  const isVente = type === "vente", isAnnul = type === "annulation";
   const sellers = (ME.equipe || []).filter((u) => ["vendeur", "apporteur", "admin"].includes(u.role));
   const chooseSeller = ME.role === "admin" || ME.role === "pose";
+  const c = getClient();
+  // Pour une annulation, un financement, une pose… on retrouve le client parmi les ventes déjà déclarées
+  const ventes = FEED.filter((e) => e.type === "vente" && (ME.role === "admin" || ME.role === "pose" || isMine(e)));
+  const suggest = isVente ? [...new Set(FEED.filter((e) => e.type === "rdv" && (ME.role === "admin" || isMine(e))).map((e) => e.client))] : [...new Set(ventes.map((e) => e.client))];
+  const preNom = isVente && c && c.nom ? c.nom : "";
   main.innerHTML = `<div class="stack">${demoBanner()}
     <div class="formhead"><button type="button" class="link" id="back">‹ Retour</button></div>
     <div class="hello"><h2>${esc(t.label)}</h2><p>${esc(whoIsNotified(t))}</p></div>
     <form class="form card" id="evtForm" novalidate>
-      ${f("client") ? `<div class="f"><label for="client">Client</label><input id="client" name="client" autocomplete="off" placeholder="M. ou Mme …" required></div>` : ""}
+      ${f("client") ? `<div class="f"><label for="client">Client</label><input id="client" name="client" list="clientList" autocomplete="off" placeholder="M. ou Mme …" value="${esc(preNom)}" required><datalist id="clientList">${suggest.filter(Boolean).map((n) => `<option value="${esc(n)}">`).join("")}</datalist>${!isVente && suggest.length ? '<span class="hint">Commence à taper : les clients déjà vendus sont proposés.</span>' : ""}</div>` : ""}
       ${f("ville") || f("montant") ? `<div class="grid2">
-        ${f("ville") ? `<div class="f"><label for="ville">Ville</label><input id="ville" name="ville" autocomplete="off"></div>` : ""}
-        ${f("montant") ? `<div class="f"><label for="montant">Montant TTC</label><input id="montant" name="montant" inputmode="decimal" placeholder="0 €"></div>` : ""}</div>` : ""}
+        ${f("ville") ? `<div class="f"><label for="ville">Ville</label><input id="ville" name="ville" autocomplete="off" value="${esc(isVente && c && c.nom ? c.ville || "" : "")}"></div>` : ""}
+        ${f("montant") ? `<div class="f"><label for="montant">Montant TTC</label><input id="montant" name="montant" inputmode="decimal" placeholder="Ex. 13 298"></div>` : ""}</div>` : ""}
+      ${isVente ? `<div class="f"><label>Travaux vendus <span class="muted small">(facultatif)</span></label>${pillsHTML("produits", PRODUITS, true)}</div>
+        <div class="f"><label>Paiement <span class="muted small">(facultatif)</span></label>${pillsHTML("financement", FINANCEMENTS, false)}</div>
+        <div class="f"><label for="devis">N° de devis OBAT <span class="muted small">(facultatif)</span></label><input id="devis" name="devis" autocomplete="off" placeholder="D2026…"></div>` : ""}
+      ${isAnnul ? `<div class="f"><label>Motif de l'annulation <span class="muted small">(facultatif)</span></label>${pillsHTML("motif", MOTIFS, false)}<span class="hint">Sert à comprendre pourquoi on perd des ventes.</span></div>` : ""}
       ${f("vendeur") ? (chooseSeller
         ? `<div class="f"><label for="vendeur">Vendeur</label><select id="vendeur" name="vendeur_email"><option value="">Choisir…</option>${sellers.map((u) => `<option value="${esc(u.email)}">${esc(u.nom || u.email)}${u.role === "apporteur" ? " (apporteur)" : ""}</option>`).join("")}</select></div>`
         : `<div class="f"><span class="small muted">Vendeur : <b>${esc(ME.nom || ME.email)}</b></span></div>`) : ""}
+      ${isVente ? `<div class="f"><label for="binome">En binôme avec <span class="muted small">(facultatif)</span></label><select id="binome" name="binome_email"><option value="">Personne, seul</option>${sellers.filter((u) => u.email !== ME.email || chooseSeller).map((u) => `<option value="${esc(u.email)}">${esc(u.nom || u.email)}</option>`).join("")}</select></div>` : ""}
       ${f("organisme") ? `<div class="f"><label for="organisme">Organisme</label><select id="organisme" name="organisme">${ORGANISMES.map((o) => `<option>${o}</option>`).join("")}</select></div>` : ""}
       ${f("date") ? `<div class="f"><label for="date_evt">${type === "rdv" ? "Date et heure du RDV" : "Date et heure"}</label><input type="datetime-local" id="date_evt" name="date_evt"></div>` : ""}
       ${f("commentaire") ? `<div class="f"><label for="commentaire">${type === "info" ? "Message" : "Commentaire"}</label><textarea id="commentaire" name="commentaire" ${type === "info" ? "required" : ""} placeholder="${type === "info" ? "Ton message à toute l'équipe" : "Facultatif"}"></textarea></div>` : ""}
       <p class="err" id="formErr" hidden></p>
-      <button class="btn primary block" type="submit">Envoyer</button>
+      <button class="btn primary block" type="submit">${isVente ? "Enregistrer la vente" : "Envoyer"}</button>
     </form></div>`;
   bindDemo(main);
+  bindPills(main);
   $("#back", main).onclick = () => history.back();
+  // Client déjà vendu : on reprend ville, montant, vendeur et organisme
+  const cli = $("#client", main);
+  if (cli && !isVente) cli.onchange = () => {
+    const v = ventes.find((e) => norm(e.client) === norm(cli.value)); if (!v) return;
+    const set = (id, val) => { const el = $("#" + id, main); if (el && val && !el.value) el.value = val; };
+    set("ville", v.ville); set("montant", v.montant ? String(v.montant) : "");
+    if (chooseSeller) set("vendeur", v.vendeur_email);
+    const org = $("#organisme", main); if (org && v.financement && ORGANISMES.includes(v.financement)) org.value = v.financement;
+  };
   const form = $("#evtForm", main);
   form.onsubmit = async (ev) => {
     ev.preventDefault();
     const fd = Object.fromEntries(new FormData(form).entries());
     const err = $("#formErr", main); err.hidden = true;
-    if (f("client") && !fd.client.trim()) { err.textContent = "Indique le nom du client."; err.hidden = false; $("#client").focus(); return; }
-    if (type === "info" && !fd.commentaire.trim()) { err.textContent = "Écris le message."; err.hidden = false; return; }
+    const fail = (m, el) => { err.textContent = m; err.hidden = false; if (el) el.focus(); };
+    if (f("client") && !fd.client.trim()) return fail("Indique le nom du client.", $("#client"));
+    if (type === "info" && !fd.commentaire.trim()) return fail("Écris le message.");
+    const montant = toNum(fd.montant);
+    const produits = isVente ? readPills(main, "produits") : [];
+    const financement = isVente ? readPills(main, "financement")[0] || "" : "";
+    const motif = isAnnul ? readPills(main, "motif")[0] || "" : "";
+    const note = (fd.commentaire || "").trim();
+    const binome = isVente && fd.binome_email && fd.binome_email !== (chooseSeller ? fd.vendeur_email : ME.email) ? fd.binome_email : "";
+    const binNom = binome ? (sellers.find((u) => u.email === binome) || {}).nom : "";
+    // Compatibilité avec le serveur actuel : les nouvelles infos sont aussi recopiées dans le commentaire
+    const resume = [produits.join(" + "), financement, fd.devis ? "Devis " + fd.devis.trim() : "", binNom ? "Binôme " + binNom : "", motif ? "Motif : " + motif : ""].filter(Boolean).join(" · ");
+    const body = { type, ...fd, montant: montant ?? fd.montant, binome_email: binome || undefined, produits: produits.length ? produits : undefined, financement: financement || undefined, motif: motif || undefined, devis: (fd.devis || "").trim() || undefined, note,
+      commentaire: [resume, note].filter(Boolean).join(" — ") };
+    if (type === "vente" && financement && financement !== "Comptant") body.organisme = financement;
     const btn = form.querySelector("[type=submit]"); btn.disabled = true; btn.textContent = "Envoi…";
     try {
-      const r = await api("/api/evenements", { method: "POST", body: { type, ...fd } });
+      const r = await api("/api/evenements", { method: "POST", body });
       FEED.unshift(r.evenement);
+      if (isVente) { setClient({ ...(getClient() && norm(getClient().nom) === norm(fd.client) ? getClient() : {}), nom: fd.client.trim(), ville: (fd.ville || "").trim() || (getClient() || {}).ville || "" }); return viewVenteOk(main, r, fd.client.trim()); }
       toast(r.prevenus ? `Envoyé · ${r.prevenus} personne${r.prevenus > 1 ? "s" : ""} prévenue${r.prevenus > 1 ? "s" : ""}` : "Enregistré");
       location.hash = "fil";
-    } catch (e) { err.textContent = e.message; err.hidden = false; btn.disabled = false; btn.textContent = "Envoyer"; }
+    } catch (e) { fail(e.message); btn.disabled = false; btn.textContent = isVente ? "Enregistrer la vente" : "Envoyer"; }
   };
+}
+
+// Après une vente : bravo + les étapes suivantes (contrôle du dossier, fiche chantier)
+function viewVenteOk(main, r, client) {
+  const ctrl = TOOLS.find((t) => t.id === "controle"), fiche = TOOLS.find((t) => t.id === "fiches");
+  main.innerHTML = `<div class="stack success">${demoBanner()}
+    <div class="big" aria-hidden="true">🎉</div>
+    <div class="hello"><h2>Bravo, vente enregistrée !</h2><p>${esc(client)}${r.prevenus ? ` · ${plural(r.prevenus, "personne prévenue", "personnes prévenues")}` : ""}</p></div>
+    <div class="card next-card"><h3>Avant de rendre le dossier</h3>
+      ${ctrl && ctrl.roles.includes(ME.role) ? `<a class="next" href="${esc(toolUrl(ctrl))}" target="_blank" rel="noopener"><span class="k">1</span><span>Contrôler le dossier<small>Pièces, signatures, présence dans OBAT</small></span>${ico("arrow")}</a>` : ""}
+      ${fiche && fiche.roles.includes(ME.role) ? `<a class="next" href="${esc(toolUrl(fiche))}"><span class="k">2</span><span>Remplir la fiche chantier<small>Déjà remplie avec le client</small></span>${ico("arrow")}</a>` : ""}
+    </div>
+    <div class="row" style="justify-content:center"><a class="btn" href="#fil">Voir le fil</a><a class="btn primary" href="#accueil">Retour à l'accueil</a></div>
+  </div>`;
+  bindDemo(main);
+  scrollTo(0, 0);
 }
 
 function whoIsNotified(t) {
@@ -1143,6 +1723,8 @@ async function refreshPending() {
   const n = SESSIONS.filter((x) => x.statut === "attente").length;
   const dot = $("#pendingDot");
   if (dot) { dot.hidden = !n; dot.textContent = n; }
+  const md = $("#meDot");
+  if (md) { md.hidden = !n; md.textContent = n; }
 }
 
 async function viewTeam(main) {
@@ -1260,6 +1842,7 @@ async function viewSettings(main) {
   const st = await pushState();
   const label = { actif: "Activées sur cet appareil", inactif: "Pas encore activées sur cet appareil", refuse: "Bloquées dans les réglages du téléphone ou du navigateur", absent: isIOS() && !standalone() ? "Installe d'abord l'appli sur l'écran d'accueil" : "Non disponibles dans ce navigateur" }[st];
   main.innerHTML = `<div class="stack">${demoBanner()}
+    ${ME.role === "admin" ? `<a class="tool dir" href="#equipe"><span class="ic">${ico("team")}</span><b>Équipe et accès</b><small>Valider les connexions, rôles, appareils</small></a>` : ""}
     <div class="card"><h3>Mon compte</h3>
       <p class="small muted">${esc(ME.email)} · ${esc(ROLES[ME.role])}</p>
       <form class="row" id="nameForm" style="margin-top:10px"><div class="f" style="flex:1;min-width:180px"><label for="myName">Nom affiché</label><input id="myName" name="nom" value="${esc(ME.nom)}" autocomplete="name"></div><button class="btn sm" type="submit" style="align-self:end">Enregistrer</button></form>
@@ -1272,9 +1855,9 @@ async function viewSettings(main) {
     <div class="card"><h3>Installer l'appli</h3>
       ${standalone() ? '<p class="small muted">C\'est fait : tu utilises déjà l\'appli installée.</p>' : ""}
       <p style="margin-top:8px"><b>iPhone</b> (avec Safari)</p>
-      <ol class="steps small"><li>Ouvre cette page dans Safari.</li><li>Touche le bouton Partager (le carré avec une flèche).</li><li>Choisis « Sur l'écran d'accueil », puis Ajouter.</li><li>Ouvre DCRF depuis l'icône, puis active les notifications ici.</li></ol>
+      <ol class="steps small"><li>Ouvre cette page dans Safari.</li><li>Touche le bouton Partager (le carré avec une flèche).</li><li>Choisis « Sur l'écran d'accueil », puis Ajouter.</li><li>Ouvre Elevance depuis l'icône, puis active les notifications ici.</li></ol>
       <p style="margin-top:10px"><b>PC ou Mac</b> (Chrome ou Edge)</p>
-      <ol class="steps small"><li>Clique sur l'icône d'installation à droite de la barre d'adresse.</li><li>Valide « Installer ». DCRF apparaît dans tes applications.</li><li>Sur Mac avec Safari : menu Fichier, « Ajouter au Dock ».</li></ol>
+      <ol class="steps small"><li>Clique sur l'icône d'installation à droite de la barre d'adresse.</li><li>Valide « Installer ». Elevance apparaît dans tes applications.</li><li>Sur Mac avec Safari : menu Fichier, « Ajouter au Dock ».</li></ol>
     </div>
     ${DEMO ? "" : '<button class="btn" type="button" id="logout">Se déconnecter</button>'}
   </div>`;
@@ -1318,8 +1901,8 @@ function viewLogin() {
   const main = $("#main");
   main.className = "main fade";
   main.innerHTML = `<div class="login">
-    <div class="login-brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 20L20 7l15 13" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="11" y="22" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="3.5"/></svg></div>
-    <div class="hello"><h2>Appli DCRF</h2><p>Connecte-toi avec le mot de passe de l'équipe. Si tu fais partie de l'équipe, tu entres directement. Sinon, la direction valide ta demande.</p></div>
+    <div class="login-brand"><svg viewBox="0 0 250 262" aria-hidden="true"><path d="M20 244V102L125 20l106 84" fill="none" stroke="#1F5C45" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 188l49-40 49 40" fill="none" stroke="#7DC242" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 228l49-40 49 40" fill="none" stroke="#F5C9A0" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="hello"><h2>Appli Groupe Elevance</h2><p>Connecte-toi avec le mot de passe de l'équipe. Si tu fais partie de l'équipe, tu entres directement. Sinon, la direction valide ta demande.</p></div>
     <form class="form card" id="loginForm" novalidate>
       <div class="f"><label for="lg_nom">Prénom et nom</label><input id="lg_nom" autocomplete="name" value="${esc(store.get("dcrf.nom"))}" required></div>
       <div class="f"><label for="lg_email">E-mail</label><input id="lg_email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" value="${esc(store.get("dcrf.email"))}" required></div>
@@ -1355,9 +1938,9 @@ function viewWaiting() {
   const main = $("#main");
   const blocked = ME.role === "bloque";
   main.innerHTML = `<div class="login">
-    <div class="login-brand ${blocked ? "" : "pulse"}"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 20L20 7l15 13" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="11" y="22" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="3.5"/></svg></div>
+    <div class="login-brand ${blocked ? "" : "pulse"}"><svg viewBox="0 0 250 262" aria-hidden="true"><path d="M20 244V102L125 20l106 84" fill="none" stroke="#1F5C45" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 188l49-40 49 40" fill="none" stroke="#7DC242" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 228l49-40 49 40" fill="none" stroke="#F5C9A0" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <div class="hello"><h2>${blocked ? "Accès retiré" : "En attente de validation"}</h2>
-    <p>${blocked ? "Ton accès à l'appli DCRF a été retiré. Rapproche-toi de la direction." : "La direction vient de recevoir ta demande sur son téléphone. Garde cette page ouverte : elle s'ouvre toute seule dès que c'est validé."}</p></div>
+    <p>${blocked ? "Ton accès à l'appli Groupe Elevance a été retiré. Rapproche-toi de la direction." : "La direction vient de recevoir ta demande sur son téléphone. Garde cette page ouverte : elle s'ouvre toute seule dès que c'est validé."}</p></div>
     <p class="small muted">${esc(ME.nom || ME.email)} · ${esc(ME.email)}</p>
     <button class="btn" type="button" id="wOut">${blocked ? "Se déconnecter" : "Annuler"}</button></div>`;
   $("#wOut").onclick = () => { clearInterval(waitTimer); logout(); };
@@ -1379,7 +1962,9 @@ async function boot() {
   }
   $("#meInit").textContent = initials(ME.nom, ME.email);
   $("#meBtn").hidden = false;
-  $("#meBtn").onclick = () => (location.hash = "reglages");
+  if (!$("#meDot")) $("#meBtn").insertAdjacentHTML("beforeend", '<span class="medot" id="meDot" hidden></span>');
+  $("#meDot").hidden = true;
+  $("#meBtn").onclick = () => (location.hash = ME.role === "admin" && (SESSIONS || []).some((x) => x.statut === "attente") ? "equipe" : "reglages");
   if (ME.connexion === "attente" || ["attente", "bloque"].includes(ME.role)) return viewWaiting();
   clearInterval(waitTimer);
   buildNav();

@@ -123,7 +123,7 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);ou
 <div id="app">
  <aside id="side">
   <header>
-   <a href="/" class="dcrf-home" style="display:inline-flex;align-items:center;gap:4px;font:600 14px system-ui,-apple-system,sans-serif;color:#3c8219;text-decoration:none;margin-bottom:6px">&#8249;&nbsp;Appli DCRF</a>
+   <a href="/" class="dcrf-home" style="display:inline-flex;align-items:center;gap:4px;font:600 14px system-ui,-apple-system,sans-serif;color:#1F5C45;text-decoration:none;margin-bottom:6px">&#8249;&nbsp;Appli Elevance</a>
    <h1>Fichier clients</h1>
    <div id="count">Chargement…</div>
    <button id="toggle" type="button">Filtres</button>
@@ -178,10 +178,10 @@ async function unlock(pwdValue,auto){
 document.getElementById('lockf').onsubmit=e=>{e.preventDefault();unlock(document.getElementById('pwd').value,false)};
 // Connecté à l'appli DCRF : la carte s'ouvre toute seule
 (async()=>{
- const p=document.querySelector('#lockf p');p.textContent='Ouverture avec ton compte DCRF…';
+ const p=document.querySelector('#lockf p');p.textContent='Ouverture avec ton compte Elevance…';
  try{const r=await fetch('/api/carte-cle',{credentials:'same-origin',headers:{Accept:'application/json'}});
   if(r.ok){const d=await r.json();if(d.k){await unlock(d.k,true);if(!document.getElementById('lock'))return}}
-  p.innerHTML=r.status===401?'Connecte-toi d\'abord à l\'<a href="/">appli DCRF</a>, puis reviens ici. Ou tape le mot de passe de la carte :':'Accès protégé';
+  p.innerHTML=r.status===401?'Connecte-toi d\'abord à l\'<a href="/">appli Elevance</a>, puis reviens ici. Ou tape le mot de passe de la carte :':'Accès protégé';
  }catch(e){p.textContent='Accès protégé'}
 })();
 function startApp(DATA){
@@ -299,7 +299,7 @@ async function loadResa(){
  clients.forEach(refreshMarker);apply(true);
 }
 function resaHTML(c){
- if(!resaOnline)return `<div class="resa free" data-k="${c.key}"><small>Réservation indisponible : ouvre d'abord l'appli DCRF et connecte-toi sur ce navigateur, puis recharge la carte.</small></div>`;
+ if(!resaOnline)return `<div class="resa free" data-k="${c.key}"><small>Réservation indisponible : ouvre d'abord l'appli Elevance et connecte-toi sur ce navigateur, puis recharge la carte.</small></div>`;
  const r=resaOf(c.key);
  if(r&&!r.mine)return `<div class="resa lock" data-k="${c.key}"><div>🔒 <b>Réservé par ${esc(r.nom||'un collègue')}</b> (${r.motif==='rdv'?'RDV positionné':'client contacté'})</div><small>Ne pas contacter avant le ${dFr(r.jusqua)}.</small></div>`;
  if(r)return `<div class="resa mine" data-k="${c.key}"><div>✅ <b>Réservé par toi</b> jusqu'au ${dFr(r.jusqua)}</div><small>Les autres vendeurs ne voient plus ses coordonnées.</small><div class="rb"><button type="button" class="sec" data-resa="liberer">Libérer le client</button></div></div>`;
