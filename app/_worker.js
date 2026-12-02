@@ -399,11 +399,18 @@ const routes = {
     };
     if (b.type !== "info" && !e.client) return err("Indique le nom du client.");
     if (b.type === "info" && !e.commentaire) return err("Écris le message.");
-    const r = await env.DB.prepare(`INSERT INTO events (type, client, ville, montant, organisme, date_evt, commentaire, vendeur_email, vendeur_nom, auteur_email, auteur_nom, cree_le)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(e.type, e.client, e.ville, e.montant, e.organisme, e.date_evt, e.commentaire, e.vendeur_email, e.vendeur_nom, e.auteur_email, e.auteur_nom, e.cree_le).run();
+    e.vendeurs = null;
+    let binEmail = null;
+    if (b.type === "vente" && vEmail && b.binome_email) {
+      const bi = await env.DB.prepare("SELECT email, nom FROM users WHERE email = ? AND role IN ('admin','vendeur','apporteur')").bind(normEmail(b.binome_email)).first();
+      if (bi && bi.email !== vEmail) { binEmail = bi.email; e.vendeurs = vEmail + "," + bi.email; e.vendeur_nom = (vNom || vEmail) + " + " + (bi.nom || bi.email); }
+    }
+    const r = await env.DB.prepare(`INSERT INTO events (type, client, ville, montant, organisme, date_evt, commentaire, vendeur_email, vendeur_nom, auteur_email, auteur_nom, cree_le, vendeurs)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(e.type, e.client, e.ville, e.montant, e.organisme, e.date_evt, e.commentaire, e.vendeur_email, e.vendeur_nom, e.auteur_email, e.auteur_nom, e.cree_le, e.vendeurs).run();
     e.id = r.meta.last_row_id;
     let dest = await emailsByRoles(env, t.notif.roles);
     if (t.notif.vendeur && vEmail) dest.push(vEmail);
+    if (t.notif.vendeur && binEmail) dest.push(binEmail);
     dest = dest.filter((x) => x !== me.email);
     const prevenus = await notify(env, dest, { ...notifText(e), tag: "evt-" + e.id, url: "/#fil" });
     return json({ ok: true, evenement: e, prevenus });
@@ -433,11 +440,18 @@ const routes = {
     const list = Array.isArray(b.evenements) ? b.evenements.slice(0, 150) : [];
     const users = (await env.DB.prepare("SELECT email, nom FROM users WHERE role IN ('admin','vendeur','apporteur','pose')").all()).results;
     const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+    // Noms des vendeurs : ponctuation ignorée (« Romain.G » = « romain g »)
+    const normNom = (s) => norm(s).replace(/[^a-z0-9]+/g, " ").trim();
     const findUser = (v) => {
       const em = normEmail(v && v.email);
       if (em) { const u = users.find((x) => x.email === em); if (u) return u; }
-      const n = norm(v && v.nom);
-      return n ? users.find((x) => norm(x.nom) === n || norm(x.nom).split(/\s+/)[0] === n) || null : null;
+      const n = normNom(v && v.nom);
+      if (!n) return null;
+      const exact = users.find((x) => normNom(x.nom) === n);
+      if (exact) return exact;
+      const p = n.split(" ")[0];
+      const cands = users.filter((x) => normNom(x.nom).split(" ")[0] === p);
+      return cands.length === 1 ? cands[0] : cands.find((x) => /\.dcrf@/.test(x.email)) || cands[0] || null;
     };
     const ilYa = (j) => new Date(Date.now() - j * 864e5).toISOString().replace("T", " ").slice(0, 19);
     let crees = 0, ignores = 0;

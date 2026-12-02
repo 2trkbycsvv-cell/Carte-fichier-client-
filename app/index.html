@@ -529,6 +529,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .rap-off{font-style:normal;font-size:12px;font-weight:700;color:var(--bad);background:rgba(179,38,30,.08);border-radius:99px;padding:2px 8px}
 .rap-n{margin-left:auto;min-width:26px;height:26px;border-radius:99px;display:inline-grid;place-items:center;font-weight:800;font-size:13px;background:var(--line);color:var(--muted)}
 .rap-n.on{background:var(--warn);color:#fff}
+
+/* ---------- Dossiers : posable sur le mois ---------- */
+.pos-card{display:grid;gap:6px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--info);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+.pos-k{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pos-v{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pos-v b{font-family:var(--f-disp);font-size:26px;line-height:1.1}
+.pos-card ul{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.pos-card li{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.pos-card li b{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pos-card small{color:var(--muted);font-size:12.5px;line-height:1.4}
 </style>
 <div class="app" id="app">
   <header class="top">
@@ -1683,10 +1693,11 @@ async function viewDossiers(main, arg) {
             <small>${esc(det)}</small><small class="dl">Vendu le ${evtDate(v).toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" })}${v.montant ? " · " + eur(v.montant) : ""}</small></div>`;
         }).join("")}</div>`;
     }).join("");
-    $("#dosBox").innerHTML = `<div class="dtiles">${tiles}</div>
+    $("#dosBox").innerHTML = `${posableHTML(mine)}<div class="dtiles">${tiles}</div>
       <div class="chips" role="group" aria-label="Filtrer">${[["tout", "Tout"], ...Object.entries(GROUPES_D).map(([k, g]) => [k, g.titre])].map(([k, l]) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${DOS_FILTRE === k}">${l}</button>`).join("")}</div>
       ${groupes || '<div class="empty">Aucun dossier ici.</div>'}
       <p class="foot-note">D'après le fil de l'appli, alimenté par le tableur toutes les 5 minutes. Un dossier mal classé ? Corrige le statut dans le tableur.</p>`;
+    const pc = $("#posCard"); if (pc) pc.onclick = () => { DOS_FILTRE = "aposer"; draw(); };
     $("#dosBox").querySelectorAll("[data-g]").forEach((b) => (b.onclick = () => { DOS_FILTRE = DOS_FILTRE === b.dataset.g ? "tout" : b.dataset.g; draw(); }));
     $("#dosBox").querySelectorAll("[data-f]").forEach((b) => (b.onclick = () => { DOS_FILTRE = b.dataset.f; draw(); }));
   };
@@ -1699,6 +1710,27 @@ async function viewDossiers(main, arg) {
   const sel = $("#dosV", main); if (sel) sel.onchange = () => { DOS_VENDEUR = sel.value; draw(); };
   const qi = $("#dosQ", main); qi.oninput = () => { DOS_QUERY = qi.value; draw(); };
   draw();
+}
+
+// Chantiers posables sur le mois en cours : poses planifiées ce mois-ci + poses à planifier (financement OK ou comptant)
+function posableHTML(l) {
+  const mois = localISO(0, 0).slice(0, 7);
+  const nomMois = new Date().toLocaleDateString("fr-FR", { month: "long" });
+  const somme = (x) => ({ n: x.length, ca: x.reduce((a, y) => a + (+y.d.vente.montant || 0), 0) });
+  const ap = l.filter((x) => x.s.groupe === "aposer");
+  const dateP = (x) => String((x.d.pose && x.d.pose.date) || "").slice(0, 7);
+  const planif = ap.filter((x) => x.s.cle === "planifiee" && dateP(x) === mois);
+  const retard = ap.filter((x) => x.s.cle === "planifiee" && dateP(x) && dateP(x) < mois);
+  const aPlan = ap.filter((x) => x.s.cle === "pose");
+  const plusTard = ap.filter((x) => x.s.cle === "planifiee" && dateP(x) > mois);
+  const tot = somme([...planif, ...retard, ...aPlan]), att = somme(l.filter((x) => x.s.cle === "fin"));
+  const ligne = (lib, t) => (t.n ? `<li><span>${lib}</span><b>${t.n} · ${eur(t.ca) || "0 €"}</b></li>` : "");
+  return `<button type="button" class="pos-card" id="posCard" aria-label="Voir les chantiers à poser">
+    <span class="pos-k">Posable en ${esc(nomMois)}</span>
+    <span class="pos-v"><b>${plural(tot.n, "chantier")}</b><b>${eur(tot.ca) || "0 €"}</b></span>
+    <ul>${ligne("Pose planifiée ce mois-ci", somme(planif))}${ligne("Pose à planifier", somme(aPlan))}${ligne("Pose passée à confirmer", somme(retard))}</ul>
+    ${plusTard.length || att.n ? `<small>${[plusTard.length ? `Planifiés après ${esc(nomMois)} : ${plusTard.length}` : "", att.n ? `En attente de financement : ${att.n} · ${eur(att.ca)}` : ""].filter(Boolean).join(" · ")}</small>` : ""}
+  </button>`;
 }
 
 /* ================= Challenge en cours (défi lancé dans le chat) ================= */
