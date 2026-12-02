@@ -398,6 +398,115 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .btn.sm svg{width:17px;height:17px}
 @media (max-width:370px){.nav a span:not(.ic):not(.dot){font-size:11px}.hero .stat b{font-size:21px}}
 .ref .maj{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+
+.dtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.dtile{display:grid;gap:1px;text-align:left;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:9px 10px;cursor:pointer;min-width:0}
+.dtile b{font-family:var(--f-disp);font-size:24px;line-height:1.05}
+.dtile span{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dtile small{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dtile.warn b{color:var(--warn)}.dtile.info b{color:var(--info)}.dtile.ok b{color:var(--ok)}.dtile.bad b{color:var(--bad)}
+.dtile[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.dossier .dl{grid-column:1/-1;color:var(--muted);font-size:12.5px;margin-top:-2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:370px){.dtile b{font-size:20px}.dtile span{font-size:11.5px}}
+.defi-home{margin:0}
+.defi-rank{display:grid;gap:4px}
+.defi-rank div{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14.5px;background:rgba(255,255,255,.7);border-radius:10px;padding:5px 8px}
+.defi-rank div.me-row{background:#fff;box-shadow:inset 0 0 0 1.5px #f0d9a8}
+.defi-rank em{font-style:normal;color:var(--muted);font-size:13px;white-space:nowrap}
+.xmas{border-radius:18px;overflow:hidden;background:#1F5C45;color:#fff;box-shadow:var(--shadow);display:grid}
+.xmas-h{padding:12px 14px 8px;text-align:center;display:grid;gap:3px}
+.xmas-k{justify-self:center;background:#b3262f;color:#fff;font-weight:700;font-size:13px;border-radius:99px;padding:4px 12px}
+.xmas-h h3{font-size:24px;color:#fff;line-height:1.05}
+.xmas-h p{margin:0;opacity:.9;font-size:14px}
+.xmas-t{background:#FBF7EF;color:var(--fg);margin:0 12px;border-radius:14px;padding:10px 12px;display:grid;gap:2px}
+.xmas-st{display:block;text-align:center;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1F5C45;margin:2px 0 4px}
+.xmas-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}
+.xmas-l{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;padding:5px 0;border-top:1px solid #eadfca}
+.xmas-l b{font-size:14.5px;line-height:1.15}
+.xmas-l b small{display:block;font-size:11.5px;font-weight:500;color:var(--muted)}
+.xmas-l em{font-style:normal;font-family:var(--f-disp);font-size:21px;font-weight:700;color:#1F5C45}
+.xmas-l em.hot{color:#b3262f}
+.xmas-n{margin:0;text-align:center;font-size:13px;font-weight:600;padding:8px 14px;color:#F5C9A0}
+.xmas-v{background:#FBF7EF;color:var(--fg);margin:0 12px 12px;border-radius:14px;padding:10px 12px;display:grid;gap:6px}
+.xmas-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;border-top:1px solid #eadfca;padding-top:6px}
+.xmas-r b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.xmas-r small{grid-column:1/-1;color:var(--muted);font-size:12.5px}
+
+.xmas-o{color:var(--muted);font-size:12.5px;text-align:center}
+
+.brief-pages{display:grid;gap:10px}
+.brief-pages img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);box-shadow:var(--shadow);background:#fff}
+@media (max-width:899px){.brief-dl{display:none}}
+/* Journal d'activité */
+.jcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.jcard summary{display:flex;gap:12px;align-items:center;padding:12px 14px;cursor:pointer;list-style:none}
+.jcard summary::-webkit-details-marker{display:none}
+.jcard summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-left:auto;flex:none;transition:transform .2s}
+.jcard[open] summary::after{transform:rotate(-135deg)}
+.jcard .av{width:38px;height:38px;border-radius:50%;background:var(--accent-soft);color:var(--accent-strong);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.jinfo{display:flex;flex-direction:column;min-width:0}
+.jinfo small{color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jlist{list-style:none;margin:0;padding:0 14px 12px 64px;position:relative}
+.jlist::before{content:"";position:absolute;left:32px;top:0;bottom:14px;width:2px;background:var(--line)}
+.jlist li{display:flex;gap:10px;padding:5px 0;font-size:14px;position:relative}
+.jlist li::before{content:"";position:absolute;left:-36px;top:11px;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--panel)}
+.jlist time{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px;min-width:42px;padding-top:1px}
+/* Contrôle dossier */
+.linkbtn{border:0;background:none;color:var(--accent);font-weight:600;font-size:14px;padding:6px 0;cursor:pointer;justify-self:start;text-decoration:underline;text-underline-offset:3px}
+.lab{font-weight:600;font-size:14px;color:var(--muted)}
+.ctl-tabs{justify-self:stretch;display:flex}
+.ctl-tabs button{flex:1}
+.ctl-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:420px){.ctl-2{grid-template-columns:1fr}}
+.ctl-docs{display:grid;gap:8px}
+@media (min-width:900px){.ctl-docs{grid-template-columns:1fr 1fr}}
+.ctl-doc{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .15s,background .15s}
+.ctl-doc.need{border-color:#f1c9c2}
+.ctl-doc.on{border-color:#9fcf86;background:#f4faef}
+.ctl-row{display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:center;width:100%;border:0;background:none;padding:12px 14px;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:56px}
+.ctl-box{width:28px;height:28px;border-radius:8px;border:2px solid #c5d0ca;display:grid;place-items:center;background:#fff;transition:background .15s,border-color .15s}
+.ctl-doc.need .ctl-box{border-color:#e39a8d}
+.ctl-doc.on .ctl-box{background:#2f9e44;border-color:#2f9e44;color:#fff}
+.ctl-box svg{width:18px;height:18px}
+.ctl-t b{display:block;font-size:15px;line-height:1.25}
+.ctl-t small{color:var(--muted);font-size:12.5px}
+.ctl-tag{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.ctl-doc.need .ctl-tag{color:#c0392b}
+.ctl-doc.on .ctl-tag{color:#2f7d1c}
+.ctl-sub{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 12px 56px}
+.ctl-mini{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:5px 11px;font-weight:600;font-size:13px;cursor:pointer}
+.ctl-mini[aria-pressed=true]{background:#2f9e44;border-color:#2f9e44;color:#fff}
+.ctl-verdict{display:grid;gap:8px;border-width:2px}
+.ctl-verdict.ko{border-color:#f1c9c2;background:#fff8f6}
+.ctl-verdict.ok{border-color:#9fcf86;background:#f4faef}
+.ctl-verdict > b{font-size:17px}
+.ctl-verdict.ko > b{color:#b3261e}
+.ctl-verdict.ok > b{color:#2f7d1c}
+.ctl-verdict ul{margin:0;padding-left:18px;display:grid;gap:3px}
+.ctl-msg{white-space:pre-wrap;background:#fff;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin:0;font:14px/1.45 var(--f-body,inherit);overflow-wrap:anywhere}
+.ctl-act .btn{flex:1}
+.ctl-bar{position:sticky;bottom:calc(var(--nav-h) + 10px + var(--sab));z-index:6;display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:8px 8px 8px 14px;box-shadow:0 6px 24px rgba(15,32,27,.12)}
+.ctl-bar em{font-style:normal;color:#b3261e;font-weight:700}
+@media (min-width:900px){.ctl-bar{bottom:16px}}
+.ctl-item{display:grid;gap:5px}
+.ctl-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.ctl-pill{font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap;background:var(--panel2)}
+.ctl-pill.ok{background:#e2f1d8;color:#2f7d1c}
+.ctl-pill.ko{background:#fde8e6;color:#b3261e}
+.ctl-pill.done{background:#eef1ef;color:var(--muted)}
+.ctl-manq{color:#b3261e}
+
+/* Prix OBAT */
+.prix-steps{margin:0;padding-left:20px;display:grid;gap:8px;font-size:14.5px}
+.prix-list{display:grid;gap:0;padding:4px 16px}
+.prix-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.prix-row:last-child{border-bottom:0}
+.prix-row span:first-child{min-width:0}
+.prix-row b{display:block;font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.prix-row small{color:var(--muted);font-size:12px}
+.prix-row span:last-child{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
+.prix-zero{color:#b26a00}
 </style>
 <div class="app" id="app">
   <header class="top">
@@ -559,16 +668,18 @@ const TOOLS = [
   { id: "carte", nom: "Carte clients", desc: "Tes fichiers clients sur la carte", url: "carte.html", roles: T, etape: "prospecter", ic: "map" },
   { id: "ciblage", nom: "Ciblage DPE", desc: "Repérer les passoires pour le porte-à-porte", url: "ciblage-dpe.html", roles: T, etape: "prospecter", ic: "target" },
   { id: "bilan", nom: "Bilan habitat", desc: "Le bilan à remplir avec le client, en PDF", url: "bilan-habitat.html", roles: T, etape: "decouvrir", ic: "clip", client: true },
-  { id: "dpe", nom: "Simulateur DPE", desc: "Étiquette, travaux et aides en 2 minutes", url: "simulateur-dpe.html", roles: T, etape: "decouvrir", ic: "gauge" },
+  { id: "dpe", nom: "Simulateur DPE", desc: "Étiquette, travaux et aides en 2 minutes", url: "simulateur-dpe.html", client: true, roles: T, etape: "decouvrir", ic: "gauge" },
   { id: "solaire", nom: "Étude Solaire & PAC", desc: "Visuel sur la toiture, 3 formules, mensualité", url: "simulateur-solaire.html", roles: T, etape: "chiffrer", ic: "sun", client: true },
-  { id: "controle", nom: "Contrôle dossier", desc: "Scanner le dossier papier avant de le donner à Florence", url: "https://claude.ai/artifact/SvRADxJdyTSyELY5oJRyoE", claude: true, roles: T, etape: "securiser", ic: "check" },
+  { id: "controle", nom: "Contrôle dossier", desc: "Cocher les pièces avant de remettre le dossier à Florence", url: "#controle", roles: [...T, "pose"], etape: "securiser", ic: "check" },
   { id: "fiches", nom: "Fiches chantier", desc: "Fiche technique + croquis + photos en PDF", url: "fiches-chantier.html", roles: [...T, "pose"], etape: "securiser", ic: "file", client: true },
   { id: "formation", nom: "Formation vendeur", desc: "Le guide du vendeur conseil", url: "https://claude.ai/artifact/KA3vjE99hVgTPRs3mQA75K", claude: true, roles: T, etape: "progresser", ic: "book" },
   { id: "pilotage", nom: "Pilotage Elevance", desc: "Ventes, poses, encaissements, alertes", url: "https://claude.ai/artifact/DgwewbVsaFbcwSshSNsy1p", claude: true, roles: ["admin"], etape: "direction", ic: "chart" },
   { id: "tableur", nom: "Tableur de reporting", desc: "Le Google Sheets de l'équipe", url: "https://docs.google.com/spreadsheets/d/1uWoYph7SJgwmlbhUv66NutISEa5FonhZoHqLxH1nhm0/edit", ext: true, roles: ["admin"], etape: "direction", ic: "table" },
   { id: "palorys", nom: "RDV leads Palorys", desc: "Qualifiés, non qualifiés, à réclamer", url: "https://claude.ai/artifact/5TYwED8hCd5KwdPaeyrq7r", claude: true, roles: ["admin"], etape: "direction", ic: "phone" },
   { id: "facturation", nom: "Facturation Palorys", desc: "Contrôle de la facture du prestataire", url: "https://claude.ai/artifact/5uDP5eMNcunPSWMRQSZphL", claude: true, roles: ["admin"], etape: "direction", ic: "euro" },
-  { id: "brief", nom: "Brief du lundi", desc: "Le dernier brief commercial", url: "https://claude.ai/artifact/JBDGRxTqjNN6GCgdwQgEf8", claude: true, roles: ["admin"], etape: "direction", ic: "mega" },
+  { id: "prix", nom: "Prix OBAT", desc: "Mettre à jour les prix des outils depuis la bibliothèque OBAT", url: "#prix", roles: ["admin"], etape: "direction", ic: "tools" },
+  { id: "journal", nom: "Journal d'activité", desc: "Qui a fait quoi dans l'appli, heure par heure", url: "#journal", roles: ["admin"], etape: "direction", ic: "clock" },
+  { id: "brief", nom: "Brief du lundi", desc: "Le dernier brief, lisible sur tous les téléphones", url: "#brief", roles: ["admin"], etape: "direction", ic: "mega" },
   { id: "ao", nom: "Veille AO", desc: "Appels d'offres ouverts", url: "https://claude.ai/artifact/LBVQmWbR5STcraSdQ9F78r", claude: true, roles: ["admin"], etape: "direction", ic: "search" },
   { id: "ecosysteme", nom: "Écosystème Elevance", desc: "La vue d'ensemble des outils", url: "https://claude.ai/artifact/8rjit5tCkio28vsQhaU4Gs", claude: true, roles: ["admin"], etape: "direction", ic: "grid" },
 ];
@@ -740,6 +851,19 @@ let DEMO_FEED = [
   { ...demoEvt("encaissement", 0, { client: "Mme Fontaine", vendeur: "Nourdine", montant: 9600 }), cree_le: moisDernier(28, 9) },
   demoEvt("pose_planifiee", 300, { client: "Mme Lambert", ville: "Bourgueil", vendeur: "Kamel", date_evt: localISO(3, 8, 0), auteur: "Steven" }),
 ].sort((a, b) => (a.cree_le < b.cree_le ? 1 : -1)).map((e, i, arr) => ({ ...e, id: arr.length - i }));
+// Journal d'activité de démo : [personne, minutes après 8h, action, détail]
+const DEMO_JOURNAL_MODELE = [
+  ["nourdine", 2, "ouverture", ""], ["nourdine", 3, "page", "Accueil"], ["nourdine", 5, "outil", "Carte clients"], ["nourdine", 64, "outil", "Bilan habitat"], ["nourdine", 101, "pdf", "Bilan habitat"], ["nourdine", 118, "outil", "Étude Solaire & PAC"], ["nourdine", 160, "page", "Déclarer"],
+  ["yassine", 41, "ouverture", ""], ["yassine", 42, "page", "Accueil"], ["yassine", 47, "outil", "Ciblage DPE"], ["yassine", 190, "page", "Dossiers"], ["yassine", 196, "outil", "Fiches chantier"], ["yassine", 214, "pdf", "Fiches chantier"],
+  ["romain", 75, "ouverture", ""], ["romain", 76, "page", "Fil Elevance"], ["romain", 80, "page", "Chat de l'équipe"],
+  ["steven", 15, "ouverture", ""], ["steven", 16, "page", "Accueil"], ["steven", 20, "outil", "Fiches chantier"],
+  ["florence", 30, "ouverture", ""], ["florence", 31, "page", "Dossiers"], ["florence", 120, "page", "Équipe"],
+];
+const DEMO_JOURNAL = [];
+let DEMO_CONTROLES = [
+  { id: 2, client: "MARTIN Paul", devis: "D2026001190", produits: "PAC, Isolation", montant: "18900", paiement: "financement", organisme: "Sofinco", couple: 1, pv: 0, docs: {}, manquants: ["RIB", "Avis d'imposition"], statut: "a_completer", note: "", vendeur_email: "nourdine@exemple.fr", vendeur_nom: "Nourdine", cree_le: ago(60 * 26), maj_le: ago(60 * 26) },
+  { id: 1, client: "DUPONT Annie", devis: "D2026001185", produits: "Toiture", montant: "7400", paiement: "comptant", organisme: "", couple: 0, pv: 0, docs: {}, manquants: [], statut: "pret", note: "Chèque d'acompte agrafé", vendeur_email: "yassine@exemple.fr", vendeur_nom: "Yassine", cree_le: ago(60 * 5), maj_le: ago(60 * 5) },
+];
 let DEMO_CHAT = [
   { id: 1, email: "elias@exemple.fr", nom: "Elias", type: "msg", texte: "Bravo à tous pour la semaine, on lâche rien 💪", cree_le: ago(60 * 26), reactions: [{ email: "nourdine@exemple.fr", emoji: "🔥" }, { email: "yassine@exemple.fr", emoji: "💪" }], participants: [] },
   { id: 2, email: "t.hoarau.dcrf@gmail.com", nom: "Tristan", type: "defi", defi_titre: "Le premier à 3 ventes cette semaine", texte: "Le gagnant choisit le resto vendredi midi. Ventes signées et non annulées.", defi_fin: localISO(4, 0).slice(0, 10), cree_le: ago(60 * 25), reactions: [{ email: "elias@exemple.fr", emoji: "🏆" }], participants: [{ email: "nourdine@exemple.fr", nom: "Nourdine" }, { email: "yassine@exemple.fr", nom: "Yassine" }, { email: "nora@exemple.fr", nom: "Nora" }] },
@@ -812,6 +936,29 @@ async function demoApi(path, opts) {
       : { id, email: me.email, nom: me.nom, type: "msg", texte: b.texte, cree_le: ago(0), reactions: [], participants: [] });
     return { ok: true, id };
   }
+  if (path === "/api/journal") return { ok: true };
+  if (path === "/api/prix" && opts.method === "POST") return { ok: true, n: (opts.body.items || []).length, maj: ago(0) };
+  if (path === "/api/prix") return { items: [{ n: "FORFAIT POSE 1 SPLIT - POMPE A CHALEUR AIR/AIR BOSCH", f: "POMPE A CHALEUR AIR/AIR BOSCH", p: 500, u: "u", d: false }, { n: "Chauffe-eau thermodynamique 200L de la marque ALTHEC", f: "CHAUFFAGE", p: 5900, u: "u", d: false }, { n: "3,5 kW - 6000i - GROUPE EXTERIEUR MONO-SPLIT BOSCH", f: "POMPE A CHALEUR AIR/AIR BOSCH", p: 0, u: "u", d: false }], maj: ago(60 * 24), par: "Tristan" };
+  if (path === "/api/controles" && opts.method === "POST") {
+    const b = opts.body || {};
+    if (b.statut === "remis") { const x = DEMO_CONTROLES.find((y) => y.id === b.id); if (x) Object.assign(x, { statut: "remis", remis_par: me.nom, maj_le: ago(0) }); return { ok: true, id: b.id }; }
+    const st = b.manquants && b.manquants.length ? "a_completer" : "pret";
+    const ex = b.id && DEMO_CONTROLES.find((y) => y.id === b.id);
+    if (ex) { Object.assign(ex, b, { statut: st, maj_le: ago(0) }); return { ok: true, id: ex.id, statut: st }; }
+    const id = Math.max(0, ...DEMO_CONTROLES.map((y) => y.id)) + 1;
+    DEMO_CONTROLES.unshift({ ...b, id, statut: st, vendeur_email: me.email, vendeur_nom: me.nom, cree_le: ago(0), maj_le: ago(0) });
+    return { ok: true, id, statut: st };
+  }
+  if (path === "/api/controles") return { controles: ["admin", "pose"].includes(me.role) ? DEMO_CONTROLES : DEMO_CONTROLES.filter((x) => x.vendeur_email === me.email) };
+  if (path.startsWith("/api/journal")) {
+    const q = new URL(path, location.href).searchParams, de = parseUTC(q.get("de")), a = parseUTC(q.get("a"));
+    const sql = (d) => d.toISOString().replace("T", " ").slice(0, 19);
+    const j = DEMO_JOURNAL_MODELE.map(([p, m, action, detail]) => { const u = DEMO_TEAM.find((x) => x.email.startsWith(p)); return { email: u.email, nom: u.nom, action, detail, appareil: u.role === "admin" ? "PC Windows" : "iPhone", cree_le: sql(new Date(de.getTime() + (8 * 60 + m) * 60e3)) }; })
+      .filter((x) => parseUTC(x.cree_le) < new Date()).concat(DEMO_JOURNAL.filter((x) => parseUTC(x.cree_le) >= de && parseUTC(x.cree_le) < a));
+    const dec = DEMO_FEED.filter((e) => !e.source && e.auteur_email && parseUTC(e.cree_le) >= de && parseUTC(e.cree_le) < a).map((e) => ({ email: e.auteur_email, nom: e.auteur_nom, type: e.type, client: e.client, cree_le: e.cree_le }));
+    const ch = DEMO_CHAT.filter((m) => parseUTC(m.cree_le) >= de && parseUTC(m.cree_le) < a).map((m) => ({ email: m.email, nom: m.nom, type: m.type, cree_le: m.cree_le }));
+    return { journal: j, declarations: dec, chat: ch, connexions: [] };
+  }
   throw new Error("Pas disponible dans l'aperçu.");
 }
 
@@ -826,8 +973,9 @@ function buildNav() {
   if (myTools().length) items.push(["outils", "Outils", "tools"]);
   if (canPost()) items.push(["nouveau", "Déclarer", "plus", "plus"]);
   items.push(["fil", "Fil", "feed"]);
+  items.push(["dossiers", "Dossiers", "file", "desk"]);
   items.push(["chat", "Chat", "chat"]);
-  if (ME.role === "admin") items.push(["equipe", "Équipe", "team", "desk"]);
+  if (ME.role === "admin") items.push(["equipe", "Équipe", "team", "desk"], ["journal", "Journal", "clock", "desk"]);
   if (ME.coach) items.push(["coach", "Coach", "trophy", "desk"]);
   items.push(["reglages", "Réglages", "gear", "desk"]);
   const dots = { equipe: "pendingDot", chat: "chatDot" };
@@ -837,14 +985,14 @@ function buildNav() {
   updateChatDot();
 }
 
-const ROUTES = { accueil: viewHome, outils: viewTools, fil: viewFeed, nouveau: viewNew, chat: viewChat, equipe: viewTeam, reglages: viewSettings, coach: viewCoach };
-const TITLES = { accueil: "Accueil", outils: "Outils", fil: "Fil Elevance", nouveau: "Déclarer", chat: "Chat de l'équipe", equipe: "Équipe", reglages: "Réglages", coach: "Coach" };
+const ROUTES = { accueil: viewHome, outils: viewTools, fil: viewFeed, nouveau: viewNew, chat: viewChat, equipe: viewTeam, reglages: viewSettings, coach: viewCoach, dossiers: viewDossiers, brief: viewBrief, journal: viewJournal, controle: viewControle, prix: viewPrix };
+const TITLES = { accueil: "Accueil", outils: "Outils", fil: "Fil Elevance", nouveau: "Déclarer", chat: "Chat de l'équipe", equipe: "Équipe", reglages: "Réglages", coach: "Coach", dossiers: "Dossiers", brief: "Brief du lundi", journal: "Journal d'activité", controle: "Contrôle dossier", prix: "Prix OBAT" };
 
 function route() {
   if (!ME) return;
   if (["attente", "bloque"].includes(ME.role)) return viewWaiting();
   let [r, arg] = location.hash.replace(/^#/, "").split("/");
-  if (!ROUTES[r] || (r === "equipe" && ME.role !== "admin") || (r === "nouveau" && !canPost()) || (r === "outils" && !myTools().length)) r = "accueil";
+  if (!ROUTES[r] || ((r === "equipe" || r === "journal" || r === "prix") && ME.role !== "admin") || (r === "nouveau" && !canPost()) || (r === "outils" && !myTools().length)) r = "accueil";
   $("#title").textContent = TITLES[r];
   document.querySelectorAll("#nav a").forEach((a) => a.setAttribute("aria-current", a.dataset.r === r ? "page" : "false"));
   updateChatDot();
@@ -853,6 +1001,7 @@ function route() {
   main.className = "main fade" + (r === "chat" ? " is-chat" : "");
   void main.offsetWidth;
   ROUTES[r](main, arg ? decodeURIComponent(arg) : arg);
+  journal("page", TITLES[r]);
   if (r !== "chat") scrollTo(0, 0);
 }
 addEventListener("hashchange", route);
@@ -924,32 +1073,78 @@ function classement(list, from) {
   return [...map.values()].sort((a, b) => b.ventes - a.ventes || b.ca - a.ca);
 }
 // Suivi des dossiers vendus : financement → pose → encaissement
+// Suivi des dossiers vendus : chaque vente, puis ce qui lui arrive (financement, pose, facture, encaissement, annulation).
+// Le tableur envoie des noms qui varient (« OUTIN – VMC hygro » puis « OUTIN ») : on rapproche par nom, puis par nom de famille.
+const baseNom = (s) => norm(String(s || "").split(/\s[–—-]\s|\(/)[0]).replace(/^(m et mme|m mme|mme|mr|m|monsieur|madame) /, "");
+const suffixe = (s) => { const p = String(s || "").split(/\s[–—-]\s/); return p.length > 1 ? norm(p.slice(1).join(" ").replace(/\(.*?\)/g, "")) : ""; };
+const provisoire = (v) => norm(v.client).startsWith("a completer");
+const memesVendeurs = (a, b) => { const x = new Set(vendeursOf(a).map(([em]) => em)); return vendeursOf(b).some(([em]) => x.has(em)); };
+const nomFamille = (s) => baseNom(s).split(" ")[0] || "";
+const refDossier = (e) => ((String(e.commentaire || "").match(/dossier (D\d+)/) || [])[1] || "");
+const SUITE = ["annulation", "financement_ok", "financement_refus", "pose_planifiee", "pose_terminee", "facturation", "encaissement"];
+function trouverDossier(ds, e) {
+  const ref = refDossier(e), full = norm(e.client), base = baseNom(e.client), fam = nomFamille(e.client), suf = suffixe(e.client);
+  const memeProduit = (d) => { const s2 = suffixe(d.vente.client); return suf && s2 && s2.length >= 3 && (suf === s2 || suf.includes(s2) || s2.includes(suf)); };
+  const tiers = [
+    () => (ref ? ds.filter((d) => refDossier(d.vente) === ref) : []),
+    () => ds.filter((d) => norm(d.vente.client) === full),
+    // Vente saisie « À compléter – produit » puis renommée dans le tableur : même produit, même vendeur
+    () => ds.filter((d) => provisoire(d.vente) && memeProduit(d) && memesVendeurs(d.vente, e)),
+    () => ds.filter((d) => baseNom(d.vente.client) === base),
+    () => (fam.length >= 3 ? ds.filter((d) => nomFamille(d.vente.client) === fam) : []),
+  ];
+  let cands = [];
+  for (const t of tiers) { cands = t(); if (cands.length) break; }
+  if (!cands.length) return null;
+  // Plusieurs dossiers pour le même client : même vendeur, puis étape pas encore faite, puis le plus récent
+  const mesV = new Set(vendeursOf(e).map(([em]) => em));
+  const deja = (d) => (e.type === "pose_terminee" && d.pose && d.pose.etat === "terminee") || (e.type === "encaissement" && d.encaisse) || (e.type === "annulation" && d.annule) || (e.type === "facturation" && d.facture);
+  const score = (d) => (vendeursOf(d.vente).some(([em]) => mesV.has(em)) ? 4 : 0) + (deja(d) ? 0 : 2) + (memeProduit(d) ? 3 : 0) + (evtDate(d.vente) <= evtDate(e) ? 1 : 0);
+  const best = cands.slice().sort((a, b) => score(b) - score(a) || evtDate(b.vente) - evtDate(a.vente))[0];
+  if (provisoire(best.vente) && !provisoire(e)) best.nom = e.client;
+  return best;
+}
 function dossiers(list) {
-  const by = new Map();
-  [...list].sort((a, b) => evtDate(a) - evtDate(b)).forEach((e) => {
-    if (!e.client) return;
-    const k = norm(e.client);
-    if (e.type === "vente") { by.set(k, { vente: e, fin: null, pose: null, annule: false, encaisse: false }); return; }
-    const d = by.get(k); if (!d) return;
+  const evts = [...list].filter((e) => e.client).sort((a, b) => evtDate(a) - evtDate(b) || a.id - b.id);
+  let ds = [];
+  const vus = new Set();
+  evts.forEach((e) => {
+    if (e.type !== "vente") return;
+    const k = norm(e.client) + "|" + Math.round(+e.montant || 0);
+    if (vus.has(k)) return; // même vente envoyée deux fois par le tableur
+    vus.add(k);
+    ds.push({ vente: e, fin: null, pose: null, annule: false, encaisse: false, facture: false });
+  });
+  // « À compléter – … » remplacé ensuite par la vraie vente (même montant, même produit ou même vendeur) : on garde la vraie
+  ds = ds.filter((d) => !provisoire(d.vente) || !ds.some((o) => !provisoire(o.vente) && Math.abs((+o.vente.montant || 0) - (+d.vente.montant || 0)) < 1 && (suffixe(o.vente.client) === suffixe(d.vente.client) || memesVendeurs(o.vente, d.vente))));
+  evts.forEach((e) => {
+    if (!SUITE.includes(e.type)) return;
+    const d = trouverDossier(ds, e); if (!d) return;
     if (e.type === "annulation") d.annule = true;
     if (e.type === "financement_ok") d.fin = "ok";
     if (e.type === "financement_refus") d.fin = "refus";
-    if (e.type === "pose_planifiee") d.pose = { etat: "planifiee", date: e.date_evt };
+    if (e.type === "pose_planifiee" && !(d.pose && d.pose.etat === "terminee")) d.pose = { etat: "planifiee", date: e.date_evt };
     if (e.type === "pose_terminee") d.pose = { etat: "terminee" };
+    if (e.type === "facturation") d.facture = true;
     if (e.type === "encaissement") d.encaisse = true;
   });
-  return [...by.values()].filter((d) => !d.annule);
+  return ds;
 }
+// Étape d'un dossier. groupe = rubrique de la page Dossiers ; cle = détail utilisé par l'accueil
 function etat(d) {
   const v = d.vente;
-  const credit = v.financement ? v.financement !== "Comptant" : /sofinco|cetelem|franfinance|domofinance/i.test(v.commentaire || "");
-  const jours = Math.floor((Date.now() - evtDate(v)) / 864e5);
-  if (credit && d.fin === "refus") return { cle: "refus", ton: "bad", txt: "Financement refusé", jours };
-  if (credit && !d.fin) return { cle: "fin", ton: "warn", txt: "Financement en attente", jours };
-  if (!d.pose) return { cle: "pose", ton: "info", txt: "Pose à planifier", jours };
-  if (d.pose.etat === "planifiee") return { cle: "planifiee", ton: "info", txt: "Pose " + fmtDateEvt(d.pose.date), jours };
-  if (!d.encaisse) return { cle: "encaisser", ton: "warn", txt: "Posé · à encaisser", jours };
-  return { cle: "fini", ton: "ok", txt: "Terminé", jours };
+  const credit = v.financement ? v.financement !== "Comptant" : !!v.organisme || /financement|sofinco|cetelem|franfinance|domofinance/i.test(v.commentaire || "");
+  const jours = Math.max(0, Math.floor((Date.now() - evtDate(v)) / 864e5));
+  if (d.annule) return { groupe: "annule", cle: "annule", ton: "bad", txt: "Annulé", jours };
+  if (d.encaisse) return { groupe: "encaisse", cle: "fini", ton: "ok", txt: "Encaissé", jours };
+  if (d.pose && d.pose.etat === "terminee") return { groupe: "pose", cle: "encaisser", ton: "warn", txt: d.facture ? "Posé · facturé" : "Posé · à encaisser", jours };
+  if (d.pose && d.pose.etat === "planifiee") {
+    const passee = String(d.pose.date || "").slice(0, 10) < localISO(0, 0).slice(0, 10);
+    return { groupe: "aposer", cle: "planifiee", ton: passee ? "warn" : "info", txt: (passee ? "Pose du " : "Pose ") + fmtDateEvt(d.pose.date).replace(/^\S+ /, "") + (passee ? " à confirmer" : ""), jours };
+  }
+  if (credit && d.fin === "refus") return { groupe: "attente", cle: "refus", ton: "bad", txt: "Financement refusé", jours };
+  if (credit && !d.fin) return { groupe: "attente", cle: "fin", ton: "warn", txt: "Financement à confirmer", jours };
+  return { groupe: "aposer", cle: "pose", ton: "info", txt: "Pose à planifier", jours };
 }
 const todayISO = () => localISO(0, 0).slice(0, 10);
 function rdvDuJour(list, email, nJours = 0) {
@@ -997,10 +1192,10 @@ const mapsUrl = (e) => "https://www.google.com/maps/dir/?api=1&destination=" + e
 
 /* ================= Morceaux d'interface ================= */
 function toolHTML(t) {
-  const target = t.ext || t.claude || DEMO ? ' target="_blank" rel="noopener"' : "";
+  const target = t.ext || t.claude || (DEMO && !t.url.startsWith("#")) ? ' target="_blank" rel="noopener"' : "";
   const c = getClient();
   const pre = t.client && c && c.nom ? '<span class="tag pre">Pré-rempli</span>' : "";
-  return `<a class="tool${t.etape === "direction" ? " dir" : ""}" href="${esc(toolUrl(t))}"${target}><span class="ic">${ico(t.ic)}</span><b>${esc(t.nom)}${pre}${t.claude && ME.role === "admin" ? '<span class="tag">Claude</span>' : ""}</b><small>${esc(t.desc)}</small></a>`;
+  return `<a class="tool${t.etape === "direction" ? " dir" : ""}" data-tool="${esc(t.id)}" href="${esc(toolUrl(t))}"${target}><span class="ic">${ico(t.ic)}</span><b>${esc(t.nom)}${pre}${t.claude && ME.role === "admin" ? '<span class="tag">Claude</span>' : ""}</b><small>${esc(t.desc)}</small></a>`;
 }
 function statTiles(c, rang) {
   return `<div class="stat"><b>${c.net}</b><span>${c.net > 1 ? "ventes nettes" : "vente nette"}</span></div>
@@ -1011,7 +1206,7 @@ function statTiles(c, rang) {
 function segHTML() {
   return `<div class="seg" role="group" aria-label="Période">${[["semaine", "Semaine"], ["mois", "Mois"]].map(([k, l]) => `<button type="button" data-p="${k}" aria-pressed="${PERIODE === k}">${l}</button>`).join("")}</div>`;
 }
-function rankHTML(rows, max = 5) {
+function rankHTML(rows, max = 99) {
   if (!rows || !rows.length) return '<div class="empty">Pas encore de vente sur la période.</div>';
   const tab = "obj" in rows[0];
   const val = (r) => (tab ? r.ca : r.ventes);
@@ -1039,7 +1234,7 @@ function dossierHTML(d, showSeller) {
   const s = etat(d), v = d.vente;
   const who = showSeller ? [v.vendeur_nom, v.binome_nom].filter(Boolean).join(" + ") : "";
   const quand = s.jours === 0 ? "vendu aujourd'hui" : s.jours === 1 ? "vendu hier" : `vendu il y a ${s.jours} j`;
-  return `<div class="dossier"><b>${esc(v.client)}</b><span class="st ${s.ton}">${esc(s.txt)}</span><small>${esc([who, v.ville, eur(v.montant), quand].filter(Boolean).join(" · "))}</small></div>`;
+  return `<div class="dossier"><b>${esc(nomClient(v.client))}</b><span class="st ${s.ton}">${esc(s.txt)}</span><small>${esc([who, v.ville, eur(v.montant), quand].filter(Boolean).join(" · "))}</small></div>`;
 }
 function bindPrep(root) {
   root.querySelectorAll("[data-prep]").forEach((b) => (b.onclick = () => {
@@ -1072,6 +1267,8 @@ async function viewHome(main) {
   main.querySelectorAll("[data-new]").forEach((b) => (b.onclick = () => (location.hash = "nouveau/" + b.dataset.new)));
   const en = $("#enableHere", main);
   if (en) en.onclick = async () => { if (await enablePush()) route(); };
+  fillChallenge(main);
+  if (ME.role === "admin") fillCtlTodo(main);
 }
 
 function lastNews(n) {
@@ -1125,22 +1322,30 @@ function homeAdmin() {
   if (vieux.length) pts.push(`<b>${plural(vieux.length, "financement")}</b> en attente depuis plus de 3 jours : à relancer.`);
   const bas = tab ? tab.filter((r) => r.obj && r.pct < 50).map((r) => r.nom) : rows.filter((r) => r.ventes <= 0).map((r) => r.nom);
   if (bas.length && bas.length < rows.length) pts.push(`${tab ? "Sous 50 % de l'objectif" : "Pas encore de vente ce mois-ci"} : ${esc(bas.slice(0, 4).join(", "))}. Un point individuel ?`);
+  const TP = (STATS && STATS.poses) || {}, TE = (STATS && STATS.encaissements) || {};
+  const noms = (l) => l.slice(0, 3).map((x) => nomClient(x.d.vente.client)).join(", ");
   const todo = [
     pend && { n: pend, ton: "bad", l: "Connexion à valider", s: "Quelqu'un attend son accès", h: "#equipe" },
-    finAtt.length && { n: finAtt.length, ton: "warn", l: "Financements en attente", s: finAtt.slice(0, 3).map((x) => x.d.vente.client).join(", "), h: "#fil/financements" },
-    refus.length && { n: refus.length, ton: "bad", l: "Financements refusés", s: "Trouver une autre solution avec le client", h: "#fil/financements" },
-    aPlan.length && { n: aPlan.length, ton: "info", l: "Poses à planifier", s: aPlan.slice(0, 3).map((x) => x.d.vente.client).join(", "), h: "#fil/poses" },
-    aEnc.length && { n: aEnc.length, ton: "warn", l: "Chantiers posés à encaisser", s: aEnc.slice(0, 3).map((x) => x.d.vente.client).join(", "), h: "#fil/financements" },
+    TE.financementsEnEtude != null ? TE.financementsEnEtude && { n: TE.financementsEnEtude, ton: "warn", l: "Financements en étude", s: "D'après le tableur", h: "#dossiers/attente" }
+      : finAtt.length && { n: finAtt.length, ton: "warn", l: "Financements à confirmer", s: noms(finAtt), h: "#dossiers/attente" },
+    refus.length && { n: refus.length, ton: "bad", l: "Financements refusés", s: "Trouver une autre solution avec le client", h: "#dossiers/attente" },
+    TP.aPlanifier != null ? TP.aPlanifier && { n: TP.aPlanifier, ton: "info", l: "Poses à planifier", s: "D'après le tableur", h: "#dossiers/aposer" }
+      : aPlan.length && { n: aPlan.length, ton: "info", l: "Poses à planifier", s: noms(aPlan), h: "#dossiers/aposer" },
+    TE.aFacturer != null ? TE.aFacturer && { n: TE.aFacturer, ton: "warn", l: "Dossiers à facturer", s: "D'après le tableur", h: "#dossiers/pose" }
+      : aEnc.length && { n: aEnc.length, ton: "warn", l: "Chantiers posés à encaisser", s: noms(aEnc), h: "#dossiers/pose" },
+    TP.sav && { n: TP.sav, ton: "bad", l: "SAV en cours", s: "D'après le tableur", h: "#fil/poses" },
     rdvJ && { n: rdvJ, ton: "info", l: "RDV de l'équipe aujourd'hui", s: "Leads et call center", h: "#fil/ventes" },
   ].filter(Boolean);
   return `<section class="hero">${helloHTML()}
       ${segHTML()}
       <div class="stats">${tiles}</div>
       ${ref ? `<p class="ref small">${ref}</p>` : ""}</section>
+    ${challengeNoelHTML()}<div id="defiBox"></div>
     ${setupCard()}
     ${pts.length ? `<div class="card coach"><h3>${ico("spark")}Le point du jour</h3><ul>${pts.slice(0, 3).map((p) => `<li><span>${p}</span></li>`).join("")}</ul></div>` : ""}
     ${ME.coach ? `<a class="tool" href="#coach"><span class="ic">${ico("trophy")}</span><b>Coach</b><small>Messages, clôtures et challenges prêts à publier, d'après le tableur</small></a>` : ""}
-    ${todo.length ? `<div class="sec"><h2>À traiter</h2></div><div class="todo">${todo.map((t) => `<a href="${t.h}"><span class="n ${t.ton}">${t.n}</span><span class="l">${esc(t.l)}<small>${esc(t.s)}</small></span>${ico("arrow")}</a>`).join("")}</div>` : ""}
+    ${todo.length ? `<div class="sec"><h2>À traiter</h2><a href="#dossiers">Tous les dossiers</a></div><div class="todo">${todo.map((t) => `<a href="${t.h}"><span class="n ${t.ton}">${t.n}</span><span class="l">${esc(t.l)}<small>${esc(t.s)}</small></span>${ico("arrow")}</a>`).join("")}</div>` : ""}
+    <div id="ctlTodo"></div>
     <div class="sec"><h2>Classement du mois</h2><span class="small muted">${tab ? "CA HT · tableur" : "ventes nettes"}</span></div>
     ${rankHTML(rows)}
     ${lastNews(4)}
@@ -1151,7 +1356,7 @@ function homeVendeur() {
   const tab = rowsTableur();
   const mien = FEED.filter(isMine);
   const rdv = rdvDuJour(FEED, ME.email), rdvDem = rdvDuJour(FEED, ME.email, 1);
-  const suivis = dossiers(FEED).filter((d) => isMine(d.vente)).map((d) => ({ d, s: etat(d) })).filter((x) => x.s.cle !== "fini");
+  const suivis = dossiers(FEED).filter((d) => isMine(d.vente)).map((d) => ({ d, s: etat(d) })).filter((x) => !["fini", "annule"].includes(x.s.cle));
   const moi = tab ? tab.find((r) => r.email === ME.email) : null;
   let hero, rows, motiv = "";
   if (moi) {
@@ -1182,10 +1387,12 @@ function homeVendeur() {
       ${can("vente") ? `<div class="cta"><button type="button" class="btn primary" data-new="vente">${ico("trophy")}J'ai signé !</button><button type="button" class="btn" data-new="annulation" aria-label="Déclarer une annulation">Annulation</button></div>` : ""}
       ${hero}
       ${motiv ? `<p class="ref">${motiv}</p>` : ""}</section>
+    ${challengeNoelHTML()}<div id="defiBox"></div>
     ${setupCard()}
     <div class="sec"><h2>Mes RDV aujourd'hui</h2>${rdv.length ? `<span class="small muted">${rdv.length}</span>` : ""}</div>
     ${rdv.length ? `<div class="feed">${rdv.map(rdvHTML).join("")}</div>` : `<div class="card soft"><p class="muted">Pas de RDV prévu aujourd'hui.${rdvDem.length ? ` Demain : ${plural(rdvDem.length, "RDV")}, le premier à ${esc(fmtDateEvt(rdvDem[0].date_evt).split(" à ")[1] || "")} (${esc(rdvDem[0].client)}).` : ""}</p></div>`}
-    ${suivis.length ? `<div class="sec"><h2>Mes dossiers à suivre</h2></div><div class="feed">${suivis.slice(0, 5).map((x) => dossierHTML(x.d)).join("")}</div>` : ""}
+    <div class="sec"><h2>Mes dossiers à suivre</h2><a href="#dossiers">Tous mes dossiers</a></div>
+    ${suivis.length ? `<div class="feed">${suivis.slice(0, 5).map((x) => dossierHTML(x.d)).join("")}</div>` : '<div class="card soft"><p class="muted">Rien en attente. Tes dossiers posés et encaissés sont dans « Tous mes dossiers ».</p></div>'}
     ${favorisHTML()}
     ${rows ? `<div class="sec"><h2>Classement du mois</h2><span class="small muted">${tab ? "CA HT · tableur" : "ventes nettes"}</span></div>${rankHTML(rows)}` : ""}
     ${lastNews(3)}`;
@@ -1199,10 +1406,11 @@ function homePose() {
   return `<section class="hero">${helloHTML()}
       <div class="stats"><div class="stat"><b>${poses.length}</b><span>pose${poses.length > 1 ? "s" : ""} à venir</span></div><div class="stat"><b>${aPlan.length}</b><span>à planifier</span></div><div class="stat"><b>${sav.length}</b><span>SAV (30 j)</span></div></div>
       <div class="cta"><button type="button" class="btn primary" data-new="pose_planifiee">${ico("clock")}Planifier une pose</button><button type="button" class="btn" data-new="sav">SAV</button></div></section>
+    <div id="defiBox"></div>
     ${setupCard()}
     <div class="sec"><h2>Poses à venir</h2></div>
     <div class="feed">${poses.map(evtHTML).join("") || '<div class="empty">Aucune pose planifiée.</div>'}</div>
-    ${aPlan.length ? `<div class="sec"><h2>Ventes à planifier</h2></div><div class="feed">${aPlan.map((x) => dossierHTML(x.d, true)).join("")}</div>` : ""}
+    ${aPlan.length ? `<div class="sec"><h2>Ventes à planifier</h2><a href="#dossiers/aposer">Tout voir</a></div><div class="feed">${aPlan.map((x) => dossierHTML(x.d, true)).join("")}</div>` : ""}
     ${sav.length ? `<div class="sec"><h2>SAV récents</h2></div><div class="feed">${sav.map(evtHTML).join("")}</div>` : ""}
     ${favorisHTML()}
     ${lastNews(3)}`;
@@ -1251,6 +1459,489 @@ async function viewTools(main) {
   }
 }
 
+/* ================= Dossiers : en attente, à poser, posés, encaissés, annulés ================= */
+const GROUPES_D = {
+  attente: { titre: "En attente", sous: "Financement à confirmer ou refusé", ton: "warn" },
+  aposer: { titre: "À poser", sous: "Pose à planifier ou planifiée", ton: "info" },
+  pose: { titre: "Posés", sous: "Chantier fait, à facturer ou encaisser", ton: "ok" },
+  encaisse: { titre: "Encaissés", sous: "Dossiers soldés", ton: "ok" },
+  annule: { titre: "Annulés", sous: "Annulations et rétractations", ton: "bad" },
+};
+let DOS_FILTRE = "tout", DOS_VENDEUR = "", DOS_QUERY = "";
+// Tout l'historique du fil (pages de 200), pour ne perdre aucun dossier
+async function loadAllEvents() {
+  try {
+    let d = await api("/api/evenements?n=200"), all = d.evenements, pages = 1;
+    while (d.suite && pages < 6 && all.length) { d = await api(`/api/evenements?n=200&avant=${all[all.length - 1].id}`); all = all.concat(d.evenements); pages++; }
+    return all;
+  } catch (e) { toast(e.message); return FEED; }
+}
+const nomClient = (s) => String(s || "").replace(/\s*\((?:D2026\d+|binôme[^)]*)\)\s*/gi, " ").trim();
+async function viewDossiers(main, arg) {
+  if (arg && GROUPES_D[arg]) DOS_FILTRE = arg;
+  main.innerHTML = `<div class="stack">${demoBanner()}<div class="empty">Chargement des dossiers…</div></div>`;
+  bindDemo(main);
+  const all = await loadAllEvents();
+  const equipeVue = ME.role === "admin" || ME.role === "pose";
+  const ds = dossiers(all).map((d) => ({ d, s: etat(d) }));
+  // Vendeurs présents dans les dossiers (pour le filtre de la direction)
+  const vend = new Map();
+  ds.forEach(({ d }) => vendeursOf(d.vente).forEach(([em, nm]) => { if (em && !vend.has(em)) vend.set(em, nm || em); }));
+  const draw = () => {
+    const q = norm(DOS_QUERY);
+    const mine = ds.filter(({ d }) => (equipeVue ? !DOS_VENDEUR || vendeursOf(d.vente).some(([em]) => em === DOS_VENDEUR) : isMine(d.vente)));
+    const vis = mine.filter(({ d, s }) => (DOS_FILTRE === "tout" || s.groupe === DOS_FILTRE) && (!q || norm(d.vente.client).includes(q)));
+    const tot = (g) => { const l = mine.filter((x) => x.s.groupe === g); return { n: l.length, ca: l.reduce((a, x) => a + (+x.d.vente.montant || 0), 0) }; };
+    const tiles = ["attente", "aposer", "pose", "annule"].map((g) => { const t = tot(g); return `<button type="button" class="dtile ${GROUPES_D[g].ton}" data-g="${g}" aria-pressed="${DOS_FILTRE === g}"><b>${t.n}</b><span>${GROUPES_D[g].titre}</span><small>${eur(t.ca) || "0 €"}</small></button>`; }).join("");
+    const groupes = (DOS_FILTRE === "tout" ? Object.keys(GROUPES_D) : [DOS_FILTRE]).map((g) => {
+      const l = vis.filter((x) => x.s.groupe === g).sort((a, b) => evtDate(b.d.vente) - evtDate(a.d.vente));
+      if (!l.length) return "";
+      return `<div class="sec"><h2>${GROUPES_D[g].titre} · ${l.length}</h2><span class="small muted">${GROUPES_D[g].sous}</span></div>
+        <div class="feed">${l.map(({ d, s }) => {
+          const v = d.vente, who = vendeursOf(v).map(([, nm]) => nm).filter(Boolean).join(" + ") || v.vendeur_nom || "";
+          const det = [equipeVue ? who : (vendeursOf(v).length > 1 ? "en binôme" : ""), String(v.note !== undefined ? v.note : v.commentaire || "").split(" · ")[0], v.ville].filter(Boolean).join(" · ");
+          return `<div class="dossier"><b>${esc(nomClient(v.client))}</b><span class="st ${s.ton}">${esc(s.txt)}</span>
+            <small>${esc(det)}</small><small class="dl">Vendu le ${evtDate(v).toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" })}${v.montant ? " · " + eur(v.montant) : ""}</small></div>`;
+        }).join("")}</div>`;
+    }).join("");
+    $("#dosBox").innerHTML = `<div class="dtiles">${tiles}</div>
+      <div class="chips" role="group" aria-label="Filtrer">${[["tout", "Tout"], ...Object.entries(GROUPES_D).map(([k, g]) => [k, g.titre])].map(([k, l]) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${DOS_FILTRE === k}">${l}</button>`).join("")}</div>
+      ${groupes || '<div class="empty">Aucun dossier ici.</div>'}
+      <p class="foot-note">D'après le fil de l'appli, alimenté par le tableur toutes les 5 minutes. Un dossier mal classé ? Corrige le statut dans le tableur.</p>`;
+    $("#dosBox").querySelectorAll("[data-g]").forEach((b) => (b.onclick = () => { DOS_FILTRE = DOS_FILTRE === b.dataset.g ? "tout" : b.dataset.g; draw(); }));
+    $("#dosBox").querySelectorAll("[data-f]").forEach((b) => (b.onclick = () => { DOS_FILTRE = b.dataset.f; draw(); }));
+  };
+  main.innerHTML = `<div class="stack">${demoBanner()}
+    <div class="hello"><h2>${equipeVue ? "Dossiers de l'équipe" : "Mes dossiers"}</h2><p>${equipeVue ? "Toutes les ventes et où elles en sont." : "Tes ventes et où elles en sont : en attente, à poser, posées."}</p></div>
+    ${equipeVue ? `<div class="f"><label for="dosV">Vendeur</label><select id="dosV"><option value="">Toute l'équipe</option>${[...vend.entries()].sort((a, b) => String(a[1]).localeCompare(String(b[1]))).map(([em, nm]) => `<option value="${esc(em)}" ${em === DOS_VENDEUR ? "selected" : ""}>${esc(nm)}</option>`).join("")}</select></div>` : ""}
+    <div class="f"><label for="dosQ" class="sr">Rechercher un client</label><input id="dosQ" type="search" placeholder="Rechercher un client…" value="${esc(DOS_QUERY)}" autocomplete="off"></div>
+    <div id="dosBox"></div></div>`;
+  bindDemo(main);
+  const sel = $("#dosV", main); if (sel) sel.onchange = () => { DOS_VENDEUR = sel.value; draw(); };
+  const qi = $("#dosQ", main); qi.oninput = () => { DOS_QUERY = qi.value; draw(); };
+  draw();
+}
+
+/* ================= Challenge en cours (défi lancé dans le chat) ================= */
+// Le défi actif s'affiche sur l'accueil de tout le monde, avec le classement des ventes depuis le début du défi.
+async function fillChallenge(main) {
+  const box = $("#defiBox", main);
+  if (!box) return;
+  let defis = [];
+  try { defis = (await api("/api/chat?apres=999999999")).defis || []; } catch { return; }
+  const today = localISO(0, 0).slice(0, 10);
+  const actifs = defis.filter((m) => !m.gagnant_email && (!m.defi_fin || m.defi_fin >= today)).sort((a, b) => b.id - a.id);
+  if (!actifs.length) { box.innerHTML = ""; return; }
+  const m = actifs[0];
+  // Période du défi : depuis le jour où il a été lancé jusqu'à la fin du dernier jour
+  const deb = parseUTC(m.cree_le); deb.setHours(0, 0, 0, 0);
+  const fin = m.defi_fin ? new Date(m.defi_fin + "T23:59:59") : null;
+  const vus = new Set();
+  const ventes = FEED.filter((e) => (e.type === "vente" || e.type === "annulation") && evtDate(e) >= deb && (!fin || evtDate(e) <= fin)).filter((e) => {
+    const k = e.type + "|" + norm(e.client) + "|" + Math.round(+e.montant || 0); if (vus.has(k)) return false; vus.add(k); return true;
+  });
+  const map = new Map();
+  ventes.forEach((e) => {
+    const sgn = e.type === "vente" ? 1 : -1, parts = vendeursOf(e);
+    parts.forEach(([em, nm]) => { if (!em) return; const r = map.get(em) || { email: em, nom: nm || em, ventes: 0, ca: 0 }; r.ventes += sgn; r.ca += (sgn * (+e.montant || 0)) / parts.length; if (nm) r.nom = nm; map.set(em, r); });
+  });
+  const rows = [...map.values()].filter((r) => r.ventes > 0 || r.ca > 0).sort((a, b) => b.ventes - a.ventes || b.ca - a.ca);
+  const inIt = (m.participants || []).some((p) => p.email === ME.email);
+  const jours = fin ? Math.max(0, Math.ceil((fin - Date.now()) / 864e5)) : null;
+  box.innerHTML = `<section class="defi defi-home">
+    <div class="defi-top"><span class="defi-ic">${ico("trophy")}</span><div><span class="defi-k">Challenge en cours${m.defi_fin ? ` · jusqu'au ${esc(fmtDateEvt(m.defi_fin))}` : ""}</span><h3>${esc(m.defi_titre)}</h3></div></div>
+    ${m.texte ? `<p class="defi-txt">${esc(m.texte)}</p>` : ""}
+    <p class="defi-meta">${jours != null ? (jours <= 1 ? "Dernier jour" : `Encore ${jours} jours`) + " · " : ""}${plural((m.participants || []).length, "participant")}</p>
+    ${rows.length ? `<div class="defi-rank">${rows.slice(0, 5).map((r, i) => `<div class="${r.email === ME.email ? "me-row" : ""}"><span>${["🥇", "🥈", "🥉"][i] || i + 1}</span><b>${esc(firstName(r.nom))}</b><em>${plural(r.ventes, "vente")} · ${eur(r.ca) || "0 €"}</em></div>`).join("")}</div><p class="defi-meta">Ventes déclarées depuis le début du défi.</p>` : '<p class="defi-meta">Pas encore de vente depuis le début du défi : à toi de jouer.</p>'}
+    <div class="row">${ME.role !== "pose" ? `<button type="button" class="btn sm ${inIt ? "" : "primary"}" id="defiJoin">${inIt ? "Je participe ✓" : "Je relève le défi"}</button>` : ""}<a class="btn sm" href="#chat">Voir dans le chat</a></div>
+  </section>`;
+  const j = $("#defiJoin", box);
+  if (j) j.onclick = async () => { j.disabled = true; try { await api("/api/chat", { method: "POST", body: { id: m.id, action: "participer" } }); toast(inIt ? "Tu t'es retiré du défi" : "C'est parti, bonne chance !"); fillChallenge(main); } catch (e) { toast(e.message); j.disabled = false; } };
+}
+
+/* ================= Challenge de Noël (commissions boostées) ================= */
+// Pour un prochain challenge : ajouter une entrée ici (dates, lignes, taux, CA mini).
+const CHALLENGES = [{
+  titre: "Challenge de Noël", debut: "2026-12-01", fin: "2026-12-04",
+  accroche: "4 jours pour vous faire un beau cadeau !",
+  note: "Pose possible jusqu'au 22 décembre inclus",
+  lignes: [
+    { nom: "TB préventif", taux: 20, mini: 3000, re: /\btb preventif\b|traitement (de )?(bois|charpente)/ },
+    { nom: "Croûtage", taux: 20, mini: 3000, re: /croutage/ },
+    { nom: "Aqua Pur", taux: 20, re: /aqua ?pur/ },
+    { nom: "VMC", taux: 15, re: /\bvmc\b/ },
+    { nom: "IPE", taux: 15, re: /\bipe\b/ },
+  ],
+}];
+function challengeActif() {
+  const t = localISO(0, 0).slice(0, 10);
+  return CHALLENGES.find((c) => t >= c.debut && t <= c.fin) || null;
+}
+function challengeNoelHTML() {
+  const c = challengeActif();
+  if (!c || ME.role === "pose") return "";
+  const deb = new Date(c.debut + "T00:00:00"), fin = new Date(c.fin + "T23:59:59");
+  const jours = Math.max(1, Math.ceil((fin - Date.now()) / 864e5));
+  // Ventes signées pendant le challenge (doublons du tableur retirés), avec la ligne de commission reconnue
+  const vus = new Set();
+  const ventes = FEED.filter((e) => e.type === "vente" && evtDate(e) >= deb && evtDate(e) <= fin && (ME.role === "admin" || isMine(e))).filter((e) => {
+    const k = norm(e.client) + "|" + Math.round(+e.montant || 0); if (vus.has(k)) return false; vus.add(k); return true;
+  }).map((e) => {
+    const txt = norm([e.client, e.commentaire, asList(e.produits).join(" ")].join(" "));
+    const l = c.lignes.find((x) => x.re.test(txt));
+    return { e, l, sousMini: l && l.mini && (+e.montant || 0) < l.mini };
+  });
+  const fmtJ = (s) => s.slice(8, 10) + "/" + s.slice(5, 7);
+  const ok = ventes.filter((x) => x.l), hors = ventes.length - ok.length;
+  return `<section class="xmas">
+    <div class="xmas-h"><span class="xmas-k">Du ${fmtJ(c.debut)} au ${fmtJ(c.fin)} · ${jours <= 1 ? "dernier jour" : `encore ${jours} jours`}</span><h3>${esc(c.titre)}</h3><p>${esc(c.accroche)}</p></div>
+    <div class="xmas-t"><span class="xmas-st">Vos commissions</span><div class="xmas-g">${c.lignes.map((l) => `<div class="xmas-l"><b>${esc(l.nom)}${l.mini ? `<small>mini ${eur(l.mini)} HT</small>` : ""}</b><em class="${l.taux >= 20 ? "hot" : ""}">${l.taux} %</em></div>`).join("")}</div></div>
+    <p class="xmas-n">${esc(c.note)}</p>
+    ${ok.length ? `<div class="xmas-v"><span class="xmas-st">${ME.role === "admin" ? "Ventes challenge de l'équipe" : "Mes ventes challenge"}</span>${ok.map(({ e, l, sousMini }) => `<div class="xmas-r"><b>${esc(nomClient(e.client))}</b><span class="st ${l && !sousMini ? "ok" : sousMini ? "warn" : "info"}">${l ? `${esc(l.nom)} · ${l.taux} %${sousMini ? " · sous le mini" : ""}` : "hors challenge"}</span><small>${esc([ME.role === "admin" ? vendeursOf(e).map(([, n]) => n).filter(Boolean).join(" + ") || e.vendeur_nom : "", eur(e.montant)].filter(Boolean).join(" · "))}</small></div>`).join("")}${hors ? `<small class="xmas-o">+ ${plural(hors, "autre vente")} hors produits du challenge</small>` : ""}</div>` : `<p class="xmas-n">${ME.role === "admin" ? "Pas encore de vente challenge." : "Pas encore de vente challenge : à toi de jouer, fonce !"}${hors ? ` (${plural(hors, "vente")} hors produits du challenge)` : ""}</p>`}
+  </section>`;
+}
+
+/* ================= Brief du lundi : pages en images (s'ouvre sur tous les téléphones) + PDF ================= */
+// Fichiers déposés dans l'appli chaque lundi : brief.json, brief-01.jpg, brief-02.jpg…, brief-du-lundi.pdf (réservés aux personnes connectées)
+async function viewBrief(main) {
+  main.innerHTML = `<div class="stack">${demoBanner()}<div class="empty">Chargement du brief…</div></div>`;
+  bindDemo(main);
+  let b = null;
+  try { const r = await fetch("brief.json", { credentials: "same-origin", cache: "no-store" }); if (r.ok) b = await r.json(); } catch {}
+  if (!b || !b.n) { main.innerHTML = `<div class="stack">${demoBanner()}<div class="card soft"><h3>Pas de brief en ligne</h3><p class="muted small">Le brief du lundi apparaît ici dès qu'il est déposé dans l'appli.</p></div></div>`; bindDemo(main); return; }
+  const pages = Array.from({ length: b.n }, (_, i) => `brief-${String(i + 1).padStart(2, "0")}.jpg?v=${encodeURIComponent(b.v || "")}`);
+  main.innerHTML = `<div class="stack">${demoBanner()}
+    <div class="hello"><h2>${esc(b.titre || "Brief du lundi")}</h2><p>${esc(b.date || "")} · ${plural(b.n, "page")}</p></div>
+    <div class="row brief-dl"><a class="btn sm primary" href="${esc(b.pdf || "brief-du-lundi.pdf")}" download>Télécharger le PDF</a><span class="small muted">Pour l'imprimer ou l'envoyer depuis un ordinateur.</span></div>
+    <div class="brief-pages">${pages.map((src, i) => `<img src="${src}" alt="Page ${i + 1} du brief" loading="${i < 2 ? "eager" : "lazy"}" width="1600" height="900">`).join("")}</div>
+    <p class="foot-note">Écarte deux doigts pour zoomer sur une page.</p>
+  </div>`;
+  bindDemo(main);
+}
+
+
+/* ================= Journal d'activité ================= */
+// Chaque personne connectée laisse une trace : appli ouverte, pages vues, outils ouverts (avec l'heure).
+// La direction consulte le tout dans la page Journal. L'équipe doit en être informée (CNIL).
+const JOURNAL_VU = new Map();
+function journal(action, detail) {
+  if (!ME || ["attente", "bloque"].includes(ME.role)) return;
+  const k = action + "|" + (detail || "");
+  const t = Date.now();
+  if (action === "page" && JOURNAL_VU.has(k) && t - JOURNAL_VU.get(k) < 120e3) return; // même page dans les 2 minutes : on ne note pas
+  JOURNAL_VU.set(k, t);
+  if (DEMO) { DEMO_JOURNAL.push({ email: ME.email, nom: ME.nom, action, detail: detail || null, appareil: deviceName(), cree_le: ago(0) }); return; }
+  try { fetch("/api/journal", { method: "POST", credentials: "same-origin", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action, detail: detail || "", appareil: deviceName() }) }).catch(() => {}); } catch {}
+}
+// Clic sur un outil (accueil, page Outils) : on note lequel
+document.addEventListener("click", (ev) => {
+  const a = ev.target.closest && ev.target.closest("a.tool[data-tool]");
+  if (!a) return;
+  const t = TOOLS.find((x) => x.id === a.dataset.tool);
+  journal("outil", t ? t.nom : a.dataset.tool);
+}, true);
+
+const JLIB = { ouverture: "a ouvert l'appli", page: "page", outil: "a ouvert l'outil", pdf: "a sorti un PDF", impression: "a imprimé" };
+function ligneJournal(x) {
+  if (x.kind === "journal") {
+    if (x.action === "page") return `Page ${x.detail || ""}`;
+    if (x.action === "ouverture") return `A ouvert l'appli${x.appareil ? " (" + x.appareil + ")" : ""}`;
+    return `${(JLIB[x.action] || x.action).replace(/^./, (c) => c.toUpperCase())}${x.detail ? " : " + x.detail : ""}`;
+  }
+  if (x.kind === "declaration") return `A déclaré : ${(TYPES[x.type] || { label: x.type }).label}${x.client ? " · " + x.client : ""}`;
+  if (x.kind === "chat") return x.type === "defi" ? "A lancé un défi dans le chat" : "A écrit dans le chat";
+  if (x.kind === "connexion") return `S'est connecté${x.appareil ? " (" + x.appareil + ")" : ""}`;
+  return "";
+}
+let JOUR_J = 0, JOUR_PERS = "";
+async function viewJournal(main) {
+  if (ME.role !== "admin") { location.hash = "accueil"; return; }
+  const deb = new Date(); deb.setHours(0, 0, 0, 0); deb.setDate(deb.getDate() + JOUR_J);
+  const fin = new Date(deb); fin.setDate(fin.getDate() + 1);
+  const sql = (d) => d.toISOString().replace("T", " ").slice(0, 19);
+  main.innerHTML = `<div class="stack">${demoBanner()}<div class="empty">Chargement du journal…</div></div>`;
+  bindDemo(main);
+  let d;
+  try { d = await api(`/api/journal?de=${encodeURIComponent(sql(deb))}&a=${encodeURIComponent(sql(fin))}`); }
+  catch (e) { main.innerHTML = `<div class="stack">${demoBanner()}<div class="empty">${esc(e.message)}</div></div>`; bindDemo(main); return; }
+  const all = [
+    ...(d.journal || []).map((x) => ({ ...x, kind: "journal" })),
+    ...(d.declarations || []).map((x) => ({ ...x, kind: "declaration" })),
+    ...(d.chat || []).map((x) => ({ ...x, kind: "chat" })),
+    ...(d.connexions || []).map((x) => ({ ...x, kind: "connexion" })),
+  ].map((x) => ({ ...x, t: parseUTC(x.cree_le) })).sort((a, b) => a.t - b.t);
+  const pers = new Map();
+  all.forEach((x) => { if (!x.email) return; const p = pers.get(x.email) || { email: x.email, nom: x.nom || x.email, items: [] }; p.items.push(x); if (x.nom) p.nom = x.nom; pers.set(x.email, p); });
+  const actifs = [...pers.values()].sort((a, b) => b.items.length - a.items.length);
+  const absents = (ME.equipe || []).filter((u) => ["vendeur", "apporteur"].includes(u.role) && !pers.has(u.email)).map((u) => firstName(u.nom || u.email));
+  const jourTxt = deb.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+  const vis = JOUR_PERS ? actifs.filter((p) => p.email === JOUR_PERS) : actifs;
+  main.innerHTML = `<div class="stack">${demoBanner()}
+    <div class="hello"><h2>Journal d'activité</h2><p>${esc(jourTxt.replace(/^./, (c) => c.toUpperCase()))}</p></div>
+    <div class="row"><button type="button" class="btn sm" id="jPrev">‹ Veille</button>${JOUR_J < 0 ? '<button type="button" class="btn sm" id="jNext">Lendemain ›</button><button type="button" class="btn sm" id="jToday">Aujourd\'hui</button>' : ""}</div>
+    <div class="stats"><div class="stat"><b>${actifs.length}</b><span>personne${actifs.length > 1 ? "s" : ""} active${actifs.length > 1 ? "s" : ""}</span></div><div class="stat"><b>${all.length}</b><span>actions</span></div><div class="stat"><b>${all.filter((x) => x.kind === "journal" && x.action === "outil").length}</b><span>outils ouverts</span></div></div>
+    ${absents.length ? `<div class="card soft"><p class="small"><b>Pas d'activité :</b> ${esc(absents.join(", "))}</p></div>` : ""}
+    ${actifs.length > 1 ? `<div class="chips" role="group" aria-label="Personne"><button type="button" class="chip" data-p="" aria-pressed="${!JOUR_PERS}">Tout le monde</button>${actifs.map((p) => `<button type="button" class="chip" data-p="${esc(p.email)}" aria-pressed="${JOUR_PERS === p.email}">${esc(firstName(p.nom))}</button>`).join("")}</div>` : ""}
+    ${vis.length ? vis.map((p) => {
+      const outils = [...new Set(p.items.filter((x) => x.kind === "journal" && x.action === "outil").map((x) => x.detail))].filter(Boolean);
+      return `<details class="jcard" ${JOUR_PERS || vis.length === 1 ? "open" : ""}><summary><span class="av">${initials(p.nom, p.email)}</span><span class="jinfo"><b>${esc(p.nom)}</b><small>${hhmm(p.items[0].t)} → ${hhmm(p.items[p.items.length - 1].t)} · ${plural(p.items.length, "action")}${outils.length ? " · " + esc(outils.slice(0, 3).join(", ")) : ""}</small></span></summary>
+        <ol class="jlist">${p.items.map((x) => `<li><time>${hhmm(x.t)}</time><span>${esc(ligneJournal(x))}</span></li>`).join("")}</ol></details>`;
+    }).join("") : '<div class="empty">Aucune activité ce jour-là.</div>'}
+    <p class="foot-note">L'équipe doit être prévenue que l'appli garde ce journal (CNIL). Seule la direction le voit.</p>
+  </div>`;
+  bindDemo(main);
+  $("#jPrev", main).onclick = () => { JOUR_J--; route(); };
+  const n = $("#jNext", main); if (n) n.onclick = () => { JOUR_J++; route(); };
+  const t = $("#jToday", main); if (t) t.onclick = () => { JOUR_J = 0; route(); };
+  main.querySelectorAll("[data-p]").forEach((b) => (b.onclick = () => { JOUR_PERS = b.dataset.p; route(); }));
+}
+
+
+/* ================= Contrôle dossier (checklist, sans IA) ================= */
+// Le vendeur coche les pièces du dossier papier avant de le remettre à Florence.
+// Le résultat est enregistré dans l'appli : la direction voit les dossiers prêts et ceux à compléter.
+const CTL_DOCS = [
+  ["garde", "Page de garde « Validation commerciale »", "Remplie et signée"],
+  ["bdc", "Devis / bon de commande signé"],
+  ["confirmation_visite", "Confirmation de visite"],
+  ["cgv", "Conditions générales de vente"],
+  ["feuille_chantier", "Feuille de chantier"],
+  ["fiche_revenu", "Fiche revenu"],
+  ["cni_mme", "CNI Madame"], ["cni_mr", "CNI Monsieur"], ["permis", "Permis de conduire"],
+  ["avis_imposition", "Avis d'imposition"],
+  ["rib", "RIB"],
+  ["justif_domicile", "Justificatif de domicile", "Moins de 3 mois"],
+  ["bds_mme", "Bulletin de salaire Madame"], ["bds_mr", "Bulletin de salaire Monsieur"],
+  ["passeport_pv", "Passeport PV"],
+  ["attestation_tva", "Attestation TVA"],
+  ["photos_obat", "Photos du chantier déposées sur OBAT"],
+];
+const CTL_GARDE = ["Vendeur", "Date", "Client", "Produits", "Mode de paiement coché", "Signature"];
+const CTL_PAIE = { comptant: "Comptant", financement: "Financement", rac: "Comptant + RAC" };
+const CTL_KEY = "elevance.controle";
+const ctlVide = () => ({ id: 0, client: "", devis: "", produits: "", montant: "", paiement: "", organisme: "", couple: false, pv: false, docs: {}, garde: [], note: "" });
+let CTL = (() => { try { return Object.assign(ctlVide(), JSON.parse(localStorage.getItem(CTL_KEY) || "null") || {}); } catch { return ctlVide(); } })();
+let CTL_TAB = "nouveau", CTL_FILTRE = "tous", CTL_LISTE = null;
+const ctlSave = () => { try { localStorage.setItem(CTL_KEY, JSON.stringify(CTL)); } catch {} };
+
+function ctlRequis(c) {
+  const r = new Set(["garde", "bdc", "confirmation_visite", "cgv", "feuille_chantier", "photos_obat"]);
+  if (c.paiement === "financement") ["fiche_revenu", "avis_imposition", "rib"].forEach((k) => r.add(k));
+  if (c.pv) r.add("passeport_pv");
+  return r;
+}
+function ctlManquants(c) {
+  const req = ctlRequis(c), m = [];
+  CTL_DOCS.forEach(([k, l]) => { if (req.has(k) && !c.docs[k]) m.push(l); });
+  if (!c.docs.cni_mme && !c.docs.cni_mr && !c.docs.permis) m.push("Pièce d'identité (CNI ou permis)");
+  if (!c.paiement) m.push("Mode de paiement à cocher");
+  return m;
+}
+function ctlMessage(c, m) {
+  const ref = c.client + (c.devis ? " (" + c.devis + ")" : "");
+  if (m.length) return `📂 Dossier ${ref}\n${firstName(ME.nom)}, il manque des éléments avant de transmettre au technique :\n${m.map((x) => "❌ " + x).join("\n")}\nÀ compléter au plus vite 🙏`;
+  return `✅ Dossier complet ${ref}\nVendeur : ${ME.nom || ""}${c.produits ? " · " + c.produits : ""}\nPaiement : ${CTL_PAIE[c.paiement] || "—"}${c.organisme ? " " + c.organisme : ""}\nContrôlé le ${new Date().toLocaleDateString("fr-FR")}, prêt pour Florence.`;
+}
+const CTL_STATUT = { a_completer: ["À compléter", "ko"], pret: ["Prêt pour Florence", "ok"], remis: ["Reçu par Florence", "done"] };
+
+async function viewControle(main, arg) {
+  if (arg === "liste") CTL_TAB = "liste";
+  const dir = ["admin", "pose"].includes(ME.role);
+  if (!dir && !["vendeur", "apporteur"].includes(ME.role)) { location.hash = "accueil"; return; }
+  const n = CTL_LISTE ? CTL_LISTE.filter((x) => x.statut !== "remis").length : 0;
+  main.innerHTML = `<div class="stack ctl">${demoBanner()}
+    <div class="hello"><h2>Contrôle dossier</h2><p>Coche les pièces avant de remettre le dossier à Florence.</p></div>
+    <div class="seg ctl-tabs" role="group" aria-label="Affichage"><button type="button" data-ctab="nouveau" aria-pressed="${CTL_TAB === "nouveau"}">${CTL.id ? "Contrôle en cours" : "Nouveau contrôle"}</button><button type="button" data-ctab="liste" aria-pressed="${CTL_TAB === "liste"}">Dossiers contrôlés${n ? " · " + n : ""}</button></div>
+    <div id="ctlBody"></div></div>`;
+  bindDemo(main);
+  main.querySelectorAll("[data-ctab]").forEach((b) => (b.onclick = () => { CTL_TAB = b.dataset.ctab; route(); }));
+  if (CTL_TAB === "liste") return ctlListe(main, $("#ctlBody", main), dir);
+  ctlForm(main, $("#ctlBody", main));
+}
+
+async function ctlForm(main, box) {
+  const c = CTL;
+  // Ventes récentes du vendeur, pour remplir en un geste
+  let ventes = [];
+  try { ventes = (await loadAllEvents()).filter((e) => e.type === "vente" && (isMine(e) || ME.role === "admin")).slice(0, ME.role === "admin" ? 12 : 8); } catch {}
+  const req = ctlRequis(c), m = ctlManquants(c);
+  const total = [...req].length + 2, ok = total - m.length;
+  const row = ([k, l, sub]) => {
+    const need = req.has(k), on = !!c.docs[k];
+    const idTag = ["cni_mme", "cni_mr", "permis"].includes(k) && !need ? "une des trois" : need ? "requis" : "facultatif";
+    const garde = k === "garde" ? `<div class="ctl-sub">${CTL_GARDE.map((g) => `<button type="button" class="ctl-mini" data-garde="${esc(g)}" aria-pressed="${c.garde.includes(g)}">${esc(g)}</button>`).join("")}</div>` : "";
+    return `<div class="ctl-doc${on ? " on" : need ? " need" : ""}"><button type="button" class="ctl-row" data-doc="${k}" aria-pressed="${on}"><span class="ctl-box">${on ? ico("check") : ""}</span><span class="ctl-t"><b>${esc(l)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</span><span class="ctl-tag">${idTag}</span></button>${garde}</div>`;
+  };
+  const visibles = CTL_DOCS.filter(([k]) => !(k === "passeport_pv" && !c.pv));
+  box.innerHTML = `
+    ${ventes.length ? `<div class="card"><div class="sec" style="margin:0 0 8px"><h2 style="font-size:16px">Partir d'une vente</h2></div><div class="chips ctl-ventes">${ventes.map((e, i) => `<button type="button" class="chip" data-vente="${i}">${esc(nomClient(e.client) || "Client")}${e.montant ? " · " + eur(+e.montant) : ""}</button>`).join("")}</div></div>` : ""}
+    <div class="card stack" style="gap:12px">
+      <div class="f"><label for="ctlClient">Client</label><input id="ctlClient" data-k="client" value="${esc(c.client)}" placeholder="NOM Prénom" autocomplete="off"></div>
+      <div class="ctl-2"><div class="f"><label for="ctlDevis">N° devis OBAT</label><input id="ctlDevis" data-k="devis" value="${esc(c.devis)}" placeholder="D2026…" autocomplete="off"></div>
+      <div class="f"><label for="ctlMontant">Montant TTC</label><input id="ctlMontant" data-k="montant" value="${esc(c.montant)}" inputmode="decimal" placeholder="€"></div></div>
+      <div class="f"><label for="ctlProduits">Produits</label><input id="ctlProduits" data-k="produits" value="${esc(c.produits)}" placeholder="PAC, isolation…" autocomplete="off"></div>
+      <div class="f"><span class="lab">Paiement</span><div class="pills">${Object.entries(CTL_PAIE).map(([k, l]) => `<button type="button" class="pill-opt" data-paie="${k}" aria-pressed="${c.paiement === k}">${l}</button>`).join("")}</div></div>
+      ${c.paiement === "financement" || c.paiement === "rac" ? `<div class="f"><span class="lab">Organisme</span><div class="pills">${FINANCEMENTS.filter((x) => x !== "Comptant").map((o) => `<button type="button" class="pill-opt" data-org="${esc(o)}" aria-pressed="${c.organisme === o}">${esc(o)}</button>`).join("")}</div></div>` : ""}
+      <div class="ctl-2"><div class="f"><span class="lab">Titulaires</span><div class="pills"><button type="button" class="pill-opt" data-couple="0" aria-pressed="${!c.couple}">1 personne</button><button type="button" class="pill-opt" data-couple="1" aria-pressed="${c.couple}">Un couple</button></div></div>
+      <div class="f"><span class="lab">Panneaux solaires</span><div class="pills"><button type="button" class="pill-opt" data-pv="0" aria-pressed="${!c.pv}">Non</button><button type="button" class="pill-opt" data-pv="1" aria-pressed="${c.pv}">Oui</button></div></div></div>
+    </div>
+    <div class="sec" style="margin:4px 0 0"><h2>Les pièces</h2><span class="muted" style="font-size:13px">Touche une ligne quand la pièce est dans le dossier</span></div>
+    <div class="ctl-docs">${visibles.map(row).join("")}</div>
+    <div class="card ctl-verdict ${m.length ? "ko" : "ok"}" id="ctlVerdict">
+      <b>${m.length ? `Dossier incomplet · ${plural(m.length, "élément")} à fournir` : "Dossier complet · prêt pour Florence"}</b>
+      ${m.length ? `<ul>${m.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+      <div class="f" style="margin-top:8px"><label for="ctlNote">Note pour Florence <small class="muted">facultatif</small></label><textarea id="ctlNote" data-k="note" rows="2">${esc(c.note)}</textarea></div>
+      <pre class="ctl-msg">${esc(ctlMessage(c, m))}</pre>
+      <div class="row ctl-act"><a class="btn" id="ctlWa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(ctlMessage(c, m))}">WhatsApp</a><button type="button" class="btn" id="ctlCopy">Copier</button><button type="button" class="btn primary" id="ctlSave">${c.id ? "Mettre à jour" : "Enregistrer"}</button></div>
+      <button type="button" class="linkbtn" id="ctlNew">${c.id ? "Fermer ce dossier et en commencer un autre" : "Tout effacer"}</button>
+    </div>
+    <div class="ctl-bar"><span><b>${ok}</b> / ${total} · ${m.length ? `<em>${plural(m.length, "manque")}</em>` : "complet ✓"}</span><button type="button" class="btn primary sm" id="ctlGo">${m.length ? "Voir ce qui manque" : "Enregistrer"}</button></div>`;
+
+  const redraw = () => { ctlSave(); const y = scrollY; ctlForm(main, box).then(() => scrollTo(0, y)); };
+  box.querySelectorAll("[data-vente]").forEach((b) => (b.onclick = () => {
+    const e = ventes[+b.dataset.vente], com = String(e.commentaire || "");
+    const prod = (com.split(" — ")[0].split(" · ")[0] || "").trim();
+    Object.assign(c, { client: nomClient(e.client) || "", montant: e.montant ? String(e.montant) : "", devis: refDossier(e) || (com.match(/Devis\s+(D?\d{6,})/i) || [])[1] || c.devis,
+      produits: /PAC|Solaire|Isolation|Toiture|Façade|Menuiseries|Ballon|Autre/i.test(prod) ? prod.replace(/ \+ /g, ", ") : c.produits });
+    if (e.organisme && e.organisme !== "Comptant") { c.paiement = "financement"; c.organisme = e.organisme; } else if (/Comptant/.test(com)) c.paiement = "comptant";
+    if (/solaire|PV|photovolta/i.test(com)) c.pv = true;
+    redraw();
+  }));
+  box.querySelectorAll("[data-k]").forEach((i) => (i.oninput = () => {
+    c[i.dataset.k] = i.value; ctlSave();
+    const mm = ctlManquants(c), t = ctlMessage(c, mm);
+    $(".ctl-msg", box).textContent = t; $("#ctlWa", box).href = "https://wa.me/?text=" + encodeURIComponent(t);
+  }));
+  box.querySelectorAll("[data-paie]").forEach((b) => (b.onclick = () => { c.paiement = c.paiement === b.dataset.paie ? "" : b.dataset.paie; if (c.paiement === "comptant") c.organisme = ""; redraw(); }));
+  box.querySelectorAll("[data-org]").forEach((b) => (b.onclick = () => { c.organisme = c.organisme === b.dataset.org ? "" : b.dataset.org; redraw(); }));
+  box.querySelectorAll("[data-couple]").forEach((b) => (b.onclick = () => { c.couple = b.dataset.couple === "1"; redraw(); }));
+  box.querySelectorAll("[data-pv]").forEach((b) => (b.onclick = () => { c.pv = b.dataset.pv === "1"; redraw(); }));
+  box.querySelectorAll("[data-doc]").forEach((b) => (b.onclick = () => {
+    const k = b.dataset.doc; c.docs[k] = !c.docs[k];
+    if (k === "garde") c.garde = c.docs[k] ? [...CTL_GARDE] : [];
+    redraw();
+  }));
+  box.querySelectorAll("[data-garde]").forEach((b) => (b.onclick = () => {
+    const g = b.dataset.garde; c.garde = c.garde.includes(g) ? c.garde.filter((x) => x !== g) : [...c.garde, g];
+    c.docs.garde = CTL_GARDE.every((x) => c.garde.includes(x)); redraw();
+  }));
+  $("#ctlGo", box).onclick = () => { if (ctlManquants(c).length) $("#ctlVerdict", box).scrollIntoView({ behavior: "smooth", block: "start" }); else $("#ctlSave", box).click(); };
+  $("#ctlCopy", box).onclick = async () => { const t = ctlMessage(c, ctlManquants(c)); try { await navigator.clipboard.writeText(t); toast("Message copié."); } catch { toast("Copie impossible : sélectionne le texte."); } };
+  $("#ctlNew", box).onclick = () => { if (!c.id && !confirm("Effacer ce contrôle ?")) return; CTL = ctlVide(); ctlSave(); route(); };
+  $("#ctlSave", box).onclick = async (ev) => {
+    if (!c.client.trim()) { toast("Indique le nom du client."); $("#ctlClient", box).focus(); return; }
+    const b = ev.currentTarget, mm = ctlManquants(c); b.disabled = true; b.textContent = "Enregistrement…";
+    try {
+      const r = await api("/api/controles", { method: "POST", body: { id: c.id || undefined, client: c.client, devis: c.devis, produits: c.produits, montant: c.montant, paiement: c.paiement, organisme: c.organisme, couple: c.couple, pv: c.pv, docs: c.docs, manquants: mm, note: c.note } });
+      c.id = r.id; ctlSave(); CTL_LISTE = null;
+      journal("controle", c.client + (mm.length ? " · incomplet" : " · complet"));
+      toast(mm.length ? "Enregistré : dossier à compléter." : "Enregistré : prêt pour Florence ✓");
+      route();
+    } catch (e) { toast(e.message); b.disabled = false; b.textContent = c.id ? "Mettre à jour" : "Enregistrer"; }
+  };
+}
+
+async function ctlListe(main, box, dir) {
+  box.innerHTML = '<div class="empty">Chargement…</div>';
+  try { CTL_LISTE = (await api("/api/controles")).controles || []; } catch (e) { box.innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
+  const L = CTL_LISTE, cnt = (s) => L.filter((x) => x.statut === s).length;
+  const F = { tous: ["Tous", L.length], pret: ["Prêts", cnt("pret")], a_completer: ["À compléter", cnt("a_completer")], remis: ["Reçus", cnt("remis")] };
+  const vis = CTL_FILTRE === "tous" ? L : L.filter((x) => x.statut === CTL_FILTRE);
+  const ordre = { pret: 0, a_completer: 1, remis: 2 };
+  vis.sort((a, b) => (ordre[a.statut] - ordre[b.statut]) || String(b.maj_le).localeCompare(String(a.maj_le)));
+  box.innerHTML = `<div class="chips" role="group" aria-label="Filtrer">${Object.entries(F).map(([k, [l, n]]) => `<button type="button" class="chip" data-cf="${k}" aria-pressed="${CTL_FILTRE === k}">${l} · ${n}</button>`).join("")}</div>
+    <div class="stack" style="gap:10px;margin-top:12px">${vis.length ? vis.map((x) => {
+      const [lib, cls] = CTL_STATUT[x.statut] || ["—", ""];
+      return `<div class="card ctl-item"><div class="ctl-top"><b>${esc(x.client)}${x.devis ? ` <small class="muted">${esc(x.devis)}</small>` : ""}</b><span class="ctl-pill ${cls}">${lib}</span></div>
+        <small class="muted">${esc(x.vendeur_nom || "")} · ${esc([x.produits, CTL_PAIE[x.paiement], x.organisme].filter(Boolean).join(" · "))} · ${dayLabel(parseUTC(x.maj_le))}</small>
+        ${x.manquants && x.manquants.length && x.statut !== "remis" ? `<small class="ctl-manq">Manque : ${esc(x.manquants.join(", "))}</small>` : ""}
+        ${x.note ? `<small>Note : ${esc(x.note)}</small>` : ""}
+        ${x.statut === "remis" && x.remis_par ? `<small class="muted">Reçu par ${esc(x.remis_par)}</small>` : ""}
+        <div class="row">${x.statut !== "remis" && (dir || x.vendeur_email === ME.email) ? `<button type="button" class="btn sm" data-open="${x.id}">Reprendre</button>` : ""}${dir && x.statut === "pret" ? `<button type="button" class="btn sm primary" data-remis="${x.id}">Marquer reçu</button>` : ""}</div></div>`;
+    }).join("") : '<div class="empty">Aucun dossier contrôlé ici pour l\'instant.</div>'}</div>`;
+  box.querySelectorAll("[data-cf]").forEach((b) => (b.onclick = () => { CTL_FILTRE = b.dataset.cf; ctlListe(main, box, dir); }));
+  box.querySelectorAll("[data-open]").forEach((b) => (b.onclick = () => {
+    const x = L.find((y) => y.id === +b.dataset.open); if (!x) return;
+    CTL = Object.assign(ctlVide(), { id: x.id, client: x.client || "", devis: x.devis || "", produits: x.produits || "", montant: x.montant || "", paiement: x.paiement || "", organisme: x.organisme || "", couple: !!x.couple, pv: !!x.pv, docs: x.docs || {}, note: x.note || "" });
+    CTL.garde = CTL.docs.garde ? [...CTL_GARDE] : [];
+    ctlSave(); CTL_TAB = "nouveau"; route(); scrollTo(0, 0);
+  }));
+  box.querySelectorAll("[data-remis]").forEach((b) => (b.onclick = async () => {
+    b.disabled = true;
+    try { await api("/api/controles", { method: "POST", body: { id: +b.dataset.remis, statut: "remis" } }); toast("Dossier marqué reçu."); ctlListe(main, box, dir); }
+    catch (e) { toast(e.message); b.disabled = false; }
+  }));
+}
+
+// Accueil direction : dossiers contrôlés prêts à récupérer
+async function fillCtlTodo(main) {
+  const box = $("#ctlTodo", main); if (!box) return;
+  try { CTL_LISTE = (await api("/api/controles")).controles || []; } catch { return; }
+  const p = CTL_LISTE.filter((x) => x.statut === "pret"), a = CTL_LISTE.filter((x) => x.statut === "a_completer");
+  const l = [p.length && { n: p.length, ton: "info", l: "Dossiers prêts pour Florence", s: p.slice(0, 3).map((x) => x.client).join(", "), h: "#controle/liste" },
+    a.length && { n: a.length, ton: "warn", l: "Dossiers papier à compléter", s: a.slice(0, 3).map((x) => x.client + " (" + firstName(x.vendeur_nom) + ")").join(", "), h: "#controle/liste" }].filter(Boolean);
+  if (!l.length) return;
+  const titre = main.querySelector(".todo") ? "" : '<div class="sec"><h2>À traiter</h2><a href="#controle/liste">Contrôles</a></div>';
+  box.innerHTML = titre + `<div class="todo" style="margin-top:8px">${l.map((t) => `<a href="${t.h}"><span class="n ${t.ton}">${t.n}</span><span class="l">${esc(t.l)}<small>${esc(t.s)}</small></span>${ico("arrow")}</a>`).join("")}</div>`;
+}
+
+/* ================= Prix OBAT (direction) ================= */
+// La direction copie la bibliothèque OBAT (favori « Copier les prix OBAT ») et la colle ici :
+// l'étude solaire et les autres outils reprennent ces prix automatiquement.
+const OBAT_FAVORI = `javascript:(async()=>{const strip=s=>String(s||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\\s+/g,' ').trim();try{let c=new URLSearchParams(location.search).get('_obat_sc');if(!c){const a=document.querySelector('a[href*="_obat_sc="]');c=a?a.href.split('_obat_sc=')[1].split('&')[0]:''}if(!c)throw new Error("ouvre d'abord la Bibliothèque dans OBAT");let all=[];for(const d of [false,true])for(let o=0;o<3000;o+=100){const r=await fetch('https://sales.obat.fr/v1/companies/'+c+'/user-library/items?limit=100&offset='+o+'&order=desc&orderBy=updatedAt&disabled='+d,{credentials:'include'});const j=await r.json();const it=j.items||[];all=all.concat(it.map(i=>({n:strip(i.name).slice(0,400),f:(i.families||[]).join('/'),p:i.sell_price||0,u:i.unit_short_name||'',d:d})));if(it.length<100)break}const t=JSON.stringify({obat:1,items:all});try{await navigator.clipboard.writeText(t);alert(all.length+' articles OBAT copiés. Colle-les dans l\\'appli Elevance, page Prix OBAT.')}catch(e){const x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;inset:10% 10%;z-index:99999;width:80%;height:60%;font:12px monospace';document.body.appendChild(x);x.select();alert('Copie avec Ctrl+C (ou Cmd+C), puis colle dans l\\'appli.')}}catch(e){alert('Copie impossible : '+e.message)}})()`;
+// Articles OBAT utilisés par les outils (même règles que dans l'étude solaire)
+const OBAT_REGLES = [
+  ["Kit solaire 3 kWc (6 × DMEGC 500 Wc)", /Fourniture de 6 panneaux photovolta/i, "Étude solaire"],
+  ["Ballon thermodynamique 200 L", /thermodynamique 200/i, "Étude solaire"],
+  ["Ballon thermodynamique 250 L", /thermodynamique 25/i, "Étude solaire"],
+  ["Batterie Zendure SolarFlow 2,4 kWh", /SolarFlow 2400/i, "Étude solaire"],
+  ["Kit plug and play 500 W", /plug ?& ?play 500/i, "Étude solaire"],
+  ["PAC air-air : pose 1 split (Bosch)", /FORFAIT POSE 1 SPLIT.*BOSCH/i, "Étude solaire"],
+  ["PAC air-air : pose 2 splits (Bosch)", /FORFAIT POSE 2 SPLITS.*BOSCH/i, "Étude solaire"],
+  ["PAC air-air : pose 3 splits (Bosch)", /FORFAIT POSE 3 SPLITS.*BOSCH/i, "Étude solaire"],
+  ["PAC air-air : groupe mono-split 3,5 kW", /3,5 kW - 6000i - GROUPE EXTERIEUR MONO-SPLIT BOSCH/i, "Étude solaire"],
+  ["PAC air-air : groupe bi-split 5,3 kW", /5,3 kW - 5000M - GROUPE EXTERIEUR BI-SPLIT/i, "Étude solaire"],
+  ["PAC air-air : groupe tri-split 7,9 kW", /7,9 kW - 5000M - GROUPE EXTERIEUR TRI-SPLIT/i, "Étude solaire"],
+  ["PAC air-air : unité intérieure 3,5 kW", /3,5 kW - 6000i - UNITE INTERIEURE/i, "Étude solaire"],
+  ["PAC air-air : unité intérieure 2,6 kW", /2,6 kW - 3000i - UNITE INTERIEURE/i, "Étude solaire"],
+  ["Isolation des combles soufflée 350 mm", /Soufflage par les combles de 350/i, "Simulateur DPE"],
+  ["VMC hygro B (remplacement)", /VMC HYGRO B REMPLACEMENT/i, "Simulateur DPE"],
+];
+let PRIX_Q = "";
+async function viewPrix(main) {
+  if (ME.role !== "admin") { location.hash = "accueil"; return; }
+  main.innerHTML = `<div class="stack">${demoBanner()}<div class="empty">Chargement…</div></div>`;
+  bindDemo(main);
+  let d = { items: [], maj: null };
+  try { d = await api("/api/prix"); } catch (e) { toast(e.message); }
+  const it = d.items || [], avec = it.filter((x) => x.p > 0);
+  const regles = OBAT_REGLES.map(([nom, re, outil]) => { const x = it.find((i) => re.test(i.n) && !i.d) || it.find((i) => re.test(i.n)); return { nom, outil, x }; });
+  const q = norm(PRIX_Q), vis = (q ? it.filter((x) => norm(x.n + " " + x.f).includes(q)) : avec).slice(0, 80);
+  main.innerHTML = `<div class="stack">${demoBanner()}
+    <div class="hello"><h2>Prix OBAT</h2><p>Les outils reprennent les prix de ta bibliothèque OBAT.</p></div>
+    <div class="card"><p style="margin:0">${d.maj ? `Dernière mise à jour : <b>${esc(dayLabel(parseUTC(d.maj)).toLowerCase())}</b>${d.par ? " par " + esc(d.par) : ""} · ${plural(it.length, "article")}, dont ${avec.length} avec un prix.` : "Aucun prix OBAT enregistré pour l'instant : les outils utilisent leurs prix par défaut."}</p></div>
+    <div class="card stack" style="gap:10px"><h3 style="margin:0">Mettre à jour (sur PC)</h3>
+      <ol class="prix-steps"><li>Glisse ce bouton dans ta barre de favoris : <a class="btn sm" id="obatFav" href="#">Copier les prix OBAT</a></li><li>Ouvre OBAT, va dans <b>Bibliothèque</b>, puis clique sur le favori : les prix sont copiés.</li><li>Reviens ici, colle dans la case ci-dessous et enregistre.</li></ol>
+      <div class="f"><label for="prixPaste">Prix copiés depuis OBAT</label><textarea id="prixPaste" rows="3" placeholder="Colle ici (Ctrl+V)"></textarea></div>
+      <div class="row"><button type="button" class="btn primary" id="prixSave">Enregistrer les prix</button></div></div>
+    <div class="sec"><h2>Utilisés par les outils</h2></div>
+    <div class="card prix-list">${regles.map((r) => `<div class="prix-row"><span><b>${esc(r.nom)}</b><small>${esc(r.outil)}${r.x && r.x.d ? " · article désactivé dans OBAT" : ""}</small></span><span class="${!r.x ? "muted" : r.x.p > 0 ? "" : "prix-zero"}">${!r.x ? "absent d'OBAT" : r.x.p > 0 ? eur(r.x.p) + " HT" : "0 € dans OBAT"}</span></div>`).join("")}</div>
+    <div class="sec"><h2>Bibliothèque</h2></div>
+    <div class="f"><input id="prixQ" value="${esc(PRIX_Q)}" placeholder="Chercher un article (PAC, isolation…)" autocomplete="off"></div>
+    <div class="card prix-list">${vis.length ? vis.map((x) => `<div class="prix-row"><span><b>${esc(x.n.slice(0, 120))}${x.n.length > 120 ? "…" : ""}</b><small>${esc(x.f || "Sans famille")}${x.d ? " · désactivé" : ""}</small></span><span class="${x.p > 0 ? "" : "prix-zero"}">${x.p > 0 ? eur(x.p) + (x.u ? " HT/" + esc(x.u) : " HT") : "0 €"}</span></div>`).join("") : '<div class="empty">Aucun article.</div>'}</div>
+  </div>`;
+  bindDemo(main);
+  const fav = $("#obatFav", main); fav.setAttribute("href", OBAT_FAVORI); fav.onclick = (e) => { e.preventDefault(); toast("Glisse ce bouton dans ta barre de favoris, puis utilise-le sur OBAT."); };
+  $("#prixQ", main).oninput = (e) => { clearTimeout(viewPrix.t); viewPrix.t = setTimeout(() => { PRIX_Q = e.target.value; route(); }, 350); };
+  $("#prixSave", main).onclick = async (ev) => {
+    let o; try { o = JSON.parse($("#prixPaste", main).value.trim()); } catch { toast("Ce n'est pas un export OBAT : recommence la copie depuis OBAT."); return; }
+    const items = Array.isArray(o) ? o : o.items;
+    if (!Array.isArray(items) || !items.length) { toast("Aucun article dans ce que tu as collé."); return; }
+    const b = ev.currentTarget; b.disabled = true; b.textContent = "Enregistrement…";
+    try { const r = await api("/api/prix", { method: "POST", body: { items } }); toast(`${r.n} articles enregistrés : les outils sont à jour.`); journal("prix", r.n + " articles OBAT"); route(); }
+    catch (e) { toast(e.message); b.disabled = false; b.textContent = "Enregistrer les prix"; }
+  };
+}
 /* ---------- Fil ---------- */
 let feedFilter = "tout";
 const GROUPS = { tout: "Tout", ventes: "Ventes", financements: "Financements", poses: "Poses", classement: "Classement", messages: "Messages" };
@@ -1952,6 +2643,11 @@ function viewWaiting() {
 }
 
 /* ================= Démarrage ================= */
+let CACHE_DEPUIS = 0;
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { CACHE_DEPUIS = Date.now(); return; }
+  if (ME && CACHE_DEPUIS && Date.now() - CACHE_DEPUIS > 15 * 60e3) journal("ouverture");
+});
 async function boot() {
   try { ME = await api("/api/moi"); }
   catch (e) {
@@ -1968,6 +2664,7 @@ async function boot() {
   if (ME.connexion === "attente" || ["attente", "bloque"].includes(ME.role)) return viewWaiting();
   clearInterval(waitTimer);
   buildNav();
+  journal("ouverture");
   route();
   resyncPush();
 }

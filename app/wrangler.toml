@@ -5,6 +5,8 @@ compatibility_date = "2026-10-01"
 [assets]
 directory = "."
 binding = "ASSETS"
+# Le serveur passe en premier pour le brief (accès réservé) et les icônes Elevance
+run_worker_first = ["/brief.json", "/brief-*", "/elevance-*"]
 
 [[d1_databases]]
 binding = "DB"

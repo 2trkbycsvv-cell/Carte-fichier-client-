@@ -117,6 +117,35 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);ou
 .item .lk{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:8px;margin-left:6px;vertical-align:1px;background:#fbe7e3;color:#7a2418}
 .item .lk.me{background:#e3f1ec;color:#145247}
 
+/* Vue carte / liste, recherche autour d'un code postal */
+.vt{display:inline-flex;background:#e9eeeb;border-radius:9px;padding:3px;gap:2px;margin-top:8px}
+.vt button{border:0;background:none;border-radius:7px;padding:6px 14px;font:inherit;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer}
+.vt button[aria-pressed="true"]{background:#fff;color:#1F5C45;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.near{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center}
+.near input{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14.5px;background:#fff;min-width:0}
+.near select{width:auto}
+.near button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 10px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+.near-on{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#e3f1ec;color:#145247;border-radius:8px;padding:7px 10px;font-size:13.5px}
+.near-on button{border:0;background:none;color:inherit;font-weight:700;font-size:13px;cursor:pointer;text-decoration:underline}
+.item .km{display:inline-block;font-size:11.5px;font-weight:700;color:#1F5C45;background:#e3f1ec;border-radius:8px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.item .acts2{display:none;gap:8px;margin-top:8px}
+.item .acts2 a{font-size:13px;font-weight:600;color:#1F5C45;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:#fff}
+body.vlist #map{display:none}
+body.vlist #side{width:100%;max-height:none;height:100%;border-right:0}
+body.vlist #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));align-content:start;gap:10px;padding:12px 16px}
+body.vlist .item{border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px 14px}
+body.vlist .item .acts2{display:flex}
+body.vlist .more{grid-column:1/-1}
+body.vlist .filters{max-width:none}
+.moref{display:none;border:0;background:none;color:#1F5C45;font:inherit;font-size:14px;font-weight:600;text-align:left;padding:2px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media (min-width:761px){body.vlist .filters{grid-template-columns:1fr 1fr;align-items:start}body.vlist .filters>*{min-width:0}}
+@media (max-width:760px){
+ body.vlist #toggle{display:none}
+ body.vlist #side.collapsed .filters,body.vlist #side.collapsed #list{display:grid}
+ body.vlist #list{grid-template-columns:1fr;padding:10px 12px}
+ .moref{display:block}
+ #side:not(.allf) .srcs,#side:not(.allf) .filters .row,#side:not(.allf) .toggles{display:none}
+}
 </style>
 </head>
 <body>
@@ -127,9 +156,13 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);ou
    <h1>Fichier clients</h1>
    <div id="count">Chargement…</div>
    <button id="toggle" type="button">Filtres</button>
+   <div class="vt" role="group" aria-label="Affichage"><button type="button" data-view="map" aria-pressed="true">Carte</button><button type="button" data-view="list" aria-pressed="false">Liste</button></div>
   </header>
   <div class="filters">
    <input type="search" id="q" placeholder="Nom, ville, adresse, téléphone…">
+   <div class="near" id="nearBox"><input id="near" placeholder="Autour de : code postal ou ville" autocomplete="off" inputmode="search" enterkeyhint="search"><select id="rayon" aria-label="Rayon"><option value="5">5 km</option><option value="10">10 km</option><option value="20" selected>20 km</option><option value="30">30 km</option><option value="50">50 km</option><option value="100">100 km</option></select><button type="button" id="gps" title="Autour de ma position">📍 Moi</button></div>
+   <div id="nearOn" class="near-on" hidden></div>
+   <button type="button" id="moreF" class="moref">Plus de filtres</button>
    <div class="srcs" id="srcs"></div>
    <div class="row">
     <select id="dep"><option value="">Tous les départements</option></select>
@@ -357,7 +390,61 @@ function show(c){
 
 let filtered=[];
 const listEl=document.getElementById('list');
-function apply(){
+// Recherche autour d'un point (code postal, ville ou position du téléphone)
+let CENTER=null,centerLayer=null,GEO_CP={};
+const hav=(a,b)=>{const R=6371,t=x=>x*Math.PI/180,dA=t(b[0]-a[0]),dO=t(b[1]-a[1]);const h=Math.sin(dA/2)**2+Math.cos(t(a[0]))*Math.cos(t(b[0]))*Math.sin(dO/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+const fmtKm=d=>d<1?'< 1 km':(d<10?d.toFixed(1).replace('.',','):Math.round(d))+' km';
+const rayon=()=>+document.getElementById('rayon').value||20;
+async function findCenter(q){
+ q=q.trim();if(!q)return null;
+ if(/^\d{5}$/.test(q)){
+  if(GEO_CP[q])return {ll:GEO_CP[q][0].ll,label:q+' '+GEO_CP[q][0].n.toLowerCase().replace(/(^|[ -])\S/g,x=>x.toUpperCase())};
+  const r=await fetch(`https://geo.api.gouv.fr/communes?codePostal=${q}&fields=nom,centre&format=json`);const js=r.ok?await r.json():[];
+  const c=js.find(x=>x.centre);return c?{ll:[c.centre.coordinates[1],c.centre.coordinates[0]],label:`${q} ${c.nom}`}:null;
+ }
+ const r=await fetch(`https://geo.api.gouv.fr/communes?nom=${encodeURIComponent(q)}&fields=nom,centre,codesPostaux&boost=population&limit=1&format=json`);const js=r.ok?await r.json():[];
+ const c=js.find(x=>x.centre);return c?{ll:[c.centre.coordinates[1],c.centre.coordinates[0]],label:`${c.nom}${c.codesPostaux&&c.codesPostaux[0]?' ('+c.codesPostaux[0]+')':''}`}:null;
+}
+function setCenter(c){
+ CENTER=c;const on=document.getElementById('nearOn'),box=document.getElementById('nearBox');
+ if(centerLayer){map.removeLayer(centerLayer);centerLayer=null}
+ if(c){
+  on.hidden=false;on.innerHTML=`<span>Autour de <b>${esc(c.label)}</b> · ${rayon()} km</span><button type="button" id="nearX">Effacer</button>`;
+  document.getElementById('nearX').onclick=()=>{document.getElementById('near').value='';setCenter(null)};
+ } else on.hidden=true;
+ apply(true);
+}
+let NEAR_SEQ=0;
+async function goNear(){
+ const v=document.getElementById('near').value;if(!v.trim()){if(CENTER&&CENTER.q)setCenter(null);return}
+ if(CENTER&&CENTER.q===v.trim())return;
+ const seq=++NEAR_SEQ;
+ status.style.display='';status.className='';status.textContent='Recherche de '+v.trim()+'…';
+ try{const c=await findCenter(v);if(!c){status.className='err';status.textContent='Commune introuvable : vérifie le code postal ou le nom.';setTimeout(()=>status.style.display='none',3000);return}
+  if(seq!==NEAR_SEQ)return;c.q=v.trim();
+  status.style.display='none';setCenter(c);
+ }catch(e){status.className='err';status.textContent='Recherche impossible : vérifie la connexion internet.';setTimeout(()=>status.style.display='none',3000)}
+}
+document.getElementById('near').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();goNear()}});
+document.getElementById('near').addEventListener('change',goNear);
+document.getElementById('rayon').addEventListener('change',()=>{if(CENTER)setCenter(CENTER)});
+document.getElementById('gps').onclick=()=>{
+ if(!navigator.geolocation){alert('Position non disponible sur cet appareil.');return}
+ const seq=++NEAR_SEQ;
+ status.style.display='';status.className='';status.textContent='Recherche de ta position…';
+ navigator.geolocation.getCurrentPosition(p=>{if(seq!==NEAR_SEQ)return;status.style.display='none';document.getElementById('near').value='';setCenter({ll:[p.coords.latitude,p.coords.longitude],label:'ma position'})},
+  ()=>{status.className='err';status.textContent='Position refusée : autorise la localisation pour ce site.';setTimeout(()=>status.style.display='none',3500)},{enableHighAccuracy:false,timeout:10000,maximumAge:120000});
+};
+// Carte ou liste
+function setView(v){
+ document.body.classList.toggle('vlist',v==='list');document.body.classList.toggle('vmap',v==='map');
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));
+ try{localStorage.setItem('carte-vue',v)}catch(e){}
+ if(v==='map')setTimeout(()=>map.invalidateSize(),50);
+}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
+document.getElementById('moreF').onclick=e=>{const on=side.classList.toggle('allf');e.target.textContent=on?'Moins de filtres':'Plus de filtres'};
+function apply(recentre){
  const q=norm(document.getElementById('q').value);const qd=document.getElementById('q').value.replace(/\s/g,'');
  const dep=depSel.value;const com=norm(document.getElementById('com').value);
  const yr=yrSel.value,fH=document.getElementById('fHide').checked,fN=document.getElementById('fNote').checked,so=document.getElementById('sort').value;
@@ -378,18 +465,23 @@ function apply(){
   if(terms.length&&!terms.every(t=>c.txt.includes(t))&&!(qd.length>=4&&/^\d+$/.test(qd)&&c.txt.includes(qd)))return false;
   return true;
  });
+ if(CENTER){const R=rayon();filtered=filtered.filter(c=>c.ll&&(c.dist=hav(CENTER.ll,c.ll))<=R);if(!so)filtered.sort((a,b)=>a.dist-b.dist)}else filtered.forEach(c=>c.dist=null);
  if(so==='recent')filtered.sort((a,b)=>b.dk-a.dk);else if(so==='ancien')filtered.sort((a,b)=>(a.dk||9e9)-(b.dk||9e9));else if(so==='nom')filtered.sort((a,b)=>norm(a.r[NOM]).localeCompare(norm(b.r[NOM])));
  cluster.clearLayers();
  const ms=[];filtered.forEach(c=>{if(c.m)ms.push(c.m)});
  cluster.addLayers(ms);
  const nl=filtered.length-ms.length;
- document.getElementById('count').innerHTML=`<b>${filtered.length.toLocaleString('fr-FR')}</b> clients affichés sur ${clients.length.toLocaleString('fr-FR')}`;
+ document.getElementById('count').innerHTML=CENTER?`<b>${filtered.length.toLocaleString('fr-FR')}</b> clients à moins de ${rayon()} km de ${esc(CENTER.label)}`:`<b>${filtered.length.toLocaleString('fr-FR')}</b> clients affichés sur ${clients.length.toLocaleString('fr-FR')}`;
+ if(CENTER&&!centerLayer){centerLayer=L.layerGroup([L.circle(CENTER.ll,{radius:rayon()*1000,color:'#1F5C45',weight:2,fillColor:'#7DC242',fillOpacity:.07}),L.circleMarker(CENTER.ll,{radius:7,color:'#fff',weight:2,fillColor:'#1F5C45',fillOpacity:1})]).addTo(map)}
+ if(CENTER&&recentre===true)map.fitBounds(L.latLng(CENTER.ll).toBounds(rayon()*2000),{padding:[10,10]});
  document.getElementById('unloc').textContent=geoDone&&nl?`${nl} client(s) de la sélection sans commune reconnue : visibles dans la liste, pas sur la carte.`:'';
  const max=300;
- listEl.innerHTML=filtered.slice(0,max).map((c,k)=>`${(()=>{const st=lastSt(c.key);return `<div class="item${HIDE.includes(st)?' dim':''}" data-k="${k}"><span class="dot" style="background:${c.color}"></span><div><b>${esc(c.r[NOM])}</b>${c.yr?`<span class="yr">${c.yr}</span>`:''}${st?`<span class="st" style="background:${STC[st]||'#62707c'}">${esc(st)}</span>`:''}${(()=>{const rv=resaOf(c.key);return rv?`<span class="lk${rv.mine?' me':''}">🔒 ${rv.mine?'moi':esc(rv.nom||'réservé')}</span>`:''})()}<div>${esc(c.r[CP])} ${esc(c.r[VIL])}${(c.r[MOB]||c.r[FIX])&&!lockedByOther(c)?' · '+esc(c.r[MOB]||c.r[FIX]):''}</div></div></div>`})()}`).join('')+(filtered.length>max?`<div class="more">${(filtered.length-max).toLocaleString('fr-FR')} autres : affinez la recherche pour les lister.</div>`:'');
+ listEl.innerHTML=filtered.slice(0,max).map((c,k)=>`${(()=>{const st=lastSt(c.key);return `<div class="item${HIDE.includes(st)?' dim':''}" data-k="${k}"><span class="dot" style="background:${c.color}"></span><div><b>${esc(c.r[NOM])}</b>${c.yr?`<span class="yr">${c.yr}</span>`:''}${st?`<span class="st" style="background:${STC[st]||'#62707c'}">${esc(st)}</span>`:''}${(()=>{const rv=resaOf(c.key);return rv?`<span class="lk${rv.mine?' me':''}">🔒 ${rv.mine?'moi':esc(rv.nom||'réservé')}</span>`:''})()}${c.dist!=null?`<span class="km">${fmtKm(c.dist)}</span>`:''}<div>${esc(c.r[CP])} ${esc(c.r[VIL])}${(c.r[MOB]||c.r[FIX])&&!lockedByOther(c)?' · '+esc(c.r[MOB]||c.r[FIX]):''}</div>${(()=>{const ph=(c.r[MOB]||c.r[FIX]||'').split('/')[0].replace(/\s/g,''),full=[c.r[ADR],c.r[CP],c.r[VIL]].filter(Boolean).join(' ');return `<div class="acts2">${ph&&!lockedByOther(c)?`<a href="tel:${esc(ph)}">Appeler</a>`:''}<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(full)}">Itinéraire</a></div>`})()}</div></div>`})()}`).join('')+(filtered.length>max?`<div class="more">${(filtered.length-max).toLocaleString('fr-FR')} autres : affinez la recherche pour les lister.</div>`:'');
 }
 listEl.onclick=e=>{
+ if(e.target.closest('.acts2 a'))return;
  const it=e.target.closest('.item');if(!it)return;const c=filtered[+it.dataset.k];
+ if(document.body.classList.contains('vlist')){openSheet(c);return}
  if(isMobile())side.classList.add('collapsed');
  show(c);
 };
@@ -432,7 +524,7 @@ async function geocode(){
    refreshMarker(c);
   }
  });
- geoDone=true;
+ geoDone=true;GEO_CP=byCP;
  status.textContent=`${ok.toLocaleString('fr-FR')} clients placés sur la carte`;
  setTimeout(()=>status.style.display='none',2500);
  apply();
@@ -440,6 +532,7 @@ async function geocode(){
 }
 apply();
 if(innerWidth<760)side.classList.add('collapsed');
+{let v='map';try{v=localStorage.getItem('carte-vue')||'map'}catch(e){};setView(v);}
 geocode();
 loadNotes();
 loadResa();setInterval(loadResa,60000);

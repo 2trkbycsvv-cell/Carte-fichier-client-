@@ -10,18 +10,11 @@
   --bg:#f3f6f5; --surface:#ffffff; --ink:#0f201b; --muted:#5a6a64; --line:#dbe3e0;
   --accent:#1F5C45; --accent-2:#E6F0EB; --accent-ink:#ffffff; --shadow:0 1px 2px rgba(15,32,27,.06),0 6px 20px rgba(15,32,27,.06);
   --good:#1e8a4c; --warn:#b26a00; --bad:#c3392b;
+  color-scheme:light;
   --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
   --f-body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-data:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0c1311; --surface:#141e1b; --ink:#e3ebe8; --muted:#97aaa3; --line:#25332f;
-  --accent:#7DC242; --accent-2:#1d3322; --accent-ink:#04110d; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
-  --good:#4cc37a; --warn:#e3a33b; --bad:#ef6b5c; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0c1311; --surface:#141e1b; --ink:#e3ebe8; --muted:#97aaa3; --line:#25332f;
-  --accent:#7DC242; --accent-2:#1d3322; --accent-ink:#04110d; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
-  --good:#4cc37a; --warn:#e3a33b; --bad:#ef6b5c; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--f-body);-webkit-font-smoothing:antialiased;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 120px}
@@ -187,6 +180,25 @@ summary{cursor:pointer;font-weight:700}
 .toast{font-size:14px;color:var(--good);font-weight:600}
 textarea{width:100%;min-height:220px;font:13px var(--f-data);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+/* Maison en direct, infos déjà connues, bon à savoir */
+.lh{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#f6faf7}
+.lh svg{display:block;width:100%;height:auto;max-height:190px}
+.lh g{transition:opacity .3s ease}
+.lh .dim{opacity:.25}
+.lh .leak path{stroke-dasharray:5 5;animation:leak 1.2s linear infinite}
+@keyframes leak{to{stroke-dashoffset:-20}}
+.tip{display:grid;gap:3px;background:var(--accent-2);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.45;color:var(--ink)}
+.tip b{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.known-tag{display:inline-flex;align-items:center;gap:5px;margin-left:10px;font-size:12px;font-weight:700;color:#2f7d1c;background:#e2f1d8;border-radius:99px;padding:2px 10px 2px 6px;vertical-align:2px}
+.known-tag svg{width:14px;height:14px}
+.known{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);display:grid;gap:12px;text-align:left}
+.known-h{display:flex;gap:10px;align-items:flex-start}
+.known-h svg{width:24px;height:24px;color:#2f7d1c;flex:none;background:#e2f1d8;border-radius:50%;padding:4px}
+.known-h small{display:block;color:var(--muted);font-size:13px}
+.known dl{margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px 16px}
+.known dt{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.known dd{margin:0;font-weight:600;font-size:14.5px}
+@media (prefers-reduced-motion:reduce){.lh .leak path{animation:none}}
 </style>
 
 <div class="shell" id="shell">
@@ -539,6 +551,155 @@ const Q = [
   ]}
 ];
 
+/* ================= Infos déjà connues (appli Elevance) ================= */
+// 1. Le client en cours, passé par l'appli (?client=&adresse=&cp=&ville=)
+// 2. Le bilan habitat rempli sur ce téléphone, s'il concerne le même client
+const KN = (function(){
+  const vals = {}, src = [];
+  let p; try { p = new URLSearchParams(location.search); } catch(e) { p = new URLSearchParams(''); }
+  const urlClient = (p.get('client') || '').trim();
+  if (urlClient) vals.client = urlClient;
+  const adr = [p.get('adresse'), p.get('ville')].filter(Boolean).join(', ');
+  if (adr) vals.adresse = adr;
+  if (/^\d{5}$/.test(p.get('cp') || '')) vals.cp = p.get('cp');
+  const anP = parseInt(p.get('annee'), 10), sfP = parseInt(p.get('surface'), 10);
+  if (anP > 1500) vals.periode = anP < 1948 ? 'p1' : anP <= 1974 ? 'p2' : anP <= 1981 ? 'p3' : anP <= 1988 ? 'p4' : anP <= 2000 ? 'p5' : anP <= 2012 ? 'p6' : 'p7';
+  if (sfP >= 15) vals.surface = Math.min(300, sfP);
+  if (Object.keys(vals).length) src.push(anP > 1500 || sfP >= 15 ? 'le ciblage DPE' : 'le RDV de l\'appli');
+  let B = null; try { B = JSON.parse(localStorage.getItem('dcrf-bilan-v1') || 'null'); } catch(e) {}
+  const b = k => B && typeof B[k] === 'string' ? B[k].trim() : '';
+  const c = k => !!(B && B[k] === true);
+  const n = k => { const v = parseFloat(b(k).replace(',', '.')); return isNaN(v) ? null : v; };
+  const base = x => String(x || '').toLowerCase().replace(/^(m\.|mme|mr|monsieur|madame)\s+/, '').normalize('NFD').replace(/[^a-z]/g, '');
+  const bNom = b('visite_du_technicien_0_nom');
+  const meme = B && (!urlClient || !bNom || base(bNom).includes(base(urlClient)) || base(urlClient).includes(base(bNom)));
+  if (meme) {
+    const avant = Object.keys(vals).length;
+    if (!vals.client && bNom) vals.client = [bNom, b('visite_du_technicien_1_prenom')].filter(Boolean).join(' ');
+    if (!vals.adresse) { const a = [b('visite_du_technicien_4_adresse'), b('visite_du_technicien_5_ville')].filter(Boolean).join(', '); if (a) vals.adresse = a; }
+    if (!vals.cp && /^\d{5}$/.test(b('visite_du_technicien_6_code_postal'))) vals.cp = b('visite_du_technicien_6_code_postal');
+    const sf = n('construction_1_surface_habitable'); if (sf && sf >= 15) vals.surface = Math.min(300, Math.round(sf));
+    const an = n('construction_2_annee_de_construction'); if (an && an > 1500) vals.periode = an < 1948 ? 'p1' : an <= 1974 ? 'p2' : an <= 1981 ? 'p3' : an <= 1988 ? 'p4' : an <= 2000 ? 'p5' : an <= 2012 ? 'p6' : 'p7';
+    const pe = n('construction_4_personnes_au_foyer'); if (pe) vals.personnes = Math.max(1, Math.min(10, Math.round(pe)));
+    const mm = ['parpaing', 'brique', 'pierre'].find(m => c('structure_de_la_maison_0_murs_exterieurs_' + m)); if (mm) vals.murMat = mm;
+    if (c('structure_de_la_maison_4_isolation_des_murs_non')) vals.murIso = 'non';
+    else if (c('structure_de_la_maison_4_isolation_des_murs_oui')) vals.murIso = c('structure_de_la_maison_2_isolation_exterieure_renove') ? 'ite' : 'iti';
+    if (c('grenier_0_types_de_combles_perdus')) vals.toitType = 'perdus'; else if (c('grenier_0_types_de_combles_amenages')) vals.toitType = 'amenages';
+    const ep = n('grenier_3_epaisseur');
+    if (/aucun/i.test(b('grenier_2_isolation_existante')) || ep === 0) vals.toitIso = 'non'; else if (ep !== null) vals.toitIso = ep < 10 ? 'faible' : ep < 25 ? 'moyenne' : 'forte';
+    const yf = n('les_ouvertures_3_annee');
+    if (c('les_ouvertures_2_vitrage_survitrage')) vals.vitrage = 'double_ancien';
+    else if (c('les_ouvertures_2_vitrage_double_vitrage')) vals.vitrage = yf && yf >= 2000 ? 'double_recent' : 'double_ancien';
+    const me = ['pvc', 'alu', 'bois'].find(m => c('les_ouvertures_1_si_renovee_' + m)); if (me) vals.menuiserie = me;
+    const en = b('construction_6_type_d_energie').toLowerCase(), yc = n('chauffage_1_annee'), vieux = !!(yc && yc < 2000);
+    let ch = null;
+    if (c('chauffage_0_types_de_chauffage_pac')) ch = 'pac_air_eau';
+    else if (c('chauffage_0_types_de_chauffage_chaudiere')) ch = /fioul/.test(en) ? (vieux ? 'fioul_old' : 'fioul_std') : /propane|gpl/.test(en) ? 'gpl' : /gaz/.test(en) ? (vieux ? 'gaz_old' : 'gaz_std') : /granul/.test(en) ? 'gran_chaud' : null;
+    else if (c('chauffage_0_types_de_chauffage_convecteur')) ch = 'elec_conv';
+    else if (c('chauffage_0_types_de_chauffage_cheminee')) ch = 'bois_old';
+    if (ch) { vals.chauffage = ch; if (ch !== 'bois_old' && c('chauffage_0_types_de_chauffage_cheminee')) vals.appoint = 'bois'; }
+    if (c('chauffage_3_production_d_eau_chaude_ballon_thermodynamique')) vals.ecs = 'thermo';
+    else if (c('chauffage_3_production_d_eau_chaude_ballon_electrique')) vals.ecs = 'cumulus';
+    else if (c('chauffage_3_production_d_eau_chaude_integre_a_la_chaudiere')) vals.ecs = 'chauffage';
+    if (c('ventilation_0_systeme_aucune')) vals.ventil = 'ouverture';
+    else if (c('ventilation_0_systeme_vmc_df')) vals.ventil = 'vmc_df';
+    else if (c('ventilation_0_systeme_vmc_sf')) vals.ventil = 'vmc_auto';
+    if (c('sous_sol_0_isole_oui') || c('sous_sol_0_isole_non')) { vals.plancherType = 'sous_sol'; vals.plancherIso = c('sous_sol_0_isole_oui') ? 'oui' : 'non'; }
+    if (Object.keys(vals).length > avant) { vals.type = 'maison'; src.push('le bilan habitat'); }
+  }
+  const L = [];
+  if (vals.client) L.push(['Client', vals.client]);
+  if (vals.adresse || vals.cp) L.push(['Adresse', [vals.adresse, vals.cp].filter(Boolean).join(' · ')]);
+  if (vals.surface) L.push(['Surface', vals.surface + ' m²']);
+  if (vals.periode) L.push(['Construction', PERIODS.find(x => x[0] === vals.periode)[1]]);
+  if (vals.murMat || vals.murIso) L.push(['Murs', [vals.murMat && MAT[vals.murMat][0], vals.murIso && {non:'non isolés', iti:'isolés par l\'intérieur', ite:'isolés par l\'extérieur'}[vals.murIso]].filter(Boolean).join(', ')]);
+  if (vals.toitType || vals.toitIso) L.push(['Toiture', [vals.toitType === 'perdus' ? 'Combles perdus' : vals.toitType === 'amenages' ? 'Combles aménagés' : '', vals.toitIso && {non:'pas isolée', faible:'peu isolée', moyenne:'moyennement isolée', forte:'bien isolée'}[vals.toitIso]].filter(Boolean).join(', ')]);
+  if (vals.plancherIso) L.push(['Sous-sol', vals.plancherIso === 'oui' ? 'isolé' : 'non isolé']);
+  if (vals.vitrage) L.push(['Fenêtres', VITRAGE[vals.vitrage][0]]);
+  if (vals.chauffage) L.push(['Chauffage', HEAT[vals.chauffage][0]]);
+  if (vals.ecs) L.push(['Eau chaude', ECS[vals.ecs]]);
+  if (vals.ventil) L.push(['Ventilation', VENTIL[vals.ventil][0]]);
+  if (vals.personnes) L.push(['Foyer', vals.personnes + ' personne' + (vals.personnes > 1 ? 's' : '')]);
+  return {vals, src, L, n: Object.keys(vals).length};
+})();
+function knownCard(){
+  if (!KN.n) return '';
+  return `<div class="known"><div class="known-h">${ico('check')}<div><b>Déjà connu</b><small>Repris depuis ${KN.src.join(' et ')}. Chaque réponse reste à vérifier.</small></div></div><dl>${KN.L.map(([k,v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>`;
+}
+
+/* ================= Bon à savoir (une info par question) ================= */
+const TIP = {
+  type:'Une maison perd plus de chaleur qu\'un appartement : plus de murs, de toit et de sol en contact avec l\'extérieur.',
+  mitoyen:'Chaque mur partagé avec un voisin chauffé, c\'est un mur qui ne perd presque rien.',
+  lieu:'Un DPE est valable 10 ans. Ceux faits avant juillet 2021 ne sont plus valables.',
+  periode:'Avant 1975, aucune règle d\'isolation : la maison n\'a souvent jamais été isolée d\'origine.',
+  dims:'Le DPE se calcule par m² : on compare des logements de tailles différentes.',
+  murMat:'Un mur en pierre ancien doit respirer : on l\'isole avec des matériaux qui laissent passer la vapeur d\'eau.',
+  murIso:'Les murs représentent 20 à 25 % des pertes d\'une maison non isolée (ADEME).',
+  toitType:'Les combles perdus sont l\'isolation la plus simple et la moins chère au m².',
+  toitIso:'Le toit représente 25 à 30 % des pertes : c\'est le premier poste à vérifier.',
+  plancherType:'Le sol représente 7 à 10 % des pertes d\'une maison non isolée.',
+  plancherIso:'Isoler le plafond d\'un sous-sol se fait sans toucher aux pièces de vie.',
+  vitrage:'Les fenêtres représentent 10 à 15 % des pertes. Un simple vitrage laisse passer environ 3 fois plus de chaleur qu\'un double vitrage récent.',
+  menuis:'Une menuiserie alu ancienne, sans rupture de pont thermique, est plus froide que le PVC ou le bois.',
+  energie:'Depuis le 1er janvier 2026, le DPE compte l\'électricité avec un coefficient de 1,9 au lieu de 2,3 : les logements chauffés à l\'électricité peuvent gagner une classe.',
+  chauffage:'Une vieille chaudière fioul perd environ un tiers de l\'énergie achetée avant de chauffer la maison.',
+  confort:'Baisser le chauffage de 1 °C, c\'est environ 7 % d\'économie sur le chauffage (ADEME).',
+  ecs:'L\'eau chaude est le 2e poste de consommation d\'un logement, après le chauffage.',
+  ventil:'Isoler sans ventiler = humidité et moisissures. Une VMC hygroréglable adapte le débit à l\'humidité.',
+  foyer:'Les plafonds de revenus de MaPrimeRénov\' changent chaque 1er janvier.',
+  client:'Le nom et l\'adresse apparaissent en tête du bilan imprimé.'
+};
+
+/* ================= Maison en direct (se dessine au fil des réponses) ================= */
+const QZ = {mitoyen:'murs', murMat:'murs', murIso:'murs', toitType:'toit', toitIso:'toit', plancherType:'sol', plancherIso:'sol', vitrage:'fen', menuis:'fen', energie:'chauf', chauffage:'chauf', confort:'chauf', ecs:'ecs', ventil:'vent'};
+function liveHouse(q, r){
+  const z = QZ[q && q.id] || '', d = k => z && z !== k ? ' class="dim"' : '';
+  const col = DPE_COL[r.cls];
+  const ink = '#1F5C45', laine = '#f4cf63';
+  const en = ENERGY_OF(S.chauffage);
+  const hic = {fioul:'flame', gaz:'flame', gpl:'flame', elec:'bolt', pac:'fan', bois:'leaf', reseau:'net'}[en] || 'flame';
+  const hcol = {pac:'#1e8a4c', bois:'#1e8a4c', elec:'#d9a400'}[en] || '#e8890c';
+  const icon = (k, x, y, s, c) => `<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[k]}</svg>`;
+  const badge = `<g><rect x="286" y="12" width="62" height="30" rx="15" fill="#fff" stroke="${col}" stroke-width="2"/><circle cx="302" cy="27" r="11" fill="${col}"/><text x="302" y="32" text-anchor="middle" font-family="Archivo,Arial" font-weight="800" font-size="14" fill="#111">${r.cls}</text><text x="331" y="31" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#333">${fmt(r.epM2)}</text></g>`;
+  if (S.type === 'appartement') {
+    const fl = {rdc:3, inter:2, dernier:0}[S.etage] ?? 2;
+    let rows = '';
+    for (let i = 0; i < 4; i++) { const y = 28 + i * 29, me = i === fl; rows += `<rect x="112" y="${y}" width="136" height="29" fill="${me ? '#fff' : '#e7ece9'}" stroke="${me ? ink : '#c7d1cc'}" stroke-width="${me ? 2.5 : 1}"/>${[0,1,2].map(j => `<rect x="${124 + j*42}" y="${y+7}" width="26" height="15" fill="${me ? '#cfe7f3' : '#dfe6e2'}" stroke="${me ? ink : '#c7d1cc'}" stroke-width="1.2"/>`).join('')}`; }
+    return `<svg viewBox="0 0 360 170"><rect width="360" height="170" fill="#f6faf7"/><circle cx="180" cy="90" r="78" fill="${col}" opacity=".13"/><path d="M60 146H300" stroke="#9fb39f" stroke-width="2"/>${rows}<g${d('chauf')}>${icon(hic, 60, 96, 26, hcol)}</g>${badge}</svg>`;
+  }
+  const ti = {non:0, faible:3, moyenne:6, forte:10}[S.toitIso] ?? 4;
+  const wi = {non:0, faible:2, iti:5, ite:5}[S.murIso] ?? 3;
+  const glass = {simple:1, double_ancien:2, double_recent:2, triple:3}[S.vitrage] || 2;
+  const frame = {bois:'#a0703f', pvc:'#ffffff', alu:'#8a949b'}[S.menuiserie] || '#fff';
+  const mit = +S.mitoyen || 0;
+  const neigh = (mit >= 1 ? '<rect x="24" y="72" width="66" height="74" fill="#dfe6e2"/><path d="M14 74L57 46L100 74Z" fill="#cfd8d3"/>' : '') + (mit >= 2 ? '<rect x="270" y="72" width="66" height="74" fill="#dfe6e2"/><path d="M260 74L303 46L346 74Z" fill="#cfd8d3"/>' : '');
+  let floor = '';
+  if (S.plancherType === 'sous_sol') floor = `<rect x="90" y="146" width="180" height="20" fill="#e3e9e5" stroke="#9fb0a6" stroke-width="1.5"/>`;
+  else if (S.plancherType === 'vide_sanitaire') floor = `<rect x="90" y="146" width="180" height="9" fill="#eef2ef" stroke="#9fb0a6" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+  else if (S.plancherType === 'terre_plein') floor = `<rect x="90" y="146" width="180" height="5" fill="#c9d2cc"/>`;
+  if (S.plancherIso === 'oui' && S.plancherType !== 'terre_plein') floor += `<rect x="92" y="147" width="176" height="4" fill="${laine}"/>`;
+  const wallIns = !wi ? '' : S.murIso === 'ite' ? `<rect x="${90 - wi}" y="78" width="${wi}" height="68" fill="${laine}"/><rect x="270" y="78" width="${wi}" height="68" fill="${laine}"/>` : `<rect x="92" y="80" width="${wi}" height="64" fill="${laine}"/><rect x="${268 - wi}" y="80" width="${wi}" height="64" fill="${laine}"/>`;
+  const win = x => { let g = `<rect x="${x}" y="94" width="34" height="30" fill="#cfe7f3" stroke="${frame === '#ffffff' ? ink : frame}" stroke-width="3"/>`; for (let i = 1; i < glass; i++) g += `<rect x="${x + i*3}" y="${94 + i*3}" width="${34 - i*6}" height="${30 - i*6}" fill="none" stroke="#7fb2cc" stroke-width="1"/>`; return g + `<path d="M${x+17} 94v30" stroke="${frame === '#ffffff' ? ink : frame}" stroke-width="2"/>`; };
+  let roof, rIns = '';
+  if (S.toitType === 'terrasse') { roof = `<rect x="84" y="70" width="192" height="8" fill="#8a949b"/>`; if (ti) rIns = `<rect x="84" y="${70 - ti}" width="192" height="${ti}" fill="${laine}"/>`; }
+  else { roof = `<path d="M76 80L180 26L284 80Z" fill="#b0603d" stroke="#7a3a21" stroke-width="2" stroke-linejoin="round"/><path d="M98 78L180 36L262 78Z" fill="#f4efe4"/>`;
+    if (ti) rIns = S.toitType === 'amenages' ? `<path d="M98 78L180 36L262 78" fill="none" stroke="${laine}" stroke-width="${ti}"/>` : `<rect x="98" y="${78 - ti}" width="164" height="${ti}" fill="${laine}"/>`; }
+  const vmc = /^vmc/.test(S.ventil);
+  const vent = vmc ? `<circle cx="218" cy="64" r="7" fill="#fff" stroke="${ink}" stroke-width="1.8"/><path d="M218 60v8M214 64h8" stroke="${ink}" stroke-width="1.4"/><path d="M218 57V40" stroke="#5b7b6b" stroke-width="3"/>` : `<g class="leak" fill="none" stroke="#e4572e" stroke-width="2.4" stroke-linecap="round"><path d="M143 104q10-6 18 0t18 0"/><path d="M253 104q10-6 18 0t18 0"/></g>`;
+  const ecs = S.ecs === 'thermo' ? icon('fan', 232, 120, 18, '#1e8a4c') : S.ecs === 'cumulus' ? `<rect x="236" y="118" width="12" height="24" rx="6" fill="#fff" stroke="${ink}" stroke-width="1.6"/><path d="M242 123v14" stroke="#e4572e" stroke-width="1.6" stroke-dasharray="2 2"/>` : icon('drop', 233, 121, 18, '#2f7fb5');
+  return `<svg viewBox="0 0 360 170"><rect width="360" height="170" fill="#f6faf7"/><circle cx="180" cy="92" r="80" fill="${col}" opacity=".13"/>${neigh}<path d="M0 146H360" stroke="#9fb39f" stroke-width="2"/>
+    <g${d('sol')}>${floor}</g>
+    <g${d('murs')}><rect x="90" y="78" width="180" height="68" fill="#fff" stroke="${ink}" stroke-width="2.5"/>${wallIns}</g>
+    <g${d('fen')}>${win(108)}${win(218)}</g>
+    <rect x="166" y="106" width="24" height="40" rx="2" fill="${ink}"/>
+    <g${d('toit')}>${roof}${rIns}</g>
+    <g${d('vent')}>${vent}</g>
+    <g${d('chauf')}><circle cx="122" cy="135" r="9" fill="#fff" stroke="${hcol}" stroke-width="1.5"/>${icon(hic, 114, 127, 16, hcol)}</g>
+    <g${d('ecs')}>${ecs}</g>
+    ${badge}</svg>`;
+}
+
 /* ================= état de navigation ================= */
 S._energie = ENERGY_OF(S.chauffage);
 let mode = 'intro'; // intro | q | calc | report
@@ -555,6 +716,7 @@ function updatePill(){
   const lt = $('pillLt');
   lt.textContent = r.cls; lt.style.background = DPE_COL[r.cls];
   $('pillKwh').textContent = fmt(r.epM2);
+  const lh = $('lh'); if (lh && mode === 'q') { const q = visible()[qi]; lh.innerHTML = liveHouse(q, r); }
   if (lastCls && lastCls !== r.cls) { lt.classList.remove('pop'); void lt.offsetWidth; lt.classList.add('pop'); }
   lastCls = r.cls;
 }
@@ -583,12 +745,15 @@ function intro(){
       <div><b>Les équipements</b>Chauffage, eau chaude, ventilation.</div>
       <div><b>Le bilan</b>Étiquette, diagnostic, plan de travaux, aides et reste à charge.</div>
     </div>
+    ${knownCard()}
     <div class="actions">
-      <button class="btn primary" style="flex:0 1 auto" id="start">Commencer une simulation</button>
+      <button class="btn primary" style="flex:0 1 auto" id="start">${KN.n ? 'Commencer avec ces infos' : 'Commencer une simulation'}</button>${KN.n ? '<button class="btn" id="startBlank">Partir de zéro</button>' : ''}
       <button class="btn" id="demo">Voir un exemple de bilan</button>
     </div>
   </section>`;
-  $('start').onclick = () => { S = Object.assign(JSON.parse(JSON.stringify(EXAMPLE)), {cp:'', rfr:'', client:'', adresse:''}); S._energie = ENERGY_OF(S.chauffage); isExample = false; qi = 0; dir = 1; mode = 'q'; render(); };
+  const go = (withKnown) => { S = Object.assign(JSON.parse(JSON.stringify(EXAMPLE)), {cp:'', rfr:'', client:'', adresse:''}, withKnown ? KN.vals : {}); S._energie = ENERGY_OF(S.chauffage); S._known = withKnown ? Object.keys(KN.vals) : []; isExample = false; qi = 0; dir = 1; mode = 'q'; render(); };
+  $('start').onclick = () => go(true);
+  if ($('startBlank')) $('startBlank').onclick = () => go(false);
   $('demo').onclick = () => { S = JSON.parse(JSON.stringify(EXAMPLE)); S._energie = ENERGY_OF(S.chauffage); isExample = true; mode = 'report'; render(); };
 }
 
@@ -615,7 +780,8 @@ function question(){
     const opts = q.opts ? q.opts(S) : q.options;
     body = `<div class="tiles${q.c2 ? ' c2' : ''}">${opts.map(([k,l,h,ic]) => `<button type="button" class="tile${ic ? '' : ' noic'}" data-tile="${q.key}" data-v="${k}" aria-pressed="${String(S[q.key]) === k}">${ic ? `<span class="ic">${ico(ic)}</span>` : ''}<b>${l}</b>${h ? `<small>${h}</small>` : ''}</button>`).join('')}</div>`;
   } else body = `<div class="form">${q.fields.map(fieldHTML).join('')}</div>`;
-  $('view').innerHTML = `<section class="q ${dir > 0 ? 'in' : 'back'}"><div><span class="eyebrow">Question ${qi + 1} sur ${vis.length}</span><h2>${q.title}</h2>${q.sub ? `<p class="sub">${q.sub}</p>` : ''}</div>${body}</section>`;
+  const dejaVu = (S._known || []).some(k => k === q.key || (q.fields || []).some(f => f.key === k) || (q.key === '_energie' && k === 'chauffage'));
+  $('view').innerHTML = `<section class="q ${dir > 0 ? 'in' : 'back'}"><div class="lh" id="lh" aria-hidden="true">${liveHouse(q, simulate(S))}</div><div><span class="eyebrow">Question ${qi + 1} sur ${vis.length}</span>${dejaVu ? `<span class="known-tag">${ico('check')}Déjà connu, vérifie et continue</span>` : ''}<h2>${q.title}</h2>${q.sub ? `<p class="sub">${q.sub}</p>` : ''}</div>${body}${TIP[q.id] ? `<p class="tip"><b>Bon à savoir</b>${TIP[q.id]}</p>` : ''}</section>`;
   const last = qi === vis.length - 1;
   const ok = !q.valid || q.valid(S);
   $('bottomIn').innerHTML = `<button class="btn" id="prev">Retour</button><button class="btn primary" id="next" ${ok ? '' : 'disabled'}>${last ? 'Calculer le bilan' : 'Continuer'}</button>`;

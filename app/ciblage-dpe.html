@@ -19,12 +19,6 @@
   --f-data:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
   color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0f151b; --surface:#17202a; --ink:#e7edf3; --muted:#9aa8b6; --line:#2a3644;
-  --accent:#5aa6dc; --accent-ink:#0b1219; --soft:#1c2c3b; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0f151b; --surface:#17202a; --ink:#e7edf3; --muted:#9aa8b6; --line:#2a3644;
-  --accent:#5aa6dc; --accent-ink:#0b1219; --soft:#1c2c3b; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0}
@@ -101,6 +95,61 @@ dd{margin:0;overflow-wrap:anywhere}
   .sides{grid-template-columns:1fr 1fr}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Synthèse imprimable */
+.synth-btn{margin-top:2px;justify-self:start;border-color:#1F5C45;color:#1F5C45;font-size:14px}
+body.synth-open{overflow:hidden}
+#synth{position:fixed;inset:0;z-index:5000;background:#eef2ef;overflow:auto;padding:12px max(12px,env(safe-area-inset-left,0px)) 40px}
+#synth .sbar-top{max-width:820px;margin:0 auto 10px;display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:2;background:#eef2ef;padding:6px 0}
+#synth .sbar-top .primary{background:#1F5C45;border-color:#1F5C45;color:#fff}
+#synth .btnlink{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-weight:600;color:#1F5C45;text-decoration:none;background:#fff}
+#synth .sheet{max-width:820px;margin:0 auto;background:#fff;color:#17212b;border-radius:12px;box-shadow:0 6px 30px rgba(0,0,0,.08);padding:26px 28px;display:grid;gap:16px}
+#synth .shead{display:flex;gap:18px;align-items:center;border-bottom:3px solid #7DC242;padding-bottom:14px}
+#synth .slogo{width:150px;height:auto;flex:none}
+#synth .shead h2{font-size:26px;line-height:1.1}
+#synth .shead p{margin:2px 0 0;color:#5b6876}
+#synth .sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+#synth .scale{display:grid;gap:3px}
+#synth .sbar{height:22px;border-radius:3px;display:flex;align-items:center;justify-content:space-between;padding:0 8px;color:#111;opacity:.4;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#synth .sbar.on{opacity:1;height:30px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.4)}
+#synth .sbar b{font:700 15px var(--f-display)}
+#synth .sbar span{font:600 12px var(--f-data);padding-right:12px}
+#synth .k{font:12px var(--f-data);color:#5b6876;margin:4px 0 0}
+#synth .hook{background:#e3f1ec;color:#145247;border-radius:8px;padding:12px 14px;font-weight:600;line-height:1.4}
+#synth .photos{display:grid;grid-template-columns:360px minmax(0,1fr);gap:12px}
+#synth .aerial{position:relative;overflow:hidden;border-radius:10px;background:#d9e1db;max-width:100%}
+#synth .tiles{position:absolute;width:768px;height:768px}
+#synth .tiles img{position:absolute;width:256px;height:256px;display:block}
+#synth .tiles svg{position:absolute;left:0;top:0}
+#synth .cap{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.9);border-radius:6px;padding:2px 8px;font-size:11.5px;font-weight:600;color:#1F5C45}
+#synth .street{position:relative;border-radius:10px;overflow:hidden;background:#d9e1db;min-height:250px}
+#synth .street iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#synth .svlink{position:absolute;right:8px;bottom:8px;background:#1F5C45;color:#fff;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:600;text-decoration:none}
+#synth .noimg{display:grid;place-items:center;height:100%;min-height:250px;color:#5b6876}
+#synth .cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px}
+#synth h3{font-size:17px;color:#1F5C45;margin-bottom:6px}
+#synth dl{font-size:13.5px}
+#synth .gest{margin-top:6px;background:#f5f7f4;border-radius:8px;padding:10px 12px;font-size:13.5px}
+#synth .gdl{margin:0 0 6px}
+#synth .gest a,#synth p a{color:#1F5C45;font-weight:600}
+#synth .muted{color:#5b6876}
+#synth p{margin:0 0 6px;font-size:13.5px}
+#synth .sfoot{font-size:11px;color:#5b6876;border-top:1px solid #d9dfe5;padding-top:8px}
+@media (max-width:720px){
+  #synth .sheet{padding:18px 16px}
+  #synth .sgrid,#synth .cols,#synth .photos{grid-template-columns:minmax(0,1fr)}
+  #synth .aerial{width:100%!important}
+  #synth .shead{flex-direction:column;align-items:flex-start;gap:8px}
+}
+@media print{
+  body.synth-open > .wrap{display:none!important}
+  body.synth-open #synth{position:static;background:#fff;padding:0;overflow:visible}
+  #synth .sheet{box-shadow:none;border-radius:0;padding:0;max-width:none}
+  #synth .photos{grid-template-columns:360px minmax(0,1fr)}
+  #synth .sgrid{grid-template-columns:1fr 1fr}
+  #synth .cols{grid-template-columns:1.1fr 1fr}
+  #synth .tiles img,#synth .hook,#synth .gest{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{size:A4;margin:12mm}
+}
 </style>
 </head>
 <body>
@@ -434,7 +483,9 @@ function card(x){
     </dl>
     ${p.out.length ? `<div><span class="label">À proposer</span><ul class="pitch">${p.out.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
     ${p.warns.map(w => `<div class="warn">${esc(w)}</div>`).join('')}
+    <button type="button" class="synth-btn noprint">Synthèse imprimable du logement</button>
     <div class="visit" role="group" aria-label="Statut de visite"></div>`;
+  el.querySelector('.synth-btn').onclick = () => openSynth(x);
   const vg = el.querySelector('.visit');
   VISITS.forEach(([k, lab]) => {
     const btn = document.createElement('button');
@@ -455,6 +506,107 @@ function renderTour(){
   if (!pair.children.length) pair.innerHTML = '<p class="empty">Aucune adresse ciblée de ce côté.</p>';
   const nSales = s.list.filter(x => dvf[x.b.batiment_groupe_id]).length;
   $('tourMeta').textContent = `${s.list.length} adresses · ${CLASSES.filter(c => s.counts[c]).map(c => c + ' ×' + s.counts[c]).join(' · ')} · ${nSales} avec une vente DVF`;
+}
+
+
+/* ---------- Synthèse imprimable d'un logement ---------- */
+// Vue du dessus : photos aériennes IGN (Géoplateforme, libres) + contour du bâtiment
+// Vue de la rue : Google Street View (lien et aperçu)
+// Propriétaire personne morale : coordonnées du siège et dirigeants via l'API Recherche d'entreprises (data.gouv)
+const LOGO = '<svg class="slogo" viewBox="0 0 580 262" role="img" aria-label="Groupe Elevance"><path d="M20 244V102L125 20l106 84" fill="none" stroke="#1F5C45" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 188l49-40 49 40" fill="none" stroke="#7DC242" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 228l49-40 49 40" fill="none" stroke="#F5C9A0" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><text x="278" y="112" font-family="Arial,sans-serif" font-weight="600" font-size="34" letter-spacing="15" fill="#3D4147">GROUPE</text><text x="275" y="166" font-family="Arial,sans-serif" font-weight="700" font-size="54.5" fill="#1F5C45">ELEVANCE</text><text x="278" y="198" font-family="Arial,sans-serif" font-weight="600" font-size="15" letter-spacing="2.2" fill="#3D4147">HABITAT • ÉNERGIE • CONFORT</text></svg>';
+function ringsLL(g){
+  try {
+    if (typeof g === 'string') g = JSON.parse(g);
+    const polys = g.type === 'MultiPolygon' ? g.coordinates : [g.coordinates];
+    return polys.map(p => p[0].map(([x, y]) => (Math.abs(x) <= 180 && Math.abs(y) <= 90) ? [y, x] : (([lo, la]) => [la, lo])(proj4('EPSG:2154', 'EPSG:4326', [x, y]))));
+  } catch(e) { return []; }
+}
+const TZ = 19;
+const tileXY = ([lat, lon]) => { const n = 2 ** TZ, r = lat * Math.PI / 180; return [(lon + 180) / 360 * n, (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n]; };
+function aerialHTML(x){
+  if (!x.ll) return '<div class="noimg">Position inconnue</div>';
+  const W = 360, H = 250, [tx, ty] = tileXY(x.ll), cx = Math.floor(tx), cy = Math.floor(ty);
+  const left = W / 2 - (256 + (tx - cx) * 256), top = H / 2 - (256 + (ty - cy) * 256);
+  let tiles = '';
+  for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++)
+    tiles += `<img alt="" src="https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=${TZ}&TILEROW=${cy + j}&TILECOL=${cx + i}&FORMAT=image/jpeg" style="left:${(i + 1) * 256}px;top:${(j + 1) * 256}px">`;
+  const polys = ringsLL(x.b.geom_groupe).map(r => r.map(ll => { const [a, b] = tileXY(ll); return `${((a - cx + 1) * 256).toFixed(1)},${((b - cy + 1) * 256).toFixed(1)}`; }).join(' '));
+  const svg = `<svg width="768" height="768" viewBox="0 0 768 768">${polys.map(p => `<polygon points="${p}" fill="rgba(125,194,66,.18)" stroke="#7DC242" stroke-width="3"/>`).join('')}</svg>`;
+  return `<div class="aerial" style="width:${W}px;height:${H}px"><div class="tiles" style="left:${left}px;top:${top}px">${tiles}${svg}</div><span class="cap">Vue du dessus · IGN</span></div>`;
+}
+const listOf = v => { if (!v) return []; if (Array.isArray(v)) return v; const s = String(v).trim(); if (s.startsWith('[')) { try { return JSON.parse(s); } catch(e) {} } return s.split(/\s*[;|]\s*/); };
+function ownerHTML(b){
+  const morales = listOf(b.l_denomination_proprietaire).filter(Boolean);
+  const copro = (b.nb_log && b.nb_log > 2) || /immeuble|appartement|collectif/i.test(String(b.type_batiment_dpe || ''));
+  let h = '';
+  if (morales.length) h += `<p><b>Propriétaire personne morale :</b> ${morales.map(esc).join(', ')}</p><div class="gest" data-owner="${esc(morales[0])}"><span class="muted">Recherche du gestionnaire…</span></div>`;
+  if (copro) h += `<p><b>Logement collectif${b.nb_log ? ' (' + b.nb_log + ' logements)' : ''}</b> : le syndic de copropriété est indiqué dans l'<a href="https://www.registre-coproprietes.gouv.fr/" target="_blank" rel="noopener">annuaire officiel des copropriétés</a>.</p>`;
+  if (!h) h = '<p class="muted">Propriétaire particulier : ses coordonnées ne sont pas publiques. Porte-à-porte ou courrier « À l\'attention du propriétaire ».</p>';
+  return h;
+}
+async function fillGestionnaire(box, adr){
+  const el = box.querySelector('.gest'); if (!el) return;
+  const nom = el.dataset.owner;
+  try {
+    const r = await fetch(`https://recherche-entreprises.api.gouv.fr/search?q=${encodeURIComponent(nom)}&per_page=1`, {headers: {Accept: 'application/json'}});
+    if (!r.ok) throw new Error(r.status);
+    const e = ((await r.json()).results || [])[0];
+    if (!e) { el.innerHTML = `<span class="muted">Pas trouvé dans le registre des entreprises.</span> <a class="noprint" target="_blank" rel="noopener" href="https://annuaire-entreprises.data.gouv.fr/rechercher?terme=${encodeURIComponent(nom)}">Chercher à la main</a>`; return; }
+    const dir = (e.dirigeants || []).slice(0, 3).map(d => d.type_dirigeant === 'personne_morale' || d.denomination ? `${esc(d.denomination || '')}${d.qualite ? ' (' + esc(d.qualite) + ')' : ''}` : `${esc([d.prenoms, d.nom].filter(Boolean).join(' '))}${d.qualite ? ' (' + esc(d.qualite) + ')' : ''}`).filter(Boolean);
+    const s = e.siege || {};
+    el.innerHTML = `<dl class="gdl"><dt>Gestionnaire</dt><dd><b>${esc(e.nom_complet || nom)}</b> · SIREN ${esc(e.siren)}</dd>
+      ${s.adresse ? `<dt>Siège</dt><dd>${esc(s.adresse)}</dd>` : ''}
+      ${dir.length ? `<dt>Dirigeants</dt><dd>${dir.join(', ')}</dd>` : ''}</dl>
+      <a class="noprint" target="_blank" rel="noopener" href="https://annuaire-entreprises.data.gouv.fr/entreprise/${encodeURIComponent(e.siren)}">Fiche complète (téléphone, site…)</a>`;
+  } catch(err) { el.innerHTML = `<span class="muted">Registre des entreprises injoignable.</span> <a class="noprint" target="_blank" rel="noopener" href="https://annuaire-entreprises.data.gouv.fr/rechercher?terme=${encodeURIComponent(nom)}">Chercher le gestionnaire</a>`; }
+}
+function openSynth(x){
+  const b = x.b, sale = dvf[b.batiment_groupe_id], p = pitch(b, sale), c = b.classe_bilan_dpe || '?';
+  const adr = `${x.a.num ?? ''}${x.a.suf} ${x.a.rue}`.trim(), ville = commune ? commune.nom : '';
+  const cp = commune && commune.codesPostaux ? commune.codesPostaux[0] : '';
+  const sv = x.ll ? `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${x.ll[0]},${x.ll[1]}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(adr + ' ' + ville)}`;
+  const chauff = [b.type_energie_chauffage, b.type_generateur_chauffage, b.type_generateur_chauffage_anciennete].filter(Boolean).join(' · ');
+  const vente = sale && sale.date_mutation ? `${new Date(sale.date_mutation).toLocaleDateString('fr-FR')} · ${fmt(sale.valeur_fonciere, '€')}${sale.prix_m2_local ? ' · ' + fmt(sale.prix_m2_local, '€/m²') : ''}` : 'Aucune vente connue depuis 2014';
+  const scale = CLASSES.map((l, i) => `<div class="sbar${l === c ? ' on' : ''}" style="width:${40 + i * 9}%;background:${COLORS[l]}"><b>${l}</b>${l === c && b.conso_5_usages_ep_m2 ? `<span>${fmt(b.conso_5_usages_ep_m2)} kWh/m²/an</span>` : ''}</div>`).join('');
+  const simu = `simulateur-dpe.html?adresse=${encodeURIComponent(adr)}&ville=${encodeURIComponent(ville)}${cp ? '&cp=' + cp : ''}${year(b) ? '&annee=' + year(b) : ''}`;
+  const box = document.createElement('div');
+  box.id = 'synth'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Synthèse du logement');
+  box.innerHTML = `<div class="sbar-top noprint"><button type="button" id="sPrint" class="primary">Imprimer / PDF</button><a class="btnlink" href="${esc(simu)}">Simuler le DPE</a><button type="button" id="sClose">Fermer</button></div>
+  <article class="sheet">
+    <header class="shead">${LOGO}<div><span class="label">Synthèse du logement · ${new Date().toLocaleDateString('fr-FR')}</span><h2>${esc(adr)}</h2><p>${esc([cp, ville].filter(Boolean).join(' '))}</p></div></header>
+    <div class="sgrid">
+      <div class="scale">${scale}<p class="k">GES ${fmt(b.emission_ges_5_usages_m2, 'kgCO₂/m²/an')}${b.date_reception_dpe ? ' · DPE du ' + new Date(b.date_reception_dpe).toLocaleDateString('fr-FR') : ''}</p></div>
+      ${p.hook ? `<div class="hook">${esc(p.hook)}</div>` : ''}
+    </div>
+    <div class="photos">${aerialHTML(x)}
+      <div class="street">${x.ll ? `<iframe title="Vue de la rue" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?layer=c&cbll=${x.ll[0]},${x.ll[1]}&cbp=11,0,0,0,0&output=svembed"></iframe>` : '<div class="noimg">Vue de la rue indisponible</div>'}<span class="cap">Vue de la rue · Google</span><a class="noprint svlink" target="_blank" rel="noopener" href="${sv}">Ouvrir la vue de la rue</a></div>
+    </div>
+    <div class="cols">
+      <section><h3>Le logement</h3><dl>
+        <dt>Construit</dt><dd>${fmt(year(b))}${b.nb_niveau ? ' · ' + b.nb_niveau + ' niveau(x)' : ''}${b.surface_emprise_sol ? ' · emprise ' + Math.round(b.surface_emprise_sol) + ' m²' : ''}</dd>
+        <dt>Chauffage</dt><dd>${chauff ? esc(chauff) : '—'}</dd>
+        <dt>Eau chaude</dt><dd>${fmt(b.type_generateur_ecs)}</dd>
+        <dt>Murs</dt><dd>${fmt(b.mat_mur_txt || b.materiaux_structure_mur_exterieur)}${b.type_isolation_mur_exterieur ? ' · ' + esc(b.type_isolation_mur_exterieur) : ''}</dd>
+        <dt>Toiture</dt><dd>${fmt(b.mat_toit_txt)}${b.type_isolation_plancher_haut ? ' · ' + esc(b.type_isolation_plancher_haut) : ''}</dd>
+        <dt>Fenêtres</dt><dd>${[b.type_materiaux_menuiserie, b.type_vitrage].filter(Boolean).map(esc).join(' · ') || '—'}</dd>
+        <dt>Ventilation</dt><dd>${fmt(b.type_ventilation)}</dd>
+        <dt>Dernière vente</dt><dd>${vente}</dd></dl></section>
+      <section><h3>À proposer</h3>${p.out.length ? `<ul class="pitch">${p.out.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : '<p class="muted">Rien de flagrant dans les données : à voir sur place.</p>'}
+        ${p.warns.filter(w => !/^Propriétaire/.test(w)).map(w => `<div class="warn">${esc(w)}</div>`).join('')}
+        <h3 style="margin-top:12px">Propriétaire</h3>${ownerHTML(b)}</section>
+    </div>
+    <footer class="sfoot">Sources : BDNB / Go-Rénove (CSTB), DPE de l'ADEME, ventes DVF, photo aérienne IGN, Google Street View. Données publiques à vérifier sur place. Document de prospection Groupe Elevance.</footer>
+  </article>`;
+  document.body.appendChild(box); document.body.classList.add('synth-open');
+  const close = () => { box.remove(); document.body.classList.remove('synth-open'); };
+  box.querySelector('#sClose').onclick = close;
+  box.querySelector('#sPrint').onclick = () => {
+    try { fetch('/api/journal', {method: 'POST', credentials: 'same-origin', keepalive: true, headers: {'Content-Type': 'application/json'}, body: JSON.stringify({action: 'pdf', detail: 'Synthèse DPE · ' + adr})}).catch(() => {}); } catch(e) {}
+    window.print();
+  };
+  document.addEventListener('keydown', function k(e){ if (e.key === 'Escape') { close(); document.removeEventListener('keydown', k); } });
+  scrollTo(0, 0);
+  fillGestionnaire(box, adr);
 }
 
 /* ---------- export ---------- */

@@ -73,6 +73,12 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS auto_vus (cle TEXT PRIMARY KEY, cree_le TEXT)`,
   `CREATE INDEX IF NOT EXISTS ev_vendeur ON events(vendeur_email)`,
   `CREATE INDEX IF NOT EXISTS sub_email ON subs(email)`,
+  // Journal d'activité : ce que chacun fait dans l'appli (pages, outils ouverts, PDF…), avec l'heure
+  `CREATE TABLE IF NOT EXISTS journal (id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT, nom TEXT, action TEXT NOT NULL, detail TEXT, appareil TEXT, cree_le TEXT)`,
+  `CREATE INDEX IF NOT EXISTS journal_date ON journal(cree_le)`,
+  // Contrôle dossier : checklist des pièces cochée par le vendeur avant de remettre le dossier à Florence
+  `CREATE TABLE IF NOT EXISTS controles (id INTEGER PRIMARY KEY AUTOINCREMENT, client TEXT, devis TEXT, produits TEXT, montant TEXT, paiement TEXT, organisme TEXT, couple INTEGER, pv INTEGER, docs TEXT, manquants TEXT, statut TEXT, note TEXT, vendeur_email TEXT, vendeur_nom TEXT, cree_le TEXT, maj_le TEXT, remis_le TEXT, remis_par TEXT)`,
+  `CREATE INDEX IF NOT EXISTS controles_vendeur ON controles(vendeur_email)`,
 ];
 let schemaOk = false;
 async function ensureSchema(db) {
@@ -473,6 +479,91 @@ const routes = {
     return json({ stats: r ? JSON.parse(r.valeur) : null });
   },
 
+  /* ---------- Journal d'activité ---------- */
+  "POST /api/journal": async ({ req, env, me }) => {
+    const b = await readBody(req);
+    const action = clean(b.action, 40);
+    if (!action) return err("Action manquante.");
+    // Pas deux fois la même ligne en moins d'une minute (double clic, rechargement)
+    const det = clean(b.detail, 200);
+    const dernier = await env.DB.prepare("SELECT id FROM journal WHERE email = ? AND action = ? AND COALESCE(detail,'') = ? AND cree_le > ?")
+      .bind(me.email, action, det || "", new Date(Date.now() - 60e3).toISOString().replace("T", " ").slice(0, 19)).first();
+    if (dernier) return json({ ok: true, doublon: true });
+    await env.DB.prepare("INSERT INTO journal (email, nom, action, detail, appareil, cree_le) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind(me.email, me.nom, action, det, clean(b.appareil, 30) || me.appareil || null, nowSQL()).run();
+    return json({ ok: true });
+  },
+  "GET /api/journal": async ({ url, env, me }) => {
+    if (me.role !== "admin") return err("Réservé à la direction.", 403);
+    const de = clean(url.searchParams.get("de"), 19), a = clean(url.searchParams.get("a"), 19);
+    if (!de || !a) return err("Période manquante.");
+    const [j, ev, ch, co] = await Promise.all([
+      env.DB.prepare("SELECT email, nom, action, detail, appareil, cree_le FROM journal WHERE cree_le >= ? AND cree_le < ? ORDER BY cree_le LIMIT 3000").bind(de, a).all(),
+      env.DB.prepare("SELECT auteur_email AS email, auteur_nom AS nom, type, client, cree_le FROM events WHERE source IS NULL AND auteur_email IS NOT NULL AND cree_le >= ? AND cree_le < ? ORDER BY cree_le").bind(de, a).all(),
+      env.DB.prepare("SELECT email, nom, type, cree_le FROM chat WHERE cree_le >= ? AND cree_le < ? ORDER BY cree_le").bind(de, a).all(),
+      env.DB.prepare("SELECT email, nom, appareil, cree_le FROM sessions WHERE cree_le >= ? AND cree_le < ? ORDER BY cree_le").bind(de, a).all(),
+    ]);
+    return json({ journal: j.results, declarations: ev.results, chat: ch.results, connexions: co.results });
+  },
+
+  // Prix de la bibliothèque OBAT (copiés depuis OBAT par la direction) : lus par les outils (étude solaire…)
+  "GET /api/prix": async ({ env }) => {
+    const r = await env.DB.prepare("SELECT valeur FROM config WHERE cle = 'prix_obat'").first();
+    if (!r) return json({ items: [], maj: null });
+    try { return json(JSON.parse(r.valeur)); } catch { return json({ items: [], maj: null }); }
+  },
+  "POST /api/prix": async ({ req, env, me }) => {
+    if (me.role !== "admin") return err("Réservé à la direction.", 403);
+    const b = await readBody(req);
+    if (!Array.isArray(b.items) || !b.items.length) return err("Aucun article reçu.");
+    const items = b.items.slice(0, 1500).map((x) => ({ n: clean(x.n, 400) || "", f: clean(x.f, 160) || "", p: Math.max(0, Number(x.p) || 0), u: clean(x.u, 8) || "", d: !!x.d })).filter((x) => x.n);
+    const data = { items, maj: nowSQL(), par: me.nom };
+    await env.DB.prepare("INSERT INTO config (cle, valeur) VALUES ('prix_obat', ?) ON CONFLICT(cle) DO UPDATE SET valeur = excluded.valeur").bind(JSON.stringify(data)).run();
+    return json({ ok: true, n: items.length, maj: data.maj });
+  },
+  // Contrôle dossier (sans IA) : le vendeur voit les siens, la direction et la pose voient tout
+  "GET /api/controles": async ({ env, me }) => {
+    const tous = ["admin", "pose"].includes(me.role);
+    const r = tous
+      ? await env.DB.prepare("SELECT * FROM controles ORDER BY maj_le DESC LIMIT 300").all()
+      : await env.DB.prepare("SELECT * FROM controles WHERE vendeur_email = ? ORDER BY maj_le DESC LIMIT 200").bind(me.email).all();
+    const pj = (v, d) => { try { return JSON.parse(v) ?? d; } catch { return d; } };
+    return json({ controles: r.results.map((c) => ({ ...c, docs: pj(c.docs, {}), manquants: pj(c.manquants, []) })) });
+  },
+  "POST /api/controles": async ({ req, env, me }) => {
+    const b = await readBody(req);
+    const id = Math.max(0, parseInt(b.id, 10) || 0);
+    const dir = ["admin", "pose"].includes(me.role);
+    if (!dir && !["vendeur", "apporteur"].includes(me.role)) return err("Accès réservé à l'équipe.", 403);
+    let ex = null;
+    if (id) {
+      ex = await env.DB.prepare("SELECT * FROM controles WHERE id = ?").bind(id).first();
+      if (!ex) return err("Contrôle introuvable.", 404);
+      if (!dir && ex.vendeur_email !== me.email) return err("Ce dossier n'est pas à toi.", 403);
+    }
+    if (b.statut === "remis") {
+      if (!dir) return err("Réservé à la direction.", 403);
+      if (!ex) return err("Contrôle introuvable.", 404);
+      await env.DB.prepare("UPDATE controles SET statut = 'remis', remis_le = ?, remis_par = ?, maj_le = ? WHERE id = ?").bind(nowSQL(), me.nom, nowSQL(), id).run();
+      return json({ ok: true, id });
+    }
+    const client = clean(b.client, 120);
+    if (!client) return err("Nom du client manquant.");
+    const manq = Array.isArray(b.manquants) ? b.manquants.slice(0, 30).map((x) => clean(x, 120)).filter(Boolean) : [];
+    const docs = {};
+    if (b.docs && typeof b.docs === "object") for (const [k, v] of Object.entries(b.docs).slice(0, 40)) { const kk = clean(k, 40); if (kk) docs[kk] = !!v; }
+    const statut = manq.length ? "a_completer" : "pret";
+    const paie = ["comptant", "financement", "rac"].includes(b.paiement) ? b.paiement : null;
+    const vals = [client, clean(b.devis, 40), clean(b.produits, 200), clean(b.montant, 30), paie, clean(b.organisme, 60), b.couple ? 1 : 0, b.pv ? 1 : 0, JSON.stringify(docs), JSON.stringify(manq), statut, clean(b.note, 500), nowSQL()];
+    if (ex) {
+      await env.DB.prepare("UPDATE controles SET client = ?, devis = ?, produits = ?, montant = ?, paiement = ?, organisme = ?, couple = ?, pv = ?, docs = ?, manquants = ?, statut = ?, note = ?, maj_le = ? WHERE id = ?").bind(...vals, id).run();
+      return json({ ok: true, id, statut });
+    }
+    const r = await env.DB.prepare("INSERT INTO controles (client, devis, produits, montant, paiement, organisme, couple, pv, docs, manquants, statut, note, maj_le, vendeur_email, vendeur_nom, cree_le) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+      .bind(...vals, me.email, me.nom, nowSQL()).run();
+    return json({ ok: true, id: r.meta.last_row_id, statut });
+  },
+
   "GET /api/coach": async ({ env, me }) => {
     if (!COACH.includes(me.email)) return err("Réservé à Tristan.", 403);
     const r = await env.DB.prepare("SELECT valeur FROM config WHERE cle = 'stats'").first();
@@ -621,6 +712,16 @@ export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (ICONES[url.pathname]) return new Response(Uint8Array.from(atob(ICONES[url.pathname]), (c) => c.charCodeAt(0)), { headers: { "Content-Type": "image/png", "Cache-Control": "public, max-age=86400" } });
+    // Brief du lundi (brief.json, brief-du-lundi.pdf, brief-01.jpg…) : réservé aux personnes connectées à l'appli
+    if (url.pathname === "/brief.json" || url.pathname.startsWith("/brief-")) {
+      if (!env.DB) return new Response("Base de données non reliée.", { status: 503 });
+      await ensureSchema(env.DB);
+      const me = await getSession(req, env);
+      if (!me || !actif(me)) return new Response("Connecte-toi d'abord à l'appli Groupe Elevance.", { status: 401, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+      const r = await env.ASSETS.fetch(req);
+      const h = new Headers(r.headers); h.set("Cache-Control", "private, no-cache");
+      return new Response(r.body, { status: r.status, headers: h });
+    }
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(req);
     try {
       if (url.pathname === "/api/pvgis") return await pvgis(url);
