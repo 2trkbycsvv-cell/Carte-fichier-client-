@@ -12,3 +12,7 @@ run_worker_first = ["/brief.json", "/brief-*", "/elevance-*"]
 binding = "DB"
 database_name = "dcrf"
 database_id = "d0c78f26-fd79-4fe4-ba4a-85418121b9c3"
+
+# Rappels du matin : du lundi au vendredi à 8h30 heure de Paris (heure d'hiver et d'été)
+[triggers]
+crons = ["30 6 * * 1-5", "30 7 * * 1-5"]

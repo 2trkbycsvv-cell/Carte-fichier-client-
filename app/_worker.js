@@ -79,6 +79,8 @@ const SCHEMA = [
   // Contrôle dossier : checklist des pièces cochée par le vendeur avant de remettre le dossier à Florence
   `CREATE TABLE IF NOT EXISTS controles (id INTEGER PRIMARY KEY AUTOINCREMENT, client TEXT, devis TEXT, produits TEXT, montant TEXT, paiement TEXT, organisme TEXT, couple INTEGER, pv INTEGER, docs TEXT, manquants TEXT, statut TEXT, note TEXT, vendeur_email TEXT, vendeur_nom TEXT, cree_le TEXT, maj_le TEXT, remis_le TEXT, remis_par TEXT)`,
   `CREATE INDEX IF NOT EXISTS controles_vendeur ON controles(vendeur_email)`,
+  // Rappels du matin envoyés (historique 90 jours)
+  `CREATE TABLE IF NOT EXISTS rappels (id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT, nom TEXT, titre TEXT, corps TEXT, appareils INTEGER, auto INTEGER, cree_le TEXT)`,
 ];
 let schemaOk = false;
 async function ensureSchema(db) {
@@ -89,6 +91,8 @@ async function ensureSchema(db) {
   for (const [c, def] of [["source", "TEXT"], ["vendeurs", "TEXT"]]) {
     if (!cols.includes(c)) { try { await db.prepare(`ALTER TABLE events ADD COLUMN ${c} ${def}`).run(); } catch (e) {} }
   }
+  const ucols = (await db.prepare("PRAGMA table_info(users)").all()).results.map((c) => c.name);
+  if (!ucols.includes("rappel_notif")) { try { await db.prepare("ALTER TABLE users ADD COLUMN rappel_notif INTEGER NOT NULL DEFAULT 1").run(); } catch (e) {} }
   await db.batch(DIRECTION.map(([e, n, r]) => db.prepare("INSERT OR IGNORE INTO users (email, nom, role, cree_le) VALUES (?, ?, ?, ?)").bind(e, n, r, nowSQL())));
   schemaOk = true;
 }
@@ -108,7 +112,7 @@ async function getSession(req, env) {
   const tok = cookieOf(req, COOKIE);
   if (!tok) return null;
   const row = await env.DB.prepare(
-    `SELECT s.id, s.statut, s.appareil, s.vu_le AS s_vu, u.email, u.nom, u.role, u.chat_notif, u.vu_le
+    `SELECT s.id, s.statut, s.appareil, s.vu_le AS s_vu, u.email, u.nom, u.role, u.chat_notif, u.rappel_notif, u.vu_le
      FROM sessions s JOIN users u ON u.email = s.email WHERE s.token = ?`).bind(await sha256hex(tok)).first();
   if (!row) return null;
   const t = Date.now();
@@ -314,7 +318,7 @@ const routes = {
   },
 
   "GET /api/moi": async ({ env, me }) => {
-    const base = { email: me.email, nom: me.nom, role: me.role, connexion: me.statut, chat_notif: me.chat_notif };
+    const base = { email: me.email, nom: me.nom, role: me.role, connexion: me.statut, chat_notif: me.chat_notif, rappel_notif: me.rappel_notif };
     if (!actif(me)) return json(base);
     const [eq, ap, ch, keys] = await Promise.all([
       env.DB.prepare("SELECT email, nom, role FROM users WHERE role IN ('admin','vendeur','apporteur','pose') ORDER BY nom").all(),
@@ -337,7 +341,8 @@ const routes = {
 
   "POST /api/preferences": async ({ req, env, me }) => {
     const b = await readBody(req);
-    await env.DB.prepare("UPDATE users SET chat_notif = ? WHERE email = ?").bind(b.chat_notif ? 1 : 0, me.email).run();
+    if ("chat_notif" in b) await env.DB.prepare("UPDATE users SET chat_notif = ? WHERE email = ?").bind(b.chat_notif ? 1 : 0, me.email).run();
+    if ("rappel_notif" in b) await env.DB.prepare("UPDATE users SET rappel_notif = ? WHERE email = ?").bind(b.rappel_notif ? 1 : 0, me.email).run();
     return json({ ok: true });
   },
 
@@ -707,6 +712,221 @@ async function pvgis(url) {
   return err("PVGIS indisponible", 502);
 }
 
+/* ================= Rappels du matin : dossiers en attente et actions à mener ================= */
+// Même calcul que l'accueil de l'appli : chaque vente devient un dossier, suivi jusqu'à l'encaissement.
+// Fonctions pures (pas de base de données) : utilisées par le serveur et par l'aperçu de démonstration.
+const R_norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const R_date = (s) => new Date(String(s).replace(" ", "T") + (String(s).endsWith("Z") ? "" : "Z"));
+function R_vendeurs(e) {
+  const emails = e.vendeurs ? String(e.vendeurs).split(",").filter(Boolean) : [e.vendeur_email, e.binome_email].filter(Boolean);
+  const noms = e.vendeurs ? String(e.vendeur_nom || "").split(" + ") : [e.vendeur_nom, e.binome_nom];
+  return emails.map((em, i) => [em, noms[i] || null]);
+}
+const R_baseNom = (s) => R_norm(String(s || "").split(/\s[–—-]\s|\(/)[0]).replace(/^(m et mme|m mme|mme|mr|m|monsieur|madame) /, "");
+const R_suffixe = (s) => { const p = String(s || "").split(/\s[–—-]\s/); return p.length > 1 ? R_norm(p.slice(1).join(" ").replace(/\(.*?\)/g, "")) : ""; };
+const R_provisoire = (v) => R_norm(v.client).startsWith("a completer");
+const R_memesVendeurs = (a, b) => { const x = new Set(R_vendeurs(a).map(([em]) => em)); return R_vendeurs(b).some(([em]) => x.has(em)); };
+const R_famille = (s) => R_baseNom(s).split(" ")[0] || "";
+const R_ref = (e) => ((String(e.commentaire || "").match(/dossier (D\d+)/) || [])[1] || "");
+const R_SUITE = ["annulation", "financement_ok", "financement_refus", "pose_planifiee", "pose_terminee", "facturation", "encaissement"];
+function R_trouver(ds, e) {
+  const ref = R_ref(e), full = R_norm(e.client), base = R_baseNom(e.client), fam = R_famille(e.client), suf = R_suffixe(e.client);
+  const memeProduit = (d) => { const s2 = R_suffixe(d.vente.client); return suf && s2 && s2.length >= 3 && (suf === s2 || suf.includes(s2) || s2.includes(suf)); };
+  const tiers = [
+    () => (ref ? ds.filter((d) => R_ref(d.vente) === ref) : []),
+    () => ds.filter((d) => R_norm(d.vente.client) === full),
+    () => ds.filter((d) => R_provisoire(d.vente) && memeProduit(d) && R_memesVendeurs(d.vente, e)),
+    () => ds.filter((d) => R_baseNom(d.vente.client) === base),
+    () => (fam.length >= 3 ? ds.filter((d) => R_famille(d.vente.client) === fam) : []),
+  ];
+  let cands = [];
+  for (const t of tiers) { cands = t(); if (cands.length) break; }
+  if (!cands.length) return null;
+  const mesV = new Set(R_vendeurs(e).map(([em]) => em));
+  const deja = (d) => (e.type === "pose_terminee" && d.pose && d.pose.etat === "terminee") || (e.type === "encaissement" && d.encaisse) || (e.type === "annulation" && d.annule) || (e.type === "facturation" && d.facture);
+  const score = (d) => (R_vendeurs(d.vente).some(([em]) => mesV.has(em)) ? 4 : 0) + (deja(d) ? 0 : 2) + (memeProduit(d) ? 3 : 0) + (R_date(d.vente.cree_le) <= R_date(e.cree_le) ? 1 : 0);
+  return cands.slice().sort((a, b) => score(b) - score(a) || R_date(b.vente.cree_le) - R_date(a.vente.cree_le))[0];
+}
+function R_dossiers(list) {
+  const evts = [...list].filter((e) => e.client).sort((a, b) => R_date(a.cree_le) - R_date(b.cree_le) || a.id - b.id);
+  let ds = [];
+  const vus = new Set();
+  evts.forEach((e) => {
+    if (e.type !== "vente") return;
+    const k = R_norm(e.client) + "|" + Math.round(+e.montant || 0);
+    if (vus.has(k)) return;
+    vus.add(k);
+    ds.push({ vente: e, fin: null, pose: null, annule: false, encaisse: false, facture: false });
+  });
+  ds = ds.filter((d) => !R_provisoire(d.vente) || !ds.some((o) => !R_provisoire(o.vente) && Math.abs((+o.vente.montant || 0) - (+d.vente.montant || 0)) < 1 && (R_suffixe(o.vente.client) === R_suffixe(d.vente.client) || R_memesVendeurs(o.vente, d.vente))));
+  evts.forEach((e) => {
+    if (!R_SUITE.includes(e.type)) return;
+    const d = R_trouver(ds, e); if (!d) return;
+    if (e.type === "annulation") d.annule = true;
+    if (e.type === "financement_ok") d.fin = "ok";
+    if (e.type === "financement_refus") d.fin = "refus";
+    if (e.type === "pose_planifiee" && !(d.pose && d.pose.etat === "terminee")) d.pose = { etat: "planifiee", date: e.date_evt };
+    if (e.type === "pose_terminee") d.pose = { etat: "terminee" };
+    if (e.type === "facturation") d.facture = true;
+    if (e.type === "encaissement") d.encaisse = true;
+  });
+  return ds;
+}
+// Étape d'un dossier (mêmes clés que l'accueil). auj = date du jour à Paris, « AAAA-MM-JJ »
+function R_etat(d, auj, now) {
+  const v = d.vente;
+  const credit = v.financement ? v.financement !== "Comptant" : !!v.organisme || /financement|sofinco|cetelem|franfinance|domofinance/i.test(v.commentaire || "");
+  const jours = Math.max(0, Math.floor((now - R_date(v.cree_le)) / 864e5));
+  if (d.annule) return { cle: "annule", jours };
+  if (d.encaisse) return { cle: "fini", jours };
+  if (d.pose && d.pose.etat === "terminee") return { cle: "encaisser", jours };
+  if (d.pose && d.pose.etat === "planifiee") return { cle: "planifiee", passee: String(d.pose.date || "").slice(0, 10) < auj, jours };
+  if (credit && d.fin === "refus") return { cle: "refus", jours };
+  if (credit && !d.fin) return { cle: "fin", jours };
+  return { cle: "pose", jours };
+}
+const R_court = (s) => String(s || "").replace(/\s*\((?:D2026\d+|binôme[^)]*)\)\s*/gi, " ").trim().split(/\s[–—-]\s/)[0].trim();
+const R_liste = (noms, max = 3) => { const u = [...new Set(noms.filter(Boolean))]; return u.slice(0, max).join(", ") + (u.length > max ? ` +${u.length - max}` : ""); };
+const R_prenom = (n) => String(n || "").split(" ")[0];
+// Délai avant de rappeler à un vendeur un financement encore en attente
+const R_JOURS_FIN = 7;
+
+// Calcule le rappel de chaque personne de l'équipe.
+// data = { events, users:[{email,nom,role,rappel_notif,appareils}], accesEnAttente, controles, stats, auj, now }
+function R_calcul(data) {
+  const now = data.now || Date.now();
+  const ds = R_dossiers(data.events || []).map((d) => ({ d, s: R_etat(d, data.auj, now) }));
+  const S = data.stats || {}, TP = S.poses || {}, TE = S.encaissements || {};
+  const ctl = (data.controles || []).map((c) => ({ ...c, manquants: Array.isArray(c.manquants) ? c.manquants : (() => { try { return JSON.parse(c.manquants || "[]"); } catch (e) { return []; } })() }));
+  const cle = (k, l = ds) => l.filter((x) => x.s.cle === k);
+  // Vente au nom provisoire « À compléter – PAC air-air » : on affiche le produit et le vendeur
+  const label = (v) => (R_provisoire(v) ? `${String(v.client).split(/\s[–—-]\s/).slice(1).join(" ").trim() || "vente"} de ${R_prenom(v.vendeur_nom) || "?"}` : R_court(v.client));
+  const noms = (l) => R_liste(l.map((x) => label(x.d.vente)));
+  const aConf = ds.filter((x) => x.s.cle === "planifiee" && x.s.passee);
+  const prets = ctl.filter((c) => c.statut === "pret"), incomplets = ctl.filter((c) => c.statut === "a_completer");
+  const nb = (n, s, p) => `${n} ${n > 1 ? p || s + "s" : s}`;
+  const it = (ok, txt, h, ton) => (ok ? { txt, h, ton } : null);
+
+  const direction = () => [
+    it(data.accesEnAttente, `${nb(data.accesEnAttente, "accès")} à valider dans l'appli`, "/#equipe", "bad"),
+    it(cle("refus").length, `Financement refusé : ${noms(cle("refus"))}`, "/#dossiers/attente", "bad"),
+    TE.financementsEnEtude != null ? it(TE.financementsEnEtude, `${nb(TE.financementsEnEtude, "financement")} en étude (tableur)`, "/#dossiers/attente", "warn")
+      : it(cle("fin").length, `Financement à confirmer : ${noms(cle("fin"))}`, "/#dossiers/attente", "warn"),
+    it(aConf.length, `Pose passée à confirmer : ${noms(aConf)}`, "/#dossiers/aposer", "warn"),
+    TP.aPlanifier != null ? it(TP.aPlanifier, `${nb(TP.aPlanifier, "pose")} à planifier (tableur)`, "/#dossiers/aposer", "info")
+      : it(cle("pose").length, `Pose à planifier : ${noms(cle("pose"))}`, "/#dossiers/aposer", "info"),
+    TE.aFacturer != null ? it(TE.aFacturer, `${nb(TE.aFacturer, "dossier")} à facturer (tableur)`, "/#dossiers/pose", "warn")
+      : it(cle("encaisser").length, `Chantier posé à encaisser : ${noms(cle("encaisser"))}`, "/#dossiers/pose", "warn"),
+    it(TP.sav, `${nb(TP.sav || 0, "SAV")} en cours (tableur)`, "/#fil/poses", "bad"),
+    it(prets.length, `Dossier papier prêt à récupérer : ${R_liste(prets.map((c) => c.client))}`, "/#controle/liste", "info"),
+    it(incomplets.length, `Dossier papier incomplet : ${R_liste(incomplets.map((c) => `${c.client} (${R_prenom(c.vendeur_nom)})`))}`, "/#controle/liste", "warn"),
+  ];
+  const pose = () => [
+    it(aConf.length, `Pose passée à confirmer : ${noms(aConf)}`, "/#dossiers/aposer", "warn"),
+    TP.aPlanifier != null ? it(TP.aPlanifier, `${nb(TP.aPlanifier, "pose")} à planifier (tableur)`, "/#dossiers/aposer", "info")
+      : it(cle("pose").length, `Pose à planifier : ${noms(cle("pose"))}`, "/#dossiers/aposer", "info"),
+    it(prets.length, `Dossier papier prêt à récupérer : ${R_liste(prets.map((c) => c.client))}`, "/#controle/liste", "info"),
+    it(TP.sav, `${nb(TP.sav || 0, "SAV")} en cours (tableur)`, "/#fil/poses", "bad"),
+  ];
+  const vendeur = (email) => {
+    const mes = ds.filter((x) => R_vendeurs(x.d.vente).some(([em]) => em === email));
+    const refus = cle("refus", mes), fin = cle("fin", mes).filter((x) => x.s.jours >= R_JOURS_FIN);
+    const prov = mes.filter((x) => R_provisoire(x.d.vente) && !["annule", "fini"].includes(x.s.cle));
+    const manq = incomplets.filter((c) => c.vendeur_email === email);
+    const manqTxt = manq.length === 1 && manq[0].manquants.length
+      ? `Pièces manquantes pour ${manq[0].client} : ${R_liste(manq[0].manquants, 3)}`
+      : `Pièces manquantes : ${R_liste(manq.map((c) => `${c.client}${c.manquants.length ? ` (${c.manquants.length})` : ""}`))}`;
+    return [
+      it(refus.length, `Financement refusé : ${noms(refus)}. Trouve une autre solution avec le client`, "/#dossiers/attente", "bad"),
+      it(manq.length, manqTxt, "/#controle/liste", "warn"),
+      it(fin.length, `Financement en attente depuis ${Math.max(0, ...fin.map((x) => x.s.jours))} jours : ${noms(fin)}`, "/#dossiers/attente", "warn"),
+      it(prov.length, `Nom du client à compléter : ${nb(prov.length, "vente")}`, "/#dossiers", "info"),
+    ];
+  };
+  return (data.users || []).map((u) => {
+    const items = (u.role === "admin" ? direction() : u.role === "pose" ? pose() : vendeur(u.email)).filter(Boolean);
+    return { ...u, items };
+  });
+}
+// Texte de la notification
+function R_message(items) {
+  const titre = items.length === 1 ? "1 point à traiter ce matin" : `${items.length} points à traiter ce matin`;
+  return { title: titre, body: items.map((i) => "• " + i.txt).join("\n"), tag: "rappel", url: (items[0] && items[0].h) || "/#accueil" };
+}
+
+// Date et heure à Paris (le serveur Cloudflare tourne en heure UTC)
+function parisNow() {
+  const f = new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" });
+  const p = Object.fromEntries(f.formatToParts(new Date()).map((x) => [x.type, x.value]));
+  return { date: `${p.year}-${p.month}-${p.day}`, h: +p.hour };
+}
+async function calculRappels(env) {
+  const [ev, us, acc, ctl, st] = await Promise.all([
+    env.DB.prepare("SELECT id, type, client, montant, organisme, date_evt, commentaire, vendeur_email, vendeur_nom, cree_le, vendeurs FROM events WHERE client IS NOT NULL AND client != '' AND type IN ('vente','annulation','financement_ok','financement_refus','pose_planifiee','pose_terminee','facturation','encaissement')").all(),
+    env.DB.prepare("SELECT u.email, u.nom, u.role, u.rappel_notif, (SELECT COUNT(*) FROM subs s WHERE s.email = u.email) AS appareils FROM users u WHERE u.role IN ('admin','vendeur','apporteur','pose') ORDER BY u.nom").all(),
+    env.DB.prepare("SELECT COUNT(*) AS n FROM sessions WHERE statut = 'attente'").first(),
+    env.DB.prepare("SELECT id, client, statut, manquants, vendeur_email, vendeur_nom FROM controles WHERE statut IN ('a_completer','pret')").all(),
+    env.DB.prepare("SELECT valeur FROM config WHERE cle = 'stats'").first(),
+  ]);
+  let stats = null;
+  try { stats = st ? JSON.parse(st.valeur) : null; } catch (e) {}
+  return R_calcul({ events: ev.results, users: us.results, accesEnAttente: (acc && acc.n) || 0, controles: ctl.results, stats, auj: parisNow().date, now: Date.now() });
+}
+// Envoie le rappel de chacun. emails : seulement ces personnes (bouton « m'envoyer mes rappels »)
+async function envoyerRappels(env, { emails = null, auto = false } = {}) {
+  const liste = await calculRappels(env);
+  const cibles = liste.filter((u) => u.items.length && (emails ? emails.includes(u.email) : u.rappel_notif !== 0));
+  const details = await Promise.all(cibles.map(async (u) => {
+    const msg = R_message(u.items);
+    const n = await notify(env, [u.email], msg);
+    await env.DB.prepare("INSERT INTO rappels (email, nom, titre, corps, appareils, auto, cree_le) VALUES (?, ?, ?, ?, ?, ?, ?)")
+      .bind(u.email, u.nom, msg.title, msg.body, n, auto ? 1 : 0, nowSQL()).run();
+    return { email: u.email, nom: u.nom, points: u.items.length, recu: n > 0 };
+  }));
+  await env.DB.prepare("DELETE FROM rappels WHERE cree_le < ?").bind(new Date(Date.now() - 90 * 864e5).toISOString().replace("T", " ").slice(0, 19)).run();
+  return { envoyes: details.filter((d) => d.recu).length, sansAppareil: details.filter((d) => !d.recu).map((d) => d.nom || d.email), details };
+}
+// Tâche planifiée : du lundi au vendredi à 8h30, heure de Paris (deux horaires UTC pour l'heure d'été et d'hiver)
+async function rappelsDuMatin(env) {
+  if (!env.DB) return;
+  await ensureSchema(env.DB);
+  const p = parisNow();
+  if (p.h !== 8) return;
+  const deja = await env.DB.prepare("SELECT valeur FROM config WHERE cle = 'rappels_auto'").first();
+  if (deja && deja.valeur === p.date) return;
+  await env.DB.prepare("INSERT OR REPLACE INTO config (cle, valeur) VALUES ('rappels_auto', ?)").bind(p.date).run();
+  await envoyerRappels(env, { auto: true });
+}
+
+Object.assign(routes, {
+  "GET /api/rappels": async ({ url, env, me }) => {
+    const liste = await calculRappels(env);
+    const moi = liste.find((u) => u.email === me.email);
+    const out = { mes: moi ? moi.items : [], rappel_notif: me.rappel_notif };
+    if (me.role === "admin" && url.searchParams.get("equipe")) {
+      out.equipe = liste.map(({ email, nom, role, rappel_notif, appareils, items }) => ({ email, nom, role, rappel_notif, appareils, items }));
+      const [h, d] = await Promise.all([
+        env.DB.prepare("SELECT nom, titre, appareils, auto, cree_le FROM rappels ORDER BY id DESC LIMIT 20").all(),
+        env.DB.prepare("SELECT valeur FROM config WHERE cle = 'rappels_auto'").first(),
+      ]);
+      out.historique = h.results;
+      out.dernierAuto = d ? d.valeur : null;
+    }
+    return json(out);
+  },
+  "POST /api/rappels": async ({ req, env, me }) => {
+    const b = await readBody(req);
+    if (b.cible === "equipe") {
+      if (me.role !== "admin") return err("Réservé à la direction.", 403);
+      return json({ ok: true, ...(await envoyerRappels(env)) });
+    }
+    const r = await envoyerRappels(env, { emails: [me.email] });
+    if (!r.details.length) return json({ ok: true, rien: true });
+    if (!r.envoyes) return err("Aucun appareil abonné pour ton compte : active d'abord les notifications ici.");
+    return json({ ok: true, ...r });
+  },
+});
+
 /* ================= Point d'entrée ================= */
 export default {
   async fetch(req, env, ctx) {
@@ -744,5 +964,9 @@ export default {
     } catch (e) {
       return err("Erreur du serveur : " + (e && e.message ? e.message : e), 500);
     }
+  },
+  // Rappels du matin (horaires dans wrangler.toml)
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(rappelsDuMatin(env));
   },
 };

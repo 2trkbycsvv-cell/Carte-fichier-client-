@@ -507,6 +507,28 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .prix-row small{color:var(--muted);font-size:12px}
 .prix-row span:last-child{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
 .prix-zero{color:#b26a00}
+
+/* Pages : une seule colonne qui ne dépasse jamais la largeur de l’écran (rangées de puces défilantes) */
+.stack,.todo{grid-template-columns:minmax(0,1fr)}
+
+/* ---------- Rappels du matin ---------- */
+.rap-box{margin-top:10px}
+.rap-list{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.rap-list li{border:1px solid var(--line);border-left:4px solid var(--info);border-radius:10px;background:var(--panel);font-size:14px;line-height:1.35}
+.rap-list li.warn{border-left-color:var(--warn)} .rap-list li.bad{border-left-color:var(--bad)}
+.rap-list a{display:block;padding:8px 10px;color:inherit;text-decoration:none;overflow-wrap:anywhere}
+.rap-eq{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.rap-eq h4{margin:0 0 4px;font-size:16px}
+.rap-ppl{display:grid;gap:6px;margin-top:10px}
+.rap-p{border:1px solid var(--line);border-radius:12px;background:var(--panel2,var(--panel))}
+.rap-p summary{display:flex;align-items:center;gap:8px;padding:9px 12px;cursor:pointer;list-style:none;flex-wrap:wrap}
+.rap-p summary::-webkit-details-marker{display:none}
+.rap-p summary small{color:var(--muted)}
+.rap-p[data-vide] summary{cursor:default;opacity:.7}
+.rap-p .rap-list{padding:0 10px 10px}
+.rap-off{font-style:normal;font-size:12px;font-weight:700;color:var(--bad);background:rgba(179,38,30,.08);border-radius:99px;padding:2px 8px}
+.rap-n{margin-left:auto;min-width:26px;height:26px;border-radius:99px;display:inline-grid;place-items:center;font-weight:800;font-size:13px;background:var(--line);color:var(--muted)}
+.rap-n.on{background:var(--warn);color:#fff}
 </style>
 <div class="app" id="app">
   <header class="top">
@@ -959,9 +981,166 @@ async function demoApi(path, opts) {
     const ch = DEMO_CHAT.filter((m) => parseUTC(m.cree_le) >= de && parseUTC(m.cree_le) < a).map((m) => ({ email: m.email, nom: m.nom, type: m.type, cree_le: m.cree_le }));
     return { journal: j, declarations: dec, chat: ch, connexions: [] };
   }
+  if (path === "/api/preferences") return { ok: true };
+  if (path.startsWith("/api/rappels")) {
+    // Même calcul que le serveur, sur les données de démonstration
+    const users = DEMO_TEAM.map((u, i) => ({ ...u, rappel_notif: u.email === me.email ? (ME && ME.rappel_notif === 0 ? 0 : 1) : i === 5 ? 0 : 1, appareils: [2, 7, 8].includes(i) ? 0 : 1 }));
+    const liste = R_calcul({ events: DEMO_FEED, users, accesEnAttente: 1, controles: DEMO_CONTROLES, stats: DEMO_STATS, auj: todayISO(), now: Date.now() });
+    if (opts.method === "POST") {
+      const c = opts.body.cible === "equipe" ? liste.filter((u) => u.items.length && u.rappel_notif !== 0) : liste.filter((u) => u.email === me.email && u.items.length);
+      if (!c.length) return { ok: true, rien: true };
+      return { ok: true, envoyes: c.filter((u) => u.appareils).length, sansAppareil: c.filter((u) => !u.appareils).map((u) => u.nom) };
+    }
+    const moi = liste.find((u) => u.email === me.email);
+    const out = { mes: moi ? moi.items : [], rappel_notif: 1 };
+    if (me.role === "admin" && path.includes("equipe")) Object.assign(out, { equipe: liste, historique: [], dernierAuto: todayISO() });
+    return out;
+  }
   throw new Error("Pas disponible dans l'aperçu.");
 }
 
+
+/* ================= Rappels du matin : dossiers en attente et actions à mener ================= */
+// Même calcul que l'accueil de l'appli : chaque vente devient un dossier, suivi jusqu'à l'encaissement.
+// Fonctions pures (pas de base de données) : utilisées par le serveur et par l'aperçu de démonstration.
+const R_norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const R_date = (s) => new Date(String(s).replace(" ", "T") + (String(s).endsWith("Z") ? "" : "Z"));
+function R_vendeurs(e) {
+  const emails = e.vendeurs ? String(e.vendeurs).split(",").filter(Boolean) : [e.vendeur_email, e.binome_email].filter(Boolean);
+  const noms = e.vendeurs ? String(e.vendeur_nom || "").split(" + ") : [e.vendeur_nom, e.binome_nom];
+  return emails.map((em, i) => [em, noms[i] || null]);
+}
+const R_baseNom = (s) => R_norm(String(s || "").split(/\s[–—-]\s|\(/)[0]).replace(/^(m et mme|m mme|mme|mr|m|monsieur|madame) /, "");
+const R_suffixe = (s) => { const p = String(s || "").split(/\s[–—-]\s/); return p.length > 1 ? R_norm(p.slice(1).join(" ").replace(/\(.*?\)/g, "")) : ""; };
+const R_provisoire = (v) => R_norm(v.client).startsWith("a completer");
+const R_memesVendeurs = (a, b) => { const x = new Set(R_vendeurs(a).map(([em]) => em)); return R_vendeurs(b).some(([em]) => x.has(em)); };
+const R_famille = (s) => R_baseNom(s).split(" ")[0] || "";
+const R_ref = (e) => ((String(e.commentaire || "").match(/dossier (D\d+)/) || [])[1] || "");
+const R_SUITE = ["annulation", "financement_ok", "financement_refus", "pose_planifiee", "pose_terminee", "facturation", "encaissement"];
+function R_trouver(ds, e) {
+  const ref = R_ref(e), full = R_norm(e.client), base = R_baseNom(e.client), fam = R_famille(e.client), suf = R_suffixe(e.client);
+  const memeProduit = (d) => { const s2 = R_suffixe(d.vente.client); return suf && s2 && s2.length >= 3 && (suf === s2 || suf.includes(s2) || s2.includes(suf)); };
+  const tiers = [
+    () => (ref ? ds.filter((d) => R_ref(d.vente) === ref) : []),
+    () => ds.filter((d) => R_norm(d.vente.client) === full),
+    () => ds.filter((d) => R_provisoire(d.vente) && memeProduit(d) && R_memesVendeurs(d.vente, e)),
+    () => ds.filter((d) => R_baseNom(d.vente.client) === base),
+    () => (fam.length >= 3 ? ds.filter((d) => R_famille(d.vente.client) === fam) : []),
+  ];
+  let cands = [];
+  for (const t of tiers) { cands = t(); if (cands.length) break; }
+  if (!cands.length) return null;
+  const mesV = new Set(R_vendeurs(e).map(([em]) => em));
+  const deja = (d) => (e.type === "pose_terminee" && d.pose && d.pose.etat === "terminee") || (e.type === "encaissement" && d.encaisse) || (e.type === "annulation" && d.annule) || (e.type === "facturation" && d.facture);
+  const score = (d) => (R_vendeurs(d.vente).some(([em]) => mesV.has(em)) ? 4 : 0) + (deja(d) ? 0 : 2) + (memeProduit(d) ? 3 : 0) + (R_date(d.vente.cree_le) <= R_date(e.cree_le) ? 1 : 0);
+  return cands.slice().sort((a, b) => score(b) - score(a) || R_date(b.vente.cree_le) - R_date(a.vente.cree_le))[0];
+}
+function R_dossiers(list) {
+  const evts = [...list].filter((e) => e.client).sort((a, b) => R_date(a.cree_le) - R_date(b.cree_le) || a.id - b.id);
+  let ds = [];
+  const vus = new Set();
+  evts.forEach((e) => {
+    if (e.type !== "vente") return;
+    const k = R_norm(e.client) + "|" + Math.round(+e.montant || 0);
+    if (vus.has(k)) return;
+    vus.add(k);
+    ds.push({ vente: e, fin: null, pose: null, annule: false, encaisse: false, facture: false });
+  });
+  ds = ds.filter((d) => !R_provisoire(d.vente) || !ds.some((o) => !R_provisoire(o.vente) && Math.abs((+o.vente.montant || 0) - (+d.vente.montant || 0)) < 1 && (R_suffixe(o.vente.client) === R_suffixe(d.vente.client) || R_memesVendeurs(o.vente, d.vente))));
+  evts.forEach((e) => {
+    if (!R_SUITE.includes(e.type)) return;
+    const d = R_trouver(ds, e); if (!d) return;
+    if (e.type === "annulation") d.annule = true;
+    if (e.type === "financement_ok") d.fin = "ok";
+    if (e.type === "financement_refus") d.fin = "refus";
+    if (e.type === "pose_planifiee" && !(d.pose && d.pose.etat === "terminee")) d.pose = { etat: "planifiee", date: e.date_evt };
+    if (e.type === "pose_terminee") d.pose = { etat: "terminee" };
+    if (e.type === "facturation") d.facture = true;
+    if (e.type === "encaissement") d.encaisse = true;
+  });
+  return ds;
+}
+// Étape d'un dossier (mêmes clés que l'accueil). auj = date du jour à Paris, « AAAA-MM-JJ »
+function R_etat(d, auj, now) {
+  const v = d.vente;
+  const credit = v.financement ? v.financement !== "Comptant" : !!v.organisme || /financement|sofinco|cetelem|franfinance|domofinance/i.test(v.commentaire || "");
+  const jours = Math.max(0, Math.floor((now - R_date(v.cree_le)) / 864e5));
+  if (d.annule) return { cle: "annule", jours };
+  if (d.encaisse) return { cle: "fini", jours };
+  if (d.pose && d.pose.etat === "terminee") return { cle: "encaisser", jours };
+  if (d.pose && d.pose.etat === "planifiee") return { cle: "planifiee", passee: String(d.pose.date || "").slice(0, 10) < auj, jours };
+  if (credit && d.fin === "refus") return { cle: "refus", jours };
+  if (credit && !d.fin) return { cle: "fin", jours };
+  return { cle: "pose", jours };
+}
+const R_court = (s) => String(s || "").replace(/\s*\((?:D2026\d+|binôme[^)]*)\)\s*/gi, " ").trim().split(/\s[–—-]\s/)[0].trim();
+const R_liste = (noms, max = 3) => { const u = [...new Set(noms.filter(Boolean))]; return u.slice(0, max).join(", ") + (u.length > max ? ` +${u.length - max}` : ""); };
+const R_prenom = (n) => String(n || "").split(" ")[0];
+// Délai avant de rappeler à un vendeur un financement encore en attente
+const R_JOURS_FIN = 7;
+
+// Calcule le rappel de chaque personne de l'équipe.
+// data = { events, users:[{email,nom,role,rappel_notif,appareils}], accesEnAttente, controles, stats, auj, now }
+function R_calcul(data) {
+  const now = data.now || Date.now();
+  const ds = R_dossiers(data.events || []).map((d) => ({ d, s: R_etat(d, data.auj, now) }));
+  const S = data.stats || {}, TP = S.poses || {}, TE = S.encaissements || {};
+  const ctl = (data.controles || []).map((c) => ({ ...c, manquants: Array.isArray(c.manquants) ? c.manquants : (() => { try { return JSON.parse(c.manquants || "[]"); } catch (e) { return []; } })() }));
+  const cle = (k, l = ds) => l.filter((x) => x.s.cle === k);
+  // Vente au nom provisoire « À compléter – PAC air-air » : on affiche le produit et le vendeur
+  const label = (v) => (R_provisoire(v) ? `${String(v.client).split(/\s[–—-]\s/).slice(1).join(" ").trim() || "vente"} de ${R_prenom(v.vendeur_nom) || "?"}` : R_court(v.client));
+  const noms = (l) => R_liste(l.map((x) => label(x.d.vente)));
+  const aConf = ds.filter((x) => x.s.cle === "planifiee" && x.s.passee);
+  const prets = ctl.filter((c) => c.statut === "pret"), incomplets = ctl.filter((c) => c.statut === "a_completer");
+  const nb = (n, s, p) => `${n} ${n > 1 ? p || s + "s" : s}`;
+  const it = (ok, txt, h, ton) => (ok ? { txt, h, ton } : null);
+
+  const direction = () => [
+    it(data.accesEnAttente, `${nb(data.accesEnAttente, "accès")} à valider dans l'appli`, "/#equipe", "bad"),
+    it(cle("refus").length, `Financement refusé : ${noms(cle("refus"))}`, "/#dossiers/attente", "bad"),
+    TE.financementsEnEtude != null ? it(TE.financementsEnEtude, `${nb(TE.financementsEnEtude, "financement")} en étude (tableur)`, "/#dossiers/attente", "warn")
+      : it(cle("fin").length, `Financement à confirmer : ${noms(cle("fin"))}`, "/#dossiers/attente", "warn"),
+    it(aConf.length, `Pose passée à confirmer : ${noms(aConf)}`, "/#dossiers/aposer", "warn"),
+    TP.aPlanifier != null ? it(TP.aPlanifier, `${nb(TP.aPlanifier, "pose")} à planifier (tableur)`, "/#dossiers/aposer", "info")
+      : it(cle("pose").length, `Pose à planifier : ${noms(cle("pose"))}`, "/#dossiers/aposer", "info"),
+    TE.aFacturer != null ? it(TE.aFacturer, `${nb(TE.aFacturer, "dossier")} à facturer (tableur)`, "/#dossiers/pose", "warn")
+      : it(cle("encaisser").length, `Chantier posé à encaisser : ${noms(cle("encaisser"))}`, "/#dossiers/pose", "warn"),
+    it(TP.sav, `${nb(TP.sav || 0, "SAV")} en cours (tableur)`, "/#fil/poses", "bad"),
+    it(prets.length, `Dossier papier prêt à récupérer : ${R_liste(prets.map((c) => c.client))}`, "/#controle/liste", "info"),
+    it(incomplets.length, `Dossier papier incomplet : ${R_liste(incomplets.map((c) => `${c.client} (${R_prenom(c.vendeur_nom)})`))}`, "/#controle/liste", "warn"),
+  ];
+  const pose = () => [
+    it(aConf.length, `Pose passée à confirmer : ${noms(aConf)}`, "/#dossiers/aposer", "warn"),
+    TP.aPlanifier != null ? it(TP.aPlanifier, `${nb(TP.aPlanifier, "pose")} à planifier (tableur)`, "/#dossiers/aposer", "info")
+      : it(cle("pose").length, `Pose à planifier : ${noms(cle("pose"))}`, "/#dossiers/aposer", "info"),
+    it(prets.length, `Dossier papier prêt à récupérer : ${R_liste(prets.map((c) => c.client))}`, "/#controle/liste", "info"),
+    it(TP.sav, `${nb(TP.sav || 0, "SAV")} en cours (tableur)`, "/#fil/poses", "bad"),
+  ];
+  const vendeur = (email) => {
+    const mes = ds.filter((x) => R_vendeurs(x.d.vente).some(([em]) => em === email));
+    const refus = cle("refus", mes), fin = cle("fin", mes).filter((x) => x.s.jours >= R_JOURS_FIN);
+    const prov = mes.filter((x) => R_provisoire(x.d.vente) && !["annule", "fini"].includes(x.s.cle));
+    const manq = incomplets.filter((c) => c.vendeur_email === email);
+    const manqTxt = manq.length === 1 && manq[0].manquants.length
+      ? `Pièces manquantes pour ${manq[0].client} : ${R_liste(manq[0].manquants, 3)}`
+      : `Pièces manquantes : ${R_liste(manq.map((c) => `${c.client}${c.manquants.length ? ` (${c.manquants.length})` : ""}`))}`;
+    return [
+      it(refus.length, `Financement refusé : ${noms(refus)}. Trouve une autre solution avec le client`, "/#dossiers/attente", "bad"),
+      it(manq.length, manqTxt, "/#controle/liste", "warn"),
+      it(fin.length, `Financement en attente depuis ${Math.max(0, ...fin.map((x) => x.s.jours))} jours : ${noms(fin)}`, "/#dossiers/attente", "warn"),
+      it(prov.length, `Nom du client à compléter : ${nb(prov.length, "vente")}`, "/#dossiers", "info"),
+    ];
+  };
+  return (data.users || []).map((u) => {
+    const items = (u.role === "admin" ? direction() : u.role === "pose" ? pose() : vendeur(u.email)).filter(Boolean);
+    return { ...u, items };
+  });
+}
+// Texte de la notification
+function R_message(items) {
+  const titre = items.length === 1 ? "1 point à traiter ce matin" : `${items.length} points à traiter ce matin`;
+  return { title: titre, body: items.map((i) => "• " + i.txt).join("\n"), tag: "rappel", url: (items[0] && items[0].h) || "/#accueil" };
+}
 /* ================= Navigation ================= */
 const can = (type) => ME && TYPES[type].peut.includes(ME.role);
 const canPost = () => ME && Object.keys(TYPES).some(can);
@@ -973,7 +1152,7 @@ function buildNav() {
   if (myTools().length) items.push(["outils", "Outils", "tools"]);
   if (canPost()) items.push(["nouveau", "Déclarer", "plus", "plus"]);
   items.push(["fil", "Fil", "feed"]);
-  items.push(["dossiers", "Dossiers", "file", "desk"]);
+  items.push(["dossiers", "Dossiers", "file"]);
   items.push(["chat", "Chat", "chat"]);
   if (ME.role === "admin") items.push(["equipe", "Équipe", "team", "desk"], ["journal", "Journal", "clock", "desk"]);
   if (ME.coach) items.push(["coach", "Coach", "trophy", "desk"]);
@@ -1942,6 +2121,66 @@ async function viewPrix(main) {
     catch (e) { toast(e.message); b.disabled = false; b.textContent = "Enregistrer les prix"; }
   };
 }
+
+/* ================= Rappels du matin (réglages) ================= */
+function rappelsCardHTML() {
+  return `<div class="card" id="rappelCard"><h3>Rappels du matin</h3>
+    <label class="switch"><input type="checkbox" id="rappelNotif" ${ME.rappel_notif === 0 ? "" : "checked"}><span>Du lundi au vendredi à 8h30 : mes dossiers en attente et les actions à mener</span></label>
+    <div id="rappelApercu" class="rap-box"><p class="small muted">Chargement…</p></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm" type="button" id="rappelTest">${ico("bell")}M'envoyer mon rappel maintenant</button></div>
+    ${ME.role === "admin" ? '<div id="rappelEquipe"></div>' : ""}
+  </div>`;
+}
+const rapItemsHTML = (items, vide) => items.length
+  ? `<ul class="rap-list">${items.map((i) => `<li class="${esc(i.ton || "")}"><a href="${esc(String(i.h || "#accueil").replace(/^\//, ""))}">${esc(i.txt)}</a></li>`).join("")}</ul>`
+  : `<p class="small muted">${vide}</p>`;
+const fmtJourISO = (d) => { const m = String(d || "").match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${m[3]}/${m[2]}` : ""; };
+
+async function bindRappels(main) {
+  const sw = $("#rappelNotif", main); if (!sw) return;
+  sw.onchange = async (ev) => {
+    const v = ev.target.checked;
+    try { await api("/api/preferences", { method: "POST", body: { rappel_notif: v } }); ME.rappel_notif = v ? 1 : 0; toast(v ? "Rappels du matin activés" : "Rappels du matin coupés"); }
+    catch (e) { ev.target.checked = !v; toast(e.message); }
+  };
+  const t = $("#rappelTest", main);
+  t.onclick = async () => {
+    t.disabled = true;
+    try { const r = await api("/api/rappels", { method: "POST", body: { cible: "moi" } }); toast(r.rien ? "Rien à te rappeler pour l'instant" : "Rappel envoyé sur ton téléphone"); }
+    catch (e) { toast(e.message); }
+    t.disabled = false;
+  };
+  let d;
+  try { d = await api("/api/rappels" + (ME.role === "admin" ? "?equipe=1" : "")); }
+  catch (e) { $("#rappelApercu", main).innerHTML = `<p class="small muted">${esc(e.message)}</p>`; return; }
+  const box = $("#rappelApercu", main); if (!box) return;
+  box.innerHTML = (d.mes.length ? `<p class="small muted">Ce que contiendrait ton rappel s'il partait maintenant :</p>` : "") + rapItemsHTML(d.mes, "Rien en attente pour toi : pas de rappel tant que tout est à jour.");
+  if (d.equipe) fillRappelsEquipe(main, d);
+}
+
+function fillRappelsEquipe(main, d) {
+  const box = $("#rappelEquipe", main); if (!box) return;
+  const avec = d.equipe.filter((u) => u.items.length);
+  const recoit = avec.filter((u) => u.appareils && u.rappel_notif !== 0);
+  const etatU = (u) => (!u.items.length ? "" : !u.appareils ? '<em class="rap-off">notifications pas activées</em>' : u.rappel_notif === 0 ? '<em class="rap-off">rappels coupés</em>' : "");
+  box.innerHTML = `<div class="rap-eq"><h4>Rappels de l'équipe</h4>
+    <p class="small muted">${avec.length ? `${plural(avec.length, "personne")} avec des points en attente, dont ${recoit.length} qui recevr${recoit.length > 1 ? "ont" : "a"} le rappel.` : "Personne n'a de point en attente."}${d.dernierAuto ? ` Dernier envoi automatique : ${fmtJourISO(d.dernierAuto)}.` : ""}</p>
+    <div class="rap-ppl">${d.equipe.map((u) => `<details class="rap-p"${u.items.length ? "" : " data-vide"}><summary><b>${esc(u.nom || u.email)}</b><small>${esc(ROLES[u.role] || u.role)}</small>${etatU(u)}<span class="rap-n${u.items.length ? " on" : ""}">${u.items.length}</span></summary>${rapItemsHTML(u.items, "Rien en attente.")}</details>`).join("")}</div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary" type="button" id="rappelEnvoyer" ${recoit.length ? "" : "disabled"}>${ico("send")}Envoyer les rappels maintenant</button></div>
+  </div>`;
+  const b = $("#rappelEnvoyer", box);
+  let arme = false;
+  b.onclick = async () => {
+    // Deux touches : la première demande confirmation (pas de fenêtre du navigateur)
+    if (!arme) { arme = true; b.innerHTML = `${ico("send")}Confirmer l'envoi à ${plural(recoit.length, "personne")}`; setTimeout(() => { if (arme && b.isConnected) { arme = false; b.innerHTML = `${ico("send")}Envoyer les rappels maintenant`; } }, 5000); return; }
+    arme = false; b.disabled = true;
+    try {
+      const r = await api("/api/rappels", { method: "POST", body: { cible: "equipe" } });
+      toast(`Rappels envoyés : ${plural(r.envoyes, "personne")}${r.sansAppareil && r.sansAppareil.length ? ` · sans notification : ${r.sansAppareil.join(", ")}` : ""}`);
+    } catch (e) { toast(e.message); }
+    b.disabled = false; b.innerHTML = `${ico("send")}Envoyer les rappels maintenant`;
+  };
+}
 /* ---------- Fil ---------- */
 let feedFilter = "tout";
 const GROUPS = { tout: "Tout", ventes: "Ventes", financements: "Financements", poses: "Poses", classement: "Classement", messages: "Messages" };
@@ -2543,6 +2782,7 @@ async function viewSettings(main) {
         ${st === "actif" ? `<button class="btn sm" type="button" id="testPush">Envoyer un test</button><button class="btn sm" type="button" id="offPush">Couper ici</button>` : st === "inactif" ? `<button class="btn sm primary" type="button" id="onPush">${ico("bell")}Activer ici</button>` : ""}
       </div></div>
     <div class="card"><h3>Chat de l'équipe</h3><label class="switch"><input type="checkbox" id="chatNotif" ${ME.chat_notif === 0 ? "" : "checked"}><span>Me prévenir des nouveaux messages et défis</span></label></div>
+    ${rappelsCardHTML()}
     <div class="card"><h3>Installer l'appli</h3>
       ${standalone() ? '<p class="small muted">C\'est fait : tu utilises déjà l\'appli installée.</p>' : ""}
       <p style="margin-top:8px"><b>iPhone</b> (avec Safari)</p>
@@ -2563,6 +2803,7 @@ async function viewSettings(main) {
   const off = $("#offPush", main); if (off) off.onclick = async () => { await disablePush(); route(); };
   const lo = $("#logout", main); if (lo) lo.onclick = logout;
   $("#chatNotif", main).onchange = async (ev) => { const v = ev.target.checked; try { if (!DEMO) await api("/api/preferences", { method: "POST", body: { chat_notif: v } }); ME.chat_notif = v ? 1 : 0; toast(v ? "Notifications du chat activées" : "Chat en silencieux"); } catch (e) { ev.target.checked = !v; toast(e.message); } };
+  bindRappels(main);
   const test = $("#testPush", main); if (test) test.onclick = async () => {
     test.disabled = true;
     try { await api("/api/test-notif", { method: "POST" }); toast("Test envoyé"); } catch (e) { toast(e.message); }
